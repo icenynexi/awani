@@ -1,0 +1,203 @@
+// =============================================================================
+// BACK TO TOP COMPONENT STYLES
+// =============================================================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Back to Top Button
+// -----------------------------------------------------------------------------
+.back-to-top {
+  position: fixed;
+  bottom: $spacing-lg;
+  right: $spacing-lg;
+  z-index: $z-fixed;
+  
+  @include flex-center;
+  border: none;
+  border-radius: $radius-full;
+  cursor: pointer;
+  transition: all $transition-normal;
+  box-shadow: $shadow-lg;
+  
+  // Animation for smooth appearance
+  animation: fadeInUp 0.3s ease-out;
+  
+  // Hover effects
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-xl;
+  }
+  
+  // Active state
+  &:active {
+    transform: translateY(0);
+  }
+  
+  // Focus styles for accessibility
+  &:focus-visible {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 2px;
+  }
+  
+  // Size variants
+  &--sm {
+    width: 40px;
+    height: 40px;
+    padding: $spacing-sm;
+  }
+  
+  &--md {
+    width: 48px;
+    height: 48px;
+    padding: $spacing-md;
+  }
+  
+  &--lg {
+    width: 56px;
+    height: 56px;
+    padding: $spacing-lg;
+  }
+  
+  // Color variants
+  &--primary {
+    background-color: var(--color-primary-500);
+    color: white;
+    
+    &:hover {
+      background-color: var(--color-primary-600);
+    }
+  }
+  
+  &--secondary {
+    background-color: var(--color-bg-secondary);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border-primary);
+    
+    &:hover {
+      background-color: var(--color-bg-tertiary);
+      border-color: var(--color-primary-500);
+      color: var(--color-primary-500);
+    }
+  }
+  
+  &--outline {
+    background-color: transparent;
+    color: var(--color-primary-500);
+    border: 2px solid var(--color-primary-500);
+    
+    &:hover {
+      background-color: var(--color-primary-500);
+      color: white;
+    }
+  }
+}
+
+// Fade in animation
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Responsive adjustments
+// -----------------------------------------------------------------------------
+@include mobile {
+  .back-to-top {
+    bottom: $spacing-md;
+    right: $spacing-md;
+    
+    &--sm {
+      width: 36px;
+      height: 36px;
+      padding: $spacing-xs;
+    }
+    
+    &--md {
+      width: 44px;
+      height: 44px;
+      padding: $spacing-sm;
+    }
+    
+    &--lg {
+      width: 52px;
+      height: 52px;
+      padding: $spacing-md;
+    }
+  }
+}
+
+@include tablet {
+  .back-to-top {
+    bottom: $spacing-lg;
+    right: $spacing-lg;
+  }
+}
+
+// Dark theme adjustments
+// -----------------------------------------------------------------------------
+[data-theme="dark"] {
+  .back-to-top {
+    &--secondary {
+      background-color: var(--color-bg-secondary);
+      color: var(--color-text-primary);
+      border-color: var(--color-border-primary);
+      
+      &:hover {
+        background-color: var(--color-bg-tertiary);
+        border-color: var(--color-primary-400);
+        color: var(--color-primary-400);
+      }
+    }
+    
+    &--outline {
+      color: var(--color-primary-400);
+      border-color: var(--color-primary-400);
+      
+      &:hover {
+        background-color: var(--color-primary-400);
+        color: var(--color-bg-primary);
+      }
+    }
+  }
+}
+
+// High contrast mode support
+// -----------------------------------------------------------------------------
+@media (prefers-contrast: high) {
+  .back-to-top {
+    border: 2px solid currentColor;
+    
+    &--primary {
+      border-color: white;
+    }
+  }
+}
+
+// Reduced motion support
+// -----------------------------------------------------------------------------
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top {
+    animation: none;
+    transition: opacity $transition-fast;
+    
+    &:hover {
+      transform: none;
+    }
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+

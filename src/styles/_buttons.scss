@@ -1,0 +1,73 @@
+// =============================================================================
+// BUTTON COMPONENTS
+// =============================================================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Button Base Styles
+// -----------------------------------------------------------------------------
+.btn {
+  @include button-base;
+
+  &.btn-primary {
+    @include button-primary;
+  }
+
+  &.btn-secondary {
+    @include button-secondary;
+  }
+
+  &.btn-ghost {
+    @include button-ghost;
+  }
+
+  &.btn-lg {
+    padding: $spacing-md $spacing-xl;
+    font-size: $font-size-lg;
+  }
+
+  &.btn-sm {
+    padding: $spacing-xs $spacing-sm;
+    font-size: $font-size-sm;
+  }
+}
+
+// Mobile-specific button improvements
+// -----------------------------------------------------------------------------
+@include mobile {
+  .btn {
+    // Ensure touch-friendly minimum size
+    min-height: 44px;
+    min-width: 44px;
+    padding: $spacing-sm $spacing-lg;
+    font-size: $font-size-base;
+    
+    &.btn-lg {
+      padding: $spacing-md $spacing-xl;
+      font-size: $font-size-lg;
+      min-height: 48px;
+    }
+    
+    &.btn-sm {
+      padding: $spacing-sm $spacing-md;
+      font-size: $font-size-sm;
+      min-height: 40px;
+    }
+  }
+}
+
+// Dark Theme Button Fixes
+// -----------------------------------------------------------------------------
+[data-theme="dark"] {
+  .btn {
+    color: white;
+    
+    &.btn-secondary {
+      color: var(--color-text-primary);
+      background-color: var(--color-bg-secondary);
+      border-color: var(--color-border-primary);
+    }
+  }
+}
+

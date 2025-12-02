@@ -1,0 +1,61 @@
+/* =============================================================================
+   INPUT COMPONENT STYLES
+   ============================================================================= */
+
+.input-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.input-label {
+  font-weight: 500;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+}
+
+.input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  background-color: var(--background-primary);
+  color: var(--text-primary);
+
+  &:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(var(--primary-color-rgb), 0.1);
+  }
+
+  &:disabled {
+    background-color: var(--background-secondary);
+    color: var(--text-tertiary);
+    cursor: not-allowed;
+  }
+
+  &.input-error {
+    border-color: var(--error-color);
+    
+    &:focus {
+      box-shadow: 0 0 0 3px rgba(var(--error-color-rgb), 0.1);
+    }
+  }
+}
+
+.input-error-message {
+  font-size: 0.75rem;
+  color: var(--error-color);
+  font-weight: 500;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .input {
+    background-color: var(--background-secondary);
+    border-color: var(--border-color-dark);
+    color: var(--text-primary);
+  }
+}

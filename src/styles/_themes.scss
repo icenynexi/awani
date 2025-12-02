@@ -1,0 +1,155 @@
+// =============================================================================
+// THEMES
+// =============================================================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Theme switching utility
+// -----------------------------------------------------------------------------
+.theme-switcher {
+  position: fixed;
+  z-index: $z-fixed;
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-primary);
+  border-radius: $radius-full;
+  padding: $spacing-xs;
+  box-shadow: $shadow-md;
+
+  button {
+    @include button-ghost;
+    padding: $spacing-sm;
+    border-radius: $radius-full;
+    min-width: 40px;
+    height: 40px;
+    
+    &.active {
+      background-color: var(--color-primary-500);
+      color: white;
+    }
+  }
+}
+
+// Light Theme (Default)
+// -----------------------------------------------------------------------------
+[data-theme="light"] {
+  // Already defined in _variables.scss
+}
+
+// Dark Theme
+// -----------------------------------------------------------------------------
+[data-theme="dark"] {
+  // Already defined in _variables.scss
+  
+  // Additional dark theme specific overrides
+  .theme-switcher {
+    background: var(--color-bg-secondary);
+    border-color: var(--color-border-secondary);
+  }
+}
+
+// High Contrast Theme
+// -----------------------------------------------------------------------------
+[data-theme="high-contrast"] {
+  --color-bg-primary: #000000;
+  --color-bg-secondary: #1a1a1a;
+  --color-bg-tertiary: #333333;
+  
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #cccccc;
+  --color-text-tertiary: #999999;
+  
+  --color-border-primary: #666666;
+  --color-border-secondary: #888888;
+  --color-border-tertiary: #aaaaaa;
+  
+  --color-primary-500: #00ff00;
+  --color-primary-600: #00cc00;
+  --color-primary-700: #009900;
+  
+  // High contrast specific styles
+  a {
+    text-decoration: underline;
+    font-weight: $font-weight-bold;
+  }
+  
+  button {
+    border-width: 2px;
+  }
+  
+  .card {
+    border-width: 2px;
+  }
+}
+
+// Blue Theme
+// -----------------------------------------------------------------------------
+[data-theme="blue"] {
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+  --color-primary-950: #172554;
+}
+
+// Green Theme
+// -----------------------------------------------------------------------------
+[data-theme="green"] {
+  --color-primary-50: #f0fdf4;
+  --color-primary-100: #dcfce7;
+  --color-primary-200: #bbf7d0;
+  --color-primary-300: #86efac;
+  --color-primary-400: #4ade80;
+  --color-primary-500: #22c55e;
+  --color-primary-600: #16a34a;
+  --color-primary-700: #15803d;
+  --color-primary-800: #166534;
+  --color-primary-900: #14532d;
+  --color-primary-950: #052e16;
+}
+
+// Purple Theme
+// -----------------------------------------------------------------------------
+[data-theme="purple"] {
+  --color-primary-50: #faf5ff;
+  --color-primary-100: #f3e8ff;
+  --color-primary-200: #e9d5ff;
+  --color-primary-300: #d8b4fe;
+  --color-primary-400: #c084fc;
+  --color-primary-500: #a855f7;
+  --color-primary-600: #9333ea;
+  --color-primary-700: #7c3aed;
+  --color-primary-800: #6b21a8;
+  --color-primary-900: #581c87;
+  --color-primary-950: #3b0764;
+}
+
+// Orange Theme
+// -----------------------------------------------------------------------------
+[data-theme="orange"] {
+  --color-primary-50: #fff7ed;
+  --color-primary-100: #ffedd5;
+  --color-primary-200: #fed7aa;
+  --color-primary-300: #fdba74;
+  --color-primary-400: #fb923c;
+  --color-primary-500: #f97316;
+  --color-primary-600: #ea580c;
+  --color-primary-700: #c2410c;
+  --color-primary-800: #9a3412;
+  --color-primary-900: #7c2d12;
+  --color-primary-950: #431407;
+}
+
+// Theme transition animation
+// -----------------------------------------------------------------------------
+* {
+  transition: background-color $transition-normal, 
+              color $transition-normal, 
+              border-color $transition-normal;
+}

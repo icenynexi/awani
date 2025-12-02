@@ -1,0 +1,280 @@
+// =============================================================================
+// FORM COMPONENTS
+// =============================================================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Contact Form Section
+// -----------------------------------------------------------------------------
+.contact-form-section {
+  background: var(--color-bg-secondary);
+  
+  .contact-form-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: $spacing-lg 0;
+    
+    .form-intro {
+      text-align: center;
+      margin-bottom: $spacing-xl;
+      
+      h2 {
+        margin-bottom: $spacing-sm;
+        color: var(--color-text-primary);
+      }
+      
+      p {
+        color: var(--color-text-secondary);
+        font-size: 1.1rem;
+      }
+    }
+  }
+}
+
+// Contact Form
+// -----------------------------------------------------------------------------
+.contact-form {
+  background: var(--color-bg-primary);
+  padding: $spacing-xl;
+  border-radius: $radius-lg;
+  box-shadow: var(--shadow-md);
+  
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-md;
+    
+    @include mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  .input-group {
+    margin-bottom: $spacing-lg;
+    
+    label {
+      display: block;
+      margin-bottom: $spacing-xs;
+      font-weight: 500;
+      color: var(--color-text-primary);
+    }
+    
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: $spacing-sm;
+      border: 2px solid var(--color-border);
+      border-radius: $radius-sm;
+      background: var(--color-bg-secondary);
+      color: var(--color-text-primary);
+      font-size: 1rem;
+      transition: border-color 0.2s ease;
+      
+      // Touch-friendly improvements
+      @include mobile {
+        font-size: 16px; // Prevents zoom on iOS
+        padding: $spacing-md;
+        min-height: 44px;
+      }
+      
+      &:focus {
+        outline: none;
+        border-color: var(--color-primary);
+      }
+      
+      &::placeholder {
+        color: var(--color-text-tertiary);
+      }
+    }
+    
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+      
+      @include mobile {
+        min-height: 100px;
+      }
+    }
+  }
+  
+  .form-actions {
+    text-align: center;
+    margin-top: $spacing-xl;
+  }
+
+  // Form validation styles
+  .form-error {
+    background-color: var(--color-error);
+    color: white;
+    padding: $spacing-md;
+    border-radius: $radius-sm;
+    margin-bottom: $spacing-lg;
+    text-align: center;
+    
+    p {
+      margin: 0;
+      font-weight: $font-weight-medium;
+    }
+  }
+
+  .field-error {
+    display: block;
+    color: var(--color-error);
+    font-size: $font-size-sm;
+    margin-top: $spacing-xs;
+    font-weight: $font-weight-medium;
+  }
+
+  input.error,
+  textarea.error,
+  select.error {
+    border-color: var(--color-error);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+  }
+
+  input:focus.error,
+  textarea:focus.error,
+  select:focus.error {
+    border-color: var(--color-error);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+  }
+
+  // Checkbox group styles
+  .checkbox-group {
+    margin-bottom: $spacing-lg;
+    
+    .checkbox-label {
+      display: flex;
+      align-items: flex-start;
+      gap: $spacing-sm;
+      cursor: pointer;
+      font-weight: $font-weight-normal;
+      user-select: none;
+      
+      input[type="checkbox"] {
+        width: auto;
+        margin-top: 2px;
+        cursor: pointer;
+        flex-shrink: 0;
+        
+        // Custom checkbox styling
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        width: 20px;
+        height: 20px;
+        border: 2px solid var(--color-border);
+        border-radius: $radius-sm;
+        background: var(--color-bg-secondary);
+        transition: all 0.2s ease;
+        position: relative;
+        
+        &:checked {
+          background-color: var(--color-primary);
+          border-color: var(--color-primary);
+          
+          &::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+          }
+        }
+        
+        &:focus {
+          outline: none;
+          border-color: var(--color-primary);
+          box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb), 0.1);
+        }
+        
+        &:hover:not(:disabled) {
+          border-color: var(--color-primary);
+        }
+        
+        @include mobile {
+          width: 24px;
+          height: 24px;
+          min-width: 24px;
+        }
+      }
+      
+      span {
+        flex: 1;
+        color: var(--color-text-secondary);
+        line-height: 1.5;
+        font-size: $font-size-sm;
+      }
+      
+      &:hover {
+        span {
+          color: var(--color-text-primary);
+        }
+      }
+    }
+  }
+}
+
+// Contact Form Success
+// -----------------------------------------------------------------------------
+.contact-form-success {
+  background: var(--color-bg-primary);
+  padding: $spacing-xl;
+  border-radius: $radius-lg;
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  
+  .success-message {
+    h3 {
+      color: var(--color-success);
+      margin-bottom: $spacing-md;
+    }
+    
+    p {
+      color: var(--color-text-secondary);
+      margin-bottom: $spacing-lg;
+    }
+  }
+}
+
+// Generic Input Group
+// -----------------------------------------------------------------------------
+.input-group {
+  margin-bottom: $spacing-lg;
+
+  label {
+    display: block;
+    margin-bottom: $spacing-xs;
+    font-weight: $font-weight-medium;
+    color: var(--color-text-primary);
+  }
+
+  input, textarea, select {
+    @include input;
+  }
+
+  textarea {
+    min-height: 100px;
+    resize: vertical;
+  }
+
+  .error-message {
+    margin-top: $spacing-xs;
+    font-size: $font-size-sm;
+    color: var(--color-error);
+  }
+}
+
+// Mobile Responsiveness
+// -----------------------------------------------------------------------------
+@include mobile {
+  .contact-form-wrapper {
+    padding: 0 $spacing-md;
+  }
+}
+

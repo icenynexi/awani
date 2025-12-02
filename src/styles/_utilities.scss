@@ -1,0 +1,232 @@
+// =============================================================================
+// UTILITY CLASSES
+// =============================================================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Layout Utilities
+// -----------------------------------------------------------------------------
+.full-width {
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  margin-right: calc(-50vw + 50%);
+  max-width: none;
+  
+  .container {
+    padding-left: $spacing-md;
+    padding-right: $spacing-md;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    @include tablet {
+      padding-left: $spacing-lg;
+      padding-right: $spacing-lg;
+    }
+
+    @include desktop {
+      padding-left: $spacing-xl;
+      padding-right: $spacing-xl;
+    }
+  }
+}
+
+// Full-width container without viewport width constraints
+.container-full-width {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0 $spacing-md;
+
+  @include tablet {
+    padding: 0 $spacing-lg;
+  }
+
+  @include desktop {
+    padding: 0 $spacing-xl;
+  }
+}
+
+// Responsive container that adapts to screen size
+.container-responsive {
+  @include container-responsive;
+}
+
+// Grid System
+// -----------------------------------------------------------------------------
+.grid {
+  display: grid;
+  gap: $spacing-md;
+
+  &.grid-cols-1 { grid-template-columns: repeat(1, 1fr); }
+  &.grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+  &.grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+  &.grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+  @include mobile {
+    &.grid-cols-2,
+    &.grid-cols-3,
+    &.grid-cols-4 {
+      grid-template-columns: 1fr !important;
+      gap: $spacing-lg;
+    }
+  }
+
+  @include tablet {
+    &.grid-cols-3,
+    &.grid-cols-4 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}
+
+// Responsive Utilities
+// -----------------------------------------------------------------------------
+.hide-mobile {
+  @include mobile {
+    display: none;
+  }
+}
+
+.hide-desktop {
+  @include desktop {
+    display: none;
+  }
+}
+
+.show-mobile {
+  display: none;
+
+  @include mobile {
+    display: block;
+  }
+}
+
+.show-desktop {
+  @include mobile {
+    display: none;
+  }
+}
+
+// Typography Utilities
+// -----------------------------------------------------------------------------
+// Font Family Utilities
+.font-heading {
+  font-family: $font-family-heading;
+}
+
+.font-subheading {
+  font-family: $font-family-subheading;
+}
+
+.font-body {
+  font-family: $font-family-body;
+}
+
+.font-primary {
+  font-family: $font-family-primary;
+}
+
+.font-mono {
+  font-family: $font-family-mono;
+}
+
+// Typography Size Utilities
+.text-xs { font-size: $font-size-xs; }
+.text-sm { font-size: $font-size-sm; }
+.text-base { font-size: $font-size-base; }
+.text-lg { font-size: $font-size-lg; }
+.text-xl { font-size: $font-size-xl; }
+.text-2xl { font-size: $font-size-2xl; }
+.text-3xl { font-size: $font-size-3xl; }
+.text-4xl { font-size: $font-size-4xl; }
+.text-5xl { font-size: $font-size-5xl; }
+.text-6xl { font-size: $font-size-6xl; }
+
+// Typography Weight Utilities (for new font system)
+.font-light { font-weight: $font-weight-light; }
+.font-normal { font-weight: $font-weight-normal; }
+.font-medium { font-weight: $font-weight-medium; }
+.font-semibold { font-weight: $font-weight-semibold; }
+.font-bold { font-weight: $font-weight-bold; }
+.font-extrabold { font-weight: $font-weight-extrabold; }
+
+// Heading-specific weights
+.font-heading-light { font-weight: $font-weight-heading-light; }
+.font-heading-normal { font-weight: $font-weight-heading-normal; }
+.font-heading-medium { font-weight: $font-weight-heading-medium; }
+.font-heading-semibold { font-weight: $font-weight-heading-semibold; }
+.font-heading-bold { font-weight: $font-weight-heading-bold; }
+
+// Subheading-specific weights
+.font-subheading-normal { font-weight: $font-weight-subheading-normal; }
+.font-subheading-bold { font-weight: $font-weight-subheading-bold; }
+
+// Body-specific weights
+.font-body-normal { font-weight: $font-weight-body-normal; }
+.font-body-medium { font-weight: $font-weight-body-medium; }
+.font-body-semibold { font-weight: $font-weight-body-semibold; }
+.font-body-bold { font-weight: $font-weight-body-bold; }
+
+// Line Height Utilities
+.leading-tight { line-height: $line-height-tight; }
+.leading-normal { line-height: $line-height-normal; }
+.leading-relaxed { line-height: $line-height-relaxed; }
+.leading-loose { line-height: $line-height-loose; }
+
+// Typography-specific line heights
+.leading-heading { line-height: $line-height-heading; }
+.leading-subheading { line-height: $line-height-subheading; }
+.leading-body { line-height: $line-height-body; }
+
+// Typography Style Combinations
+.heading-style {
+  @include heading-font;
+}
+
+.subheading-style {
+  @include subheading-font;
+}
+
+.body-style {
+  @include body-font;
+}
+
+// Animations
+// -----------------------------------------------------------------------------
+.fade-in {
+  @include fade-in;
+}
+
+.slide-up {
+  @include slide-up;
+}
+
+// Loading States
+// -----------------------------------------------------------------------------
+.loading {
+  @include flex-center;
+  padding: $spacing-4xl;
+  color: var(--color-text-tertiary);
+
+  &::after {
+    content: '';
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--color-border-primary);
+    border-top-color: var(--color-primary-500);
+    border-radius: $radius-full;
+    animation: spin 1s linear infinite;
+    margin-left: $spacing-sm;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+

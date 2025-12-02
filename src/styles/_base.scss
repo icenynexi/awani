@@ -1,0 +1,301 @@
+// =============================================================================
+// BASE STYLES
+// =============================================================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Reset and Normalize
+// -----------------------------------------------------------------------------
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  line-height: 1.15;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: $font-family-body;
+  font-size: $font-size-base;
+  font-weight: $font-weight-body-normal;
+  line-height: $line-height-body;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-primary);
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(184, 160, 133, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(139, 115, 85, 0.03) 0%, transparent 50%);
+  min-height: 100vh;
+  transition: background-color $transition-normal, color $transition-normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Typography
+// -----------------------------------------------------------------------------
+h1, h2, h3, h4, h5, h6 {
+  @include heading-font;
+  color: var(--color-text-primary);
+  margin: 0 0 $spacing-md 0;
+}
+
+h1 { 
+  @include heading-font($font-size-4xl, $font-weight-heading-bold);
+}
+h2 { 
+  @include heading-font($font-size-3xl, $font-weight-heading-semibold);
+}
+h3 { 
+  @include heading-font($font-size-2xl, $font-weight-heading-medium);
+}
+h4 { 
+  @include heading-font($font-size-xl, $font-weight-heading-medium);
+}
+h5 { 
+  @include heading-font($font-size-lg, $font-weight-heading-normal);
+}
+h6 { 
+  @include heading-font($font-size-base, $font-weight-heading-normal);
+}
+
+p {
+  @include body-font;
+  color: var(--color-text-secondary);
+}
+
+a {
+  color: var(--color-primary-500);
+  text-decoration: none;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: var(--color-primary-600);
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 2px;
+    border-radius: $radius-sm;
+  }
+}
+
+// Lists
+// -----------------------------------------------------------------------------
+ul, ol {
+  margin: 0 0 $spacing-md 0;
+  padding-left: $spacing-lg;
+}
+
+li {
+  @include body-font;
+  margin-bottom: $spacing-xs;
+  color: var(--color-text-secondary);
+}
+
+// Subheading class for semantic subheadings
+.subheading {
+  @include subheading-font;
+  color: var(--color-text-primary);
+}
+
+// Images
+// -----------------------------------------------------------------------------
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+// Form Elements
+// -----------------------------------------------------------------------------
+input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+// Code
+// -----------------------------------------------------------------------------
+code {
+  font-family: $font-family-mono;
+  font-size: 0.875em;
+  background-color: var(--color-bg-secondary);
+  padding: 0.125rem 0.25rem;
+  border-radius: $radius-sm;
+  color: var(--color-text-primary);
+}
+
+pre {
+  font-family: $font-family-mono;
+  background-color: var(--color-bg-secondary);
+  padding: $spacing-md;
+  border-radius: $radius-md;
+  overflow-x: auto;
+  margin: 0 0 $spacing-md 0;
+
+  code {
+    background: none;
+    padding: 0;
+  }
+}
+
+// Tables
+// -----------------------------------------------------------------------------
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 $spacing-md 0;
+}
+
+th, td {
+  padding: $spacing-sm $spacing-md;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border-primary);
+}
+
+th {
+  font-weight: $font-weight-semibold;
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+}
+
+// Blockquotes
+// -----------------------------------------------------------------------------
+blockquote {
+  margin: 0 0 $spacing-md 0;
+  padding: $spacing-md $spacing-lg;
+  border-left: 4px solid var(--color-primary-500);
+  background-color: var(--color-bg-secondary);
+  border-radius: 0 $radius-md $radius-md 0;
+  font-style: italic;
+  color: var(--color-text-secondary);
+}
+
+// Horizontal Rule
+// -----------------------------------------------------------------------------
+hr {
+  border: none;
+  height: 1px;
+  background-color: var(--color-border-primary);
+  margin: $spacing-xl 0;
+}
+
+// Selection
+// -----------------------------------------------------------------------------
+::selection {
+  background-color: var(--color-primary-200);
+  color: var(--color-primary-900);
+}
+
+// Scrollbar
+// -----------------------------------------------------------------------------
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-tertiary);
+  border-radius: $radius-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-tertiary);
+}
+
+// Focus Styles
+// -----------------------------------------------------------------------------
+:focus-visible {
+  outline: 2px solid var(--color-primary-500);
+  outline-offset: 2px;
+}
+
+// Utility Classes
+// -----------------------------------------------------------------------------
+.sr-only {
+  @include sr-only;
+}
+
+.container {
+  @include container;
+}
+
+.flex-center {
+  @include flex-center;
+}
+
+.flex-between {
+  @include flex-between;
+}
+
+.flex-column {
+  @include flex-column;
+}
+
+.flex-column-center {
+  @include flex-column-center;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+// Font utilities moved to _utilities.scss to avoid conflicts
+
+.text-primary {
+  color: var(--color-text-primary);
+}
+
+.text-secondary {
+  color: var(--color-text-secondary);
+}
+
+.text-tertiary {
+  color: var(--color-text-tertiary);
+}
+
+.mb-0 { margin-bottom: 0; }
+.mb-1 { margin-bottom: $spacing-xs; }
+.mb-2 { margin-bottom: $spacing-sm; }
+.mb-3 { margin-bottom: $spacing-md; }
+.mb-4 { margin-bottom: $spacing-lg; }
+.mb-5 { margin-bottom: $spacing-xl; }
+
+.mt-0 { margin-top: 0; }
+.mt-1 { margin-top: $spacing-xs; }
+.mt-2 { margin-top: $spacing-sm; }
+.mt-3 { margin-top: $spacing-md; }
+.mt-4 { margin-top: $spacing-lg; }
+.mt-5 { margin-top: $spacing-xl; }
+
+.p-0 { padding: 0; }
+.p-1 { padding: $spacing-xs; }
+.p-2 { padding: $spacing-sm; }
+.p-3 { padding: $spacing-md; }
+.p-4 { padding: $spacing-lg; }
+.p-5 { padding: $spacing-xl; }

@@ -1,0 +1,220 @@
+// =============================================================================
+// GALLERY SECTION STYLES
+// =============================================================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.gallery-section {
+  .gallery-grid {
+    display: grid;
+    gap: $spacing-lg;
+    margin-top: $spacing-4xl;
+
+    &.grid-cols-1 {
+      grid-template-columns: 1fr;
+    }
+
+    &.grid-cols-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    &.grid-cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    &.grid-cols-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    @include mobile {
+      grid-template-columns: 1fr !important;
+      gap: $spacing-md;
+    }
+
+    // Tablet view - 2 columns for better use of space
+    @media (min-width: #{$breakpoint-sm}) and (max-width: #{$breakpoint-lg - 1px}) {
+      &.grid-cols-3,
+      &.grid-cols-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  }
+
+  .gallery-item {
+    cursor: pointer;
+    border-radius: $radius-lg;
+    overflow: hidden;
+    transition: all $transition-normal;
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  .gallery-image {
+    position: relative;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform $transition-normal;
+    }
+
+    &:hover img {
+      transform: scale(1.05);
+    }
+  }
+
+  .gallery-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.3) 50%,
+      rgba(0, 0, 0, 0.7) 100%
+    );
+    display: flex;
+    align-items: flex-end;
+    padding: $spacing-lg;
+    opacity: 0;
+    transition: opacity $transition-normal;
+
+    .gallery-item:hover & {
+      opacity: 1;
+    }
+  }
+
+  .zoom-icon {
+    color: white;
+    margin-bottom: $spacing-sm;
+  }
+
+  .gallery-info {
+    color: white;
+
+    h4 {
+      margin: 0 0 $spacing-xs 0;
+      font-size: $font-size-base;
+      font-weight: $font-weight-semibold;
+    }
+
+    p {
+      margin: 0;
+      font-size: $font-size-sm;
+      opacity: 0.9;
+    }
+  }
+}
+
+// Lightbox Styles
+.lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: $z-modal;
+  padding: $spacing-lg;
+
+  .lightbox-content {
+    position: relative;
+    max-width: 90vw;
+    max-height: 90vh;
+    width: 100%;
+
+    .lightbox-close,
+    .lightbox-prev,
+    .lightbox-next {
+      position: absolute;
+      background: rgba(0, 0, 0, 0.5);
+      color: white;
+      border: none;
+      border-radius: $radius-full;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color $transition-fast;
+      z-index: 10;
+
+      &:hover {
+        background: rgba(0, 0, 0, 0.7);
+      }
+    }
+
+    .lightbox-close {
+      top: -$spacing-lg;
+      right: -$spacing-lg;
+    }
+
+    .lightbox-prev {
+      left: -$spacing-xl;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .lightbox-next {
+      right: -$spacing-xl;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+  }
+
+  .lightbox-image {
+    background: var(--color-bg-primary);
+    border-radius: $radius-lg;
+    overflow: hidden;
+    max-height: 70vh;
+
+    img {
+      width: 100%;
+      height: auto;
+      max-height: 70vh;
+      object-fit: contain;
+      display: block;
+    }
+  }
+
+  .lightbox-info {
+    background: var(--color-bg-primary);
+    padding: $spacing-lg;
+    border-radius: 0 0 $radius-lg $radius-lg;
+    color: var(--color-text-primary);
+
+    h4 {
+      margin: 0 0 $spacing-xs 0;
+      font-size: $font-size-lg;
+    }
+
+    p {
+      margin: 0;
+      color: var(--color-text-secondary);
+    }
+  }
+
+  .lightbox-counter {
+    position: absolute;
+    bottom: $spacing-lg;
+    right: $spacing-lg;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: $spacing-xs $spacing-sm;
+    border-radius: $radius-md;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+  }
+}

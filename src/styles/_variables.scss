@@ -1,0 +1,254 @@
+// =============================================================================
+// VARIABLES
+// =============================================================================
+
+// Colors - Awani Luxury Fashion Palette
+// -----------------------------------------------------------------------------
+// Rich earthy tones inspired by natural alpaca wool
+:root {
+  // Primary Colors - Warm Earth Tones
+  --color-primary-50: #faf8f5;
+  --color-primary-100: #f5f0e8;
+  --color-primary-200: #e8ddd0;
+  --color-primary-300: #d4c4b0;
+  --color-primary-400: #b8a085;
+  --color-primary-500: #9d8266;
+  --color-primary-600: #8b7355;
+  --color-primary-700: #6d5a47;
+  --color-primary-800: #574a3d;
+  --color-primary-900: #453c32;
+  --color-primary-950: #2d2520;
+
+  // Secondary Colors - Cream & Beige
+  --color-secondary-50: #fefdfb;
+  --color-secondary-100: #faf8f3;
+  --color-secondary-200: #f3efe6;
+  --color-secondary-300: #e8e0d1;
+  --color-secondary-400: #d9cdb8;
+  --color-secondary-500: #c4b39a;
+  --color-secondary-600: #a8957a;
+  --color-secondary-700: #8b775f;
+  --color-secondary-800: #6f5f4d;
+  --color-secondary-900: #5a4d3f;
+  --color-secondary-950: #3d3329;
+
+  // Neutral Colors
+  --color-neutral-50: #fafafa;
+  --color-neutral-100: #f5f5f5;
+  --color-neutral-200: #e5e5e5;
+  --color-neutral-300: #d4d4d4;
+  --color-neutral-400: #a3a3a3;
+  --color-neutral-500: #737373;
+  --color-neutral-600: #525252;
+  --color-neutral-700: #404040;
+  --color-neutral-800: #262626;
+  --color-neutral-900: #171717;
+  --color-neutral-950: #0a0a0a;
+
+  // Semantic Colors - Earthy Accents
+  --color-success: #6d5a47;
+  --color-warning: #b8a085;
+  --color-warning-50: #faf8f5;
+  --color-warning-100: #f5f0e8;
+  --color-warning-200: #e8ddd0;
+  --color-warning-600: #8b7355;
+  --color-warning-800: #574a3d;
+  --color-error: #8b5a3c;
+  --color-info: #6d5a47;
+
+  // Background Colors - Soft, Elegant Neutrals
+  --color-bg-primary: #faf8f5;
+  --color-bg-secondary: #f5f0e8;
+  --color-bg-tertiary: #efe8de;
+  --color-bg-nav: #2d2520;
+  --color-bg-card: #ffffff;
+  --color-bg-overlay: rgba(45, 37, 32, 0.85);
+
+  // Text Colors - Rich, Readable Tones
+  --color-text-primary: #2d2520;
+  --color-text-secondary: #574a3d;
+  --color-text-tertiary: #8b7355;
+  --color-text-light: #c4b39a;
+  --color-text-on-dark: #faf8f5;
+
+  // Border Colors - Subtle Earth Tones
+  --color-border-primary: #e8e0d1;
+  --color-border-secondary: #d4c4b0;
+  --color-border-tertiary: #b8a085;
+  --color-border-light: #f3efe6;
+  --color-border-medium: #d9cdb8;
+  --color-border-accent: #8b7355;
+
+  // Extended Color Palette for Component Types
+  --color-purple-100: #f3e8ff;
+  --color-purple-800: #6b21a8;
+  --color-blue-100: #dbeafe;
+  --color-blue-800: #1e40af;
+  --color-green-100: #dcfce7;
+  --color-green-800: #166534;
+  --color-gray-100: #f3f4f6;
+  --color-gray-800: #1f2937;
+  --color-orange-100: #fed7aa;
+  --color-orange-800: #9a3412;
+  --color-red-100: #fee2e2;
+  --color-red-800: #991b1b;
+  --color-indigo-100: #e0e7ff;
+  --color-indigo-800: #3730a3;
+  --color-yellow-100: #fef3c7;
+  --color-yellow-800: #92400e;
+  --color-pink-100: #fce7f3;
+  --color-pink-800: #9d174d;
+  --color-teal-100: #ccfbf1;
+  --color-teal-800: #115e59;
+  --color-cyan-100: #cffafe;
+  --color-cyan-800: #155e75;
+  --color-violet-100: #ede9fe;
+  --color-violet-800: #5b21b6;
+  --color-slate-100: #f1f5f9;
+  --color-slate-800: #1e293b;
+  --color-emerald-100: #d1fae5;
+  --color-emerald-800: #065f46;
+  --color-error-50: #fef2f2;
+  --color-error-700: #b91c1c;
+}
+
+// Dark theme colors
+[data-theme="dark"] {
+  // Background Colors
+  --color-bg-primary: #111827;
+  --color-bg-secondary: #1f2937;
+  --color-bg-tertiary: #374151;
+
+  // Text Colors
+  --color-text-primary: #f9fafb;
+  --color-text-secondary: #d1d5db;
+  --color-text-tertiary: #9ca3af;
+
+  // Border Colors
+  --color-border-primary: #374151;
+  --color-border-secondary: #4b5563;
+  --color-border-tertiary: #6b7280;
+  --color-border-light: #374151;
+  --color-border-medium: #4b5563;
+
+  // Primary Colors (adjusted for dark theme)
+  --color-primary-50: #0c4a6e;
+  --color-primary-100: #075985;
+  --color-primary-700: #bae6fd;
+}
+
+// Typography - Elegant, Refined Fonts
+// -----------------------------------------------------------------------------
+// Luxury fashion typography with sophisticated serif fonts
+$font-family-brand: 'Playfair Display', 'Georgia', 'Times New Roman', serif;
+
+// Typography System for High-End Fashion
+$font-family-heading: 'Playfair Display', 'Georgia', 'Times New Roman', serif;
+$font-family-subheading: 'Cormorant Garamond', 'Georgia', 'Times New Roman', serif;
+$font-family-body: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+// Legacy fonts (kept for fallback and specific use cases)
+$font-family-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+$font-family-secondary: 'Georgia', 'Times New Roman', serif;
+$font-family-mono: 'JetBrains Mono', 'Fira Code', 'Monaco', monospace;
+
+$font-size-xs: 0.75rem;    // 12px
+$font-size-sm: 0.875rem;   // 14px
+$font-size-base: 1rem;     // 16px
+$font-size-lg: 1.125rem;   // 18px
+$font-size-xl: 1.25rem;    // 20px
+$font-size-2xl: 1.5rem;    // 24px
+$font-size-3xl: 1.875rem;  // 30px
+$font-size-4xl: 2.25rem;   // 36px
+$font-size-5xl: 3rem;      // 48px
+$font-size-6xl: 3.75rem;   // 60px
+
+// Font Weights (optimized for new typography system)
+$font-weight-light: 300;
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+$font-weight-extrabold: 800;
+
+// Typography-specific weights
+$font-weight-heading-light: 300;
+$font-weight-heading-normal: 400;
+$font-weight-heading-medium: 500;
+$font-weight-heading-semibold: 600;
+$font-weight-heading-bold: 700;
+
+$font-weight-subheading-normal: 400;
+$font-weight-subheading-bold: 700;
+
+$font-weight-body-normal: 400;
+$font-weight-body-medium: 500;
+$font-weight-body-semibold: 600;
+$font-weight-body-bold: 700;
+
+// Line Heights (optimized for readability with serif fonts)
+$line-height-tight: 1.25;
+$line-height-normal: 1.5;
+$line-height-relaxed: 1.75;
+$line-height-loose: 1.85;
+
+// Typography-specific line heights
+$line-height-heading: 1.2;
+$line-height-subheading: 1.3;
+$line-height-body: 1.6;
+
+// Spacing
+// -----------------------------------------------------------------------------
+$spacing-xs: 0.25rem;   // 4px
+$spacing-sm: 0.5rem;    // 8px
+$spacing-md: 1rem;      // 16px
+$spacing-lg: 1.5rem;    // 24px
+$spacing-xl: 2rem;      // 32px
+$spacing-2xl: 3rem;     // 48px
+$spacing-3xl: 4rem;     // 64px
+$spacing-4xl: 6rem;     // 96px
+$spacing-5xl: 8rem;     // 128px
+
+// Breakpoints
+// -----------------------------------------------------------------------------
+$breakpoint-sm: 640px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1280px;
+$breakpoint-2xl: 1536px;
+
+// Border Radius
+// -----------------------------------------------------------------------------
+$radius-sm: 0.125rem;   // 2px
+$radius-md: 0.375rem;   // 6px
+$radius-lg: 0.5rem;     // 8px
+$radius-xl: 0.75rem;    // 12px
+$radius-2xl: 1rem;      // 16px
+$radius-full: 9999px;
+
+// Shadows - Elegant, Subtle Depth
+// -----------------------------------------------------------------------------
+$shadow-sm: 0 1px 3px 0 rgba(45, 37, 32, 0.08);
+$shadow-md: 0 4px 6px -1px rgba(45, 37, 32, 0.1), 0 2px 4px -2px rgba(45, 37, 32, 0.06);
+$shadow-lg: 0 10px 15px -3px rgba(45, 37, 32, 0.12), 0 4px 6px -4px rgba(45, 37, 32, 0.08);
+$shadow-xl: 0 20px 25px -5px rgba(45, 37, 32, 0.15), 0 8px 10px -6px rgba(45, 37, 32, 0.1);
+$shadow-2xl: 0 25px 50px -12px rgba(45, 37, 32, 0.25);
+$shadow-luxury: 0 8px 32px rgba(45, 37, 32, 0.12);
+$shadow-text: 0 2px 4px rgba(45, 37, 32, 0.1);
+
+// Z-Index
+// -----------------------------------------------------------------------------
+$z-dropdown: 1000;
+$z-sticky: 1020;
+$z-fixed: 1030;
+$z-modal-backdrop: 1040;
+$z-modal: 1050;
+$z-popover: 1060;
+$z-tooltip: 1070;
+$z-toast: 1080;
+
+// Transitions
+// -----------------------------------------------------------------------------
+$transition-fast: 150ms ease-in-out;
+$transition-normal: 250ms ease-in-out;
+$transition-slow: 350ms ease-in-out;

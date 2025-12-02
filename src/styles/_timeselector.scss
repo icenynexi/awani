@@ -1,0 +1,220 @@
+// =============================================================================
+// TIME SELECTOR STYLES
+// =============================================================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.time-selector {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-primary);
+  border-radius: $radius-lg;
+  padding: $spacing-xl;
+  margin-bottom: $spacing-lg;
+
+  &.disabled {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  .time-selector-header {
+    margin-bottom: $spacing-xl;
+    text-align: center;
+
+    h4 {
+      margin: 0 0 $spacing-sm 0;
+      color: var(--color-text-primary);
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+    }
+
+    p {
+      margin: 0;
+      color: var(--color-text-secondary);
+      font-size: $font-size-sm;
+    }
+
+    .disabled-message {
+      color: var(--color-text-tertiary);
+      font-style: italic;
+    }
+  }
+}
+
+// Date Navigation
+.date-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-xl;
+  padding: $spacing-lg;
+  background: var(--color-bg-primary);
+  border-radius: $radius-md;
+  border: 1px solid var(--color-border-primary);
+  
+  .selected-date {
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    color: var(--color-text-primary);
+    text-align: center;
+    flex: 1;
+    margin: 0 $spacing-lg;
+  }
+  
+  @include mobile {
+    flex-direction: column;
+    gap: $spacing-md;
+    
+    .selected-date {
+      margin: 0;
+      order: -1;
+    }
+  }
+}
+
+// Time Slots
+.time-slots-container {
+  margin-bottom: $spacing-lg;
+}
+
+.loading-slots {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-2xl;
+  color: var(--color-text-secondary);
+  
+  .loading-spinner {
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 2px solid var(--color-border-primary);
+    border-top: 2px solid var(--color-primary-500);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: $spacing-md;
+  }
+  
+  p {
+    margin: 0;
+    font-size: $font-size-sm;
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.time-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: $spacing-sm;
+  
+  @include mobile {
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: $spacing-xs;
+  }
+}
+
+.time-slot {
+  padding: $spacing-sm;
+  border: 2px solid var(--color-border-primary);
+  border-radius: $radius-sm;
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+  
+  &:hover:not(:disabled) {
+    border-color: var(--color-primary-500);
+    background: var(--color-primary-50);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(14, 165, 233, 0.15);
+  }
+  
+  &.selected {
+    border-color: var(--color-primary-500);
+    background: var(--color-primary-500);
+    color: white;
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+  }
+  
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    
+    &:hover {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+}
+
+.no-slots {
+  text-align: center;
+  padding: $spacing-2xl;
+  color: var(--color-text-secondary);
+  grid-column: 1 / -1;
+  margin: 0 auto;
+  
+  p {
+    margin: 0 0 $spacing-xs 0;
+    font-size: $font-size-sm;
+    
+    &:last-child {
+      font-size: $font-size-xs;
+      color: var(--color-text-tertiary);
+    }
+  }
+}
+
+.selected-slot-info {
+  padding: $spacing-md;
+  background: var(--color-primary-50);
+  border: 1px solid var(--color-primary-200);
+  border-radius: $radius-sm;
+  margin-top: $spacing-lg;
+  
+  p {
+    margin: 0;
+    color: var(--color-primary-700);
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+  }
+}
+
+// Dark Mode Support
+[data-theme="dark"] {
+  .time-selector {
+    background: var(--color-bg-primary);
+    border-color: var(--color-border-secondary);
+  }
+  
+  .date-navigation {
+    background: var(--color-bg-secondary);
+    border-color: var(--color-border-secondary);
+  }
+  
+  .time-slot {
+    background: var(--color-bg-secondary);
+    border-color: var(--color-border-secondary);
+    color: var(--color-text-primary);
+    
+    &:hover:not(:disabled) {
+      background: var(--color-primary-900);
+    }
+  }
+  
+  .selected-slot-info {
+    background: var(--color-primary-900);
+    border-color: var(--color-primary-700);
+    
+    p {
+      color: var(--color-primary-300);
+    }
+  }
+}

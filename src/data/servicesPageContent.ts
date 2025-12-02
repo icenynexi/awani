@@ -1,0 +1,310 @@
+// =============================================================================
+// AWANI COLLECTIONS PAGE CONTENT
+// =============================================================================
+// Our curated collections of luxury alpaca wool clothing
+
+import type { ContentComponent } from '@/types';
+
+export const servicesPageComponents: ContentComponent[] = [
+  {
+    id: 'hero-collections',
+    type: 'hero',
+    title: 'The Collection',
+    content: 'Each piece is entirely one-of-a-kind, handcrafted by genuine Peruvian artisans in the Sacred Valley. Pure alpaca. Zero synthetics. Biodegradable by design.',
+    metadata: {
+      buttons: [
+        {
+          label: 'Contact to Reserve',
+          variant: 'primary',
+          action: 'internal',
+          url: '/contact'
+        },
+        {
+          label: 'View Pricing',
+          variant: 'secondary',
+          action: 'scroll',
+          target: 'pricing'
+        }
+      ],
+      image: '/images/top1.JPG',
+      imageCredit: 'Awani Photography'
+    },
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    id: 'collections-overview',
+    type: 'card',
+    title: 'The Collection',
+    content: 'Each piece is entirely one-of-a-kind, handcrafted by genuine Peruvian artisans using pure alpaca wool from the Sacred Valley. Untreated, undyed, and biodegradable.',
+    metadata: {
+      columns: 3,
+      cards: [
+        {
+          title: 'Ponchos',
+          subtitle: 'Handcrafted in Peru',
+          content: 'Beautiful ponchos in pure Peruvian alpaca wool. Each piece is unique, with natural variations that tell the story of the fiber and the artisan who wove it. Available in various styles and natural colors.',
+          button: {
+            label: 'Contact to Reserve',
+            variant: 'primary',
+            action: 'internal',
+            url: '/contact'
+          },
+          image: '/images/top2.JPG',
+          imageCredit: 'Awani Photography'
+        },
+        {
+          title: 'Kimono Garments',
+          subtitle: 'Rare Shalina Weavings',
+          content: 'Exceptional kimono pieces featuring rare shalina weavings. Each is entirely unique, showcasing traditional Peruvian weaving techniques passed down through generations. These are collector pieces.',
+          button: {
+            label: 'Contact for Availability',
+            variant: 'primary',
+            action: 'internal',
+            url: '/contact'
+          },
+          image: '/images/front1-black.JPG',
+          imageCredit: 'Awani Photography'
+        },
+        {
+          title: 'Pants',
+          subtitle: 'Limited Sizes Available',
+          content: 'Handcrafted alpaca wool pants in three styles. Unfortunately, these pants only come in approximately medium size (waist 28-31). Each pair is one-of-a-kind, crafted with the same reverence for natural materials.',
+          button: {
+            label: 'Check Availability',
+            variant: 'secondary',
+            action: 'internal',
+            url: '/contact'
+          },
+          image: '/images/pants3.JPG',
+          imageCredit: 'Awani Photography'
+        }
+      ]
+    },
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    id: 'pricing',
+    type: 'pricing',
+    title: 'Catalog',
+    content: 'Each piece is entirely one-of-a-kind, handcrafted by genuine Peruvian artisans using pure alpaca wool from the Sacred Valley. Contact me to pay and reserve. I\'ll be in the USA in mid-September and will deliver accordingly.',
+    metadata: {
+      columns: 2,
+      pricing: [
+        {
+          name: 'Poncho',
+          price: '$198 - $240',
+          description: 'Handcrafted ponchos in pure Peruvian alpaca wool. Each piece is unique, with natural variations that tell the story of the fiber and the artisan who wove it. Available in various styles and natural colors.',
+          image: '/images/poncho1.jpg',
+          images: ['/images/poncho1.jpg', '/images/poncho2.jpg', '/images/poncho3.jpg', '/images/poncho4.jpg'],
+          sizes: ['One Size', 'Small', 'Medium', 'Large'],
+          features: [
+            'Pure alpaca, zero synthetics',
+            'Handcrafted in Sacred Valley',
+            'One-of-a-kind pieces',
+            'Untreated and undyed',
+            'Biodegradable by design',
+            'Natural color variations'
+          ],
+          button: {
+            label: 'Buy Now',
+            variant: 'primary',
+            action: 'internal',
+            url: '/contact'
+          },
+          popular: true
+        },
+        {
+          name: 'Kimono',
+          price: 'Contact for Pricing',
+          description: 'Exceptional kimono pieces featuring rare shalina weavings. Each is entirely unique, showcasing traditional Peruvian weaving techniques passed down through generations. These are collector pieces.',
+          image: '/images/kimono1.jpg',
+          images: ['/images/kimono1.jpg', '/images/kimono2.jpg', '/images/kimono3.jpg', '/images/kimono4.jpg'],
+          sizes: ['One Size', 'Small', 'Medium'],
+          features: [
+            'Rare shalina weavings',
+            'Entirely one-of-a-kind',
+            'Traditional techniques',
+            'Sacred Valley craftsmanship',
+            'Limited availability',
+            'Contact for details'
+          ],
+          button: {
+            label: 'Buy Now',
+            variant: 'primary',
+            action: 'internal',
+            url: '/contact'
+          },
+          popular: false
+        },
+        {
+          name: 'Pants',
+          price: '$120',
+          description: 'Handcrafted alpaca wool pants in three styles. Unfortunately, these pants only come in approximately medium size (waist 28-31). Each pair is one-of-a-kind, crafted with the same reverence for natural materials.',
+          image: '/images/pants1.JPG',
+          images: ['/images/pants1.JPG', '/images/pants2.JPG', '/images/pants3.JPG', '/images/pants4.JPG'],
+          sizes: ['Medium (Waist 28-31)'],
+          features: [
+            'Three styles available',
+            'Pure alpaca wool',
+            'Handcrafted in Peru',
+            'Limited sizes (waist 28-31)',
+            'One-of-a-kind',
+            'Contact for availability'
+          ],
+          button: {
+            label: 'Buy Now',
+            variant: 'primary',
+            action: 'internal',
+            url: '/contact'
+          },
+          popular: false
+        },
+        {
+          name: 'Leather',
+          price: '$330 - $380',
+          description: 'Beautiful hand-stitched leatherwork by a local Peruvian artisan. Holsters and bags that carry the same reverence for natural materials and traditional craftsmanship. Various styles available.',
+          image: '/images/leather-front.JPG',
+          images: ['/images/leather-front.JPG', '/images/leather-front2.JPG', '/images/leather-front-brown.JPG', '/images/leather-back-brown.JPG', '/images/leather-pouch.JPG', '/images/leather-strap.JPG'],
+          sizes: ['One Size'],
+          features: [
+            'Hand-stitched leather',
+            'Local Peruvian artisan',
+            'Traditional craftsmanship',
+            'Various styles available',
+            'Contact for pictures',
+            'Supporting local craft'
+          ],
+          button: {
+            label: 'Buy Now',
+            variant: 'primary',
+            action: 'internal',
+            url: '/contact'
+          },
+          popular: false
+        }
+      ]
+    },
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    id: 'care-instructions',
+    type: 'text',
+    title: 'Care Instructions',
+    content: `
+      <div style="background: rgba(239, 68, 68, 0.1); border: 2px solid rgba(239, 68, 68, 0.3); padding: 1.5rem; margin: 2rem 0; border-radius: 8px;">
+        <h4 style="color: #8b5a3c; margin-bottom: 1rem;">⚠️ Critical: Hand Wash Only</h4>
+        <p style="font-weight: 600; margin-bottom: 0.5rem;">IF YOU PUT THESE GARMENTS THROUGH A WASHING MACHINE...THEY WILL BE RUINED.</p>
+        <p>These pieces require gentle, hand-wash care. They are living materials that respond to how you treat them.</p>
+      </div>
+
+      <h3>Washing Instructions</h3>
+      <ul>
+        <li><strong>Hand wash only.</strong> Fill a basin with cool to lukewarm water.</li>
+        <li>Add a small amount of natural shampoo (no bleach, no softeners).</li>
+        <li>Gently submerge garments. Swirl softly. Do not rub, stretch, or wring.</li>
+        <li>Let soak for 3–5 minutes. Rinse gently in clean water.</li>
+      </ul>
+
+      <h3>Drying Instructions</h3>
+      <ul>
+        <li>Gently press excess water out (do not twist).</li>
+        <li>Lay flat on a towel in shaded, ventilated space.</li>
+        <li>Let air dry fully. Avoid direct sun.</li>
+      </ul>
+
+      <div class="content-highlight content-highlight--info" style="margin: 2rem 0; padding: 2rem; background: rgba(184, 160, 133, 0.1); border-left: 4px solid #8b7355;">
+        <h4>Remember</h4>
+        <p>Alpaca breathes with you. These garments rarely ask to be washed—just aired out, like old friends by a fire. Let them rest between wears, and they'll soften, reshape, and continue walking beside you.</p>
+      </div>
+    `,
+    metadata: {
+      textAlign: 'left',
+      maxWidth: 900
+    },
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    id: 'faq',
+    type: 'faq',
+    title: 'Frequently Asked Questions',
+    content: 'Common questions about Awani garments, care, and ordering.',
+    metadata: {
+      faqs: [
+        {
+          question: 'What makes Awani garments special?',
+          answer: 'Each piece is entirely one-of-a-kind, handcrafted by genuine Peruvian artisans in the Sacred Valley using pure alpaca wool. They are untreated, undyed, and biodegradable. Pure alpaca, zero synthetics.'
+        },
+        {
+          question: 'Why are the pieces one-of-a-kind?',
+          answer: 'Natural variations in the alpaca fiber, combined with traditional hand-weaving techniques and each artisan\'s individual touch, ensure that no two pieces are exactly alike. This is especially true for our kimono garments with rare shalina weavings.'
+        },
+        {
+          question: 'Can I wash these in a washing machine?',
+          answer: 'No. IF YOU PUT THESE GARMENTS THROUGH A WASHING MACHINE, THEY WILL BE RUINED. These pieces require gentle hand-washing only. Alpaca\'s natural properties mean they rarely need washing—just airing out between wears.'
+        },
+        {
+          question: 'What sizes are available?',
+          answer: 'Ponchos and kimono garments come in various sizes. Unfortunately, the pants only come in approximately medium size (waist 28-31). Contact me to discuss sizing for made-to-order pieces after the first batch.'
+        },
+        {
+          question: 'When will you be in the USA?',
+          answer: 'I\'ll be in the USA in mid-September and will deliver accordingly. Contact me to pay and reserve your piece.'
+        },
+        {
+          question: 'What is shalina weaving?',
+          answer: 'Shalina is a rare traditional Peruvian weaving technique. Our kimono garments featuring shalina weavings are collector pieces, each entirely unique and showcasing generations of weaving knowledge.'
+        },
+        {
+          question: 'Are new pieces available after the first batch?',
+          answer: 'Yes, new pieces will be made to order after the first batch. This ensures each garment is created with intention, connecting you directly to the artisans who craft it.'
+        },
+        {
+          question: 'What about the leather accessories?',
+          answer: 'There is a local Peruvian woman who makes beautiful hand-stitched leatherwork—holsters and bags. She has many more pieces available. Contact me and I\'ll share more pictures.'
+        },
+        {
+          question: 'Why are these garments biodegradable?',
+          answer: 'Because they are pure alpaca wool with zero synthetics, untreated and undyed, these garments will naturally return to the soil when their journey is complete—just as we do. This is part of honoring the land they came from.'
+        },
+        {
+          question: 'How do I care for my Awani piece?',
+          answer: 'As with all things wild and natural, alpaca responds best to gentle hands and slow care. Honor them, and they will soften with you over time. Hand wash only, air dry, and let them rest between wears. They\'ll continue walking beside you for years.'
+        }
+      ]
+    },
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    id: 'cta-services',
+    type: 'cta',
+    title: 'Contact Me to Pay and Reserve',
+    content: 'I\'ll be in the USA in mid-September and will deliver accordingly. Each piece is waiting to find its home with someone who values natural materials, traditional craftsmanship, and the connection between what we wear and where it comes from.',
+    metadata: {
+      buttons: [
+        {
+          label: 'Contact to Reserve',
+          variant: 'primary',
+          size: 'lg',
+          action: 'internal',
+          url: '/contact'
+        },
+        {
+          label: 'Learn More About Awani',
+          variant: 'secondary',
+          size: 'lg',
+          action: 'internal',
+          url: '/about'
+        }
+      ],
+      backgroundImage: '/images/back1.JPG',
+      imageCredit: 'Awani Photography'
+    },
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  }
+];

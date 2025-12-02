@@ -1,0 +1,165 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://starterkit.example.com/schemas/pageData.schema.json",
+  "title": "Page Data Schema",
+  "description": "Schema for page content data stored in Firebase Storage",
+  "type": "object",
+  "required": ["pageId", "version", "components"],
+  "properties": {
+    "pageId": {
+      "type": "string",
+      "description": "Unique identifier for the page",
+      "pattern": "^[a-z0-9-]+$",
+      "examples": ["home", "about", "services", "contact"]
+    },
+    "version": {
+      "type": "string",
+      "description": "Schema version for migration compatibility",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "default": "1.0.0"
+    },
+    "lastModified": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of last modification"
+    },
+    "seo": {
+      "type": "object",
+      "description": "SEO metadata for the page",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "keywords": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "image": { "type": "string", "format": "uri" },
+        "canonicalUrl": { "type": "string", "format": "uri" }
+      }
+    },
+    "navigation": {
+      "type": "object",
+      "description": "Navigation items for the page",
+      "properties": {
+        "navItems": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/navItem" }
+        },
+        "footerLinks": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/navItem" }
+        },
+        "socialLinks": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/navItem" }
+        }
+      }
+    },
+    "components": {
+      "type": "array",
+      "description": "Array of content components",
+      "items": { "$ref": "#/definitions/component" }
+    }
+  },
+  "definitions": {
+    "component": {
+      "type": "object",
+      "required": ["id", "type", "title", "content"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique component identifier"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "hero",
+            "text",
+            "image",
+            "card",
+            "gallery",
+            "story-gallery",
+            "testimonial",
+            "cta",
+            "features",
+            "stats",
+            "timeline",
+            "pricing",
+            "faq",
+            "team",
+            "logo-cloud",
+            "newsletter",
+            "image-showcase"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "description": "Component title"
+        },
+        "content": {
+          "type": "string",
+          "description": "Component content (may contain HTML)"
+        },
+        "order": {
+          "type": "number",
+          "description": "Display order (0-based)"
+        },
+        "fullWidth": {
+          "type": "boolean",
+          "default": false
+        },
+        "metadata": {
+          "type": "object",
+          "description": "Component-specific configuration"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO 8601 creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO 8601 update timestamp"
+        }
+      }
+    },
+    "navItem": {
+      "type": "object",
+      "required": ["label", "href"],
+      "properties": {
+        "label": { "type": "string" },
+        "href": { "type": "string" },
+        "external": { "type": "boolean", "default": false },
+        "children": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/navItem" }
+        }
+      }
+    },
+    "buttonConfig": {
+      "type": "object",
+      "required": ["label"],
+      "properties": {
+        "label": { "type": "string" },
+        "variant": {
+          "type": "string",
+          "enum": ["primary", "secondary", "ghost"],
+          "default": "primary"
+        },
+        "size": {
+          "type": "string",
+          "enum": ["sm", "md", "lg"],
+          "default": "md"
+        },
+        "action": {
+          "type": "string",
+          "enum": ["scroll", "external", "internal"]
+        },
+        "target": { "type": "string" },
+        "url": { "type": "string" }
+      }
+    }
+  }
+}
+

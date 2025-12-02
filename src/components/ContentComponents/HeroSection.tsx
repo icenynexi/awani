@@ -1,0 +1,125 @@
+// =============================================================================
+// HERO SECTION COMPONENT
+// =============================================================================
+
+import React from 'react';
+import { Button } from '@/components/Button';
+import { createActionHandler, convertButtonToAction } from '@/utils/actionHandler';
+import type { ContentComponent } from '@/types';
+
+interface HeroSectionProps {
+  component: ContentComponent;
+}
+
+/**
+ * Hero Section Component
+ */
+export const HeroSection: React.FC<HeroSectionProps> = ({ component }) => {
+  return <HeroSectionImpl component={component} />;
+};
+
+/**
+ * Hero Section Implementation
+ */
+const HeroSectionImpl: React.FC<{ component: ContentComponent }> = ({ component }) => {
+  const { id, title, content, metadata } = component;
+  
+  const buttons = metadata?.buttons || [];
+  const image = metadata?.image;
+  const imageCredit = metadata?.imageCredit;
+  const fullWidth = component.fullWidth || false;
+  
+  // Convert old ButtonConfig to new ActionConfig
+  const actions = buttons.map(convertButtonToAction);
+  
+  // Build display styles from old metadata
+  const displayStyles: React.CSSProperties = {};
+  if (image && fullWidth) {
+    displayStyles.backgroundImage = `url(${image})`;
+    displayStyles.backgroundSize = 'cover';
+    displayStyles.backgroundPosition = 'center';
+    displayStyles.backgroundRepeat = 'no-repeat';
+  }
+  
+  if (fullWidth && image) {
+    return (
+      <section
+        id={id}
+        className="hero hero-fullwidth-bg"
+        style={displayStyles}
+      >
+        <div className="hero-overlay">
+          <div className="hero-content hero-content-centered">
+            <div className="hero-text">
+              <h1>{title}</h1>
+              <p>{content}</p>
+              
+              {actions.length > 0 && (
+                <div className="hero-actions">
+                  {actions.map((action, index) => (
+                    <Button
+                      key={index}
+                      variant={action.variant || 'primary'}
+                      onClick={createActionHandler(action)}
+                    >
+                      {action.label}
+                    </Button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+        
+        {/* Image Credit - positioned relative to section */}
+        {imageCredit && (
+          <div className="hero-image-credit">
+            <span dangerouslySetInnerHTML={{ __html: imageCredit }} />
+          </div>
+        )}
+      </section>
+    );
+  }
+  
+  return (
+    <section id={id} className="hero">
+      <div className="container">
+        <div className="hero-content">
+          {image && (
+            <div className="hero-image">
+              <img src={image} alt={title} loading="lazy" />
+              {imageCredit && (
+                <div className="hero-image-credit">
+                  <span dangerouslySetInnerHTML={{ __html: imageCredit }} />
+                </div>
+              )}
+            </div>
+          )}
+          
+          <div className="hero-text">
+            <h1>{title}</h1>
+            <p>{content}</p>
+            
+            {actions.length > 0 && (
+              <div className="hero-actions">
+                {actions.map((action, index) => (
+                  <Button
+                    key={index}
+                    variant={action.variant || 'primary'}
+                    onClick={createActionHandler(action)}
+                  >
+                    {action.label}
+                  </Button>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// Export the implementation
+export { HeroSectionImpl };
+

@@ -1,0 +1,48 @@
+// =============================================================================
+// DARK THEME OVERRIDES
+// =============================================================================
+
+@use 'variables' as *;
+
+// Dark Theme Text Fixes
+// -----------------------------------------------------------------------------
+[data-theme="dark"] {
+  // Ensure all text elements have proper contrast
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--color-text-primary);
+  }
+  
+  p, span, div, li {
+    color: var(--color-text-secondary);
+  }
+  
+  // Fix any hardcoded colors that might appear black on dark
+  .faq-question {
+    color: var(--color-text-primary);
+    
+    .question-text {
+      color: var(--color-text-primary);
+    }
+    
+    &.open {
+      background: var(--color-primary-50);
+      color: var(--color-primary-700);
+      
+      .question-text {
+        color: var(--color-primary-700);
+      }
+    }
+  }
+  
+  // Ensure all content sections have proper text colors
+  .content-section {
+    h1, h2, h3, h4, h5, h6 {
+      color: var(--color-text-primary);
+    }
+    
+    p {
+      color: var(--color-text-secondary);
+    }
+  }
+}
+

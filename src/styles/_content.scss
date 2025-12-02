@@ -1,0 +1,447 @@
+// =============================================================================
+// CONTENT STYLES
+// =============================================================================
+// Modular styles for content components, removing inline styles
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Base Content Section
+// -----------------------------------------------------------------------------
+.content-section {
+  padding: $spacing-3xl 0;
+  background-color: var(--color-bg-secondary);
+  transition: background-color $transition-normal;
+
+  &:nth-child(even) {
+    background-color: var(--color-bg-secondary);
+  }
+
+  .container {
+    @include container-responsive;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: $spacing-2xl;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+
+    h2 {
+      color: var(--color-text-primary);
+      margin-bottom: $spacing-sm;
+      font-size: $font-size-3xl;
+      font-weight: $font-weight-bold;
+    }
+
+    p {
+      color: var(--color-text-secondary);
+      font-size: $font-size-lg;
+      line-height: $line-height-relaxed;
+    }
+  }
+
+  // Grid layouts
+  .grid {
+    display: grid;
+    gap: $spacing-xl;
+    
+    &.grid-cols-1 {
+      grid-template-columns: 1fr;
+    }
+    
+    &.grid-cols-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    &.grid-cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    
+    &.grid-cols-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  @include mobile {
+    padding: $spacing-2xl 0;
+
+    .container {
+      padding: 0 $spacing-md;
+    }
+
+    .section-header {
+      margin-bottom: $spacing-xl;
+
+      h2 {
+        font-size: $font-size-2xl;
+      }
+
+      p {
+        font-size: $font-size-base;
+      }
+    }
+
+    .grid {
+      gap: $spacing-lg;
+      grid-template-columns: 1fr !important;
+    }
+  }
+
+  @media (max-width: #{$breakpoint-md - 1px}) {
+    .grid {
+      &.grid-cols-3,
+      &.grid-cols-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  }
+}
+
+// Highlighted Content Sections
+// -----------------------------------------------------------------------------
+.content-highlight {
+  padding: $spacing-xl $spacing-lg;
+  border-radius: $radius-lg;
+  margin: $spacing-xl 0;
+  border-left: 4px solid;
+  background-color: var(--color-bg-secondary);
+  transition: background-color $transition-normal, border-color $transition-normal;
+
+  h3, h4 {
+    margin-top: 0;
+    color: var(--color-text-primary);
+  }
+
+  p {
+    color: var(--color-text-secondary);
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &.content-highlight--warning {
+    background-color: var(--color-error-50);
+    border-left-color: var(--color-error);
+    
+    [data-theme="dark"] & {
+      background-color: rgba(239, 68, 68, 0.1);
+      border-left-color: var(--color-error);
+    }
+  }
+
+  &.content-highlight--success {
+    background-color: var(--color-primary-50);
+    border-left-color: var(--color-primary-200);
+    
+    [data-theme="dark"] & {
+      background-color: rgba(16, 185, 129, 0.1);
+      border-left-color: var(--color-success);
+    }
+  }
+
+  &.content-highlight--info {
+    background-color: var(--color-blue-100);
+    border-left-color: var(--color-info);
+    
+    [data-theme="dark"] & {
+      background-color: rgba(59, 130, 246, 0.1);
+      border-left-color: var(--color-info);
+    }
+  }
+
+  &.content-highlight--gradient {
+    background: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-primary-800) 100%);
+    color: var(--color-bg-primary);
+    border-left-color: var(--color-primary-700);
+
+    h3, h4 {
+      color: var(--color-bg-primary);
+      margin-top: 0;
+    }
+
+    p {
+      color: rgba(255, 255, 255, 0.95);
+    }
+
+    a {
+      color: var(--color-bg-primary);
+      text-decoration: underline;
+      
+      &:hover {
+        opacity: 0.9;
+      }
+    }
+  }
+
+  @include mobile {
+    padding: $spacing-lg $spacing-md;
+    margin: $spacing-lg 0;
+    border-left-width: 3px;
+  }
+}
+
+// Call-to-Action Blocks
+// -----------------------------------------------------------------------------
+.content-cta {
+  @include flex-column-center;
+  text-align: center;
+  padding: $spacing-xl;
+  background-color: var(--color-bg-secondary);
+  border-radius: $radius-lg;
+  margin: $spacing-xl 0;
+
+  .content-cta__title {
+    @include heading($font-size-xl, $font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-bottom: $spacing-sm;
+  }
+
+  .content-cta__description {
+    @include text($font-size-base, $font-weight-normal);
+    color: var(--color-text-secondary);
+    margin-bottom: $spacing-lg;
+    max-width: 800px;
+  }
+
+  .content-cta__button {
+    @include button-primary;
+    font-size: $font-size-base;
+    padding: $spacing-sm $spacing-xl;
+    border-radius: $radius-md;
+
+    &:hover {
+      transform: translateY(-1px);
+    }
+  }
+
+  @include mobile {
+    padding: $spacing-lg;
+    margin: $spacing-lg 0;
+  }
+}
+
+// Enhanced Text Sections
+// -----------------------------------------------------------------------------
+.content-section {
+  &.content-section--highlighted {
+    background: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-primary-800) 100%);
+    color: var(--color-bg-primary);
+    padding: $spacing-2xl $spacing-xl;
+    border-radius: $radius-xl;
+    margin: $spacing-xl 0;
+    text-align: center;
+
+    h2, h3 {
+      color: var(--color-bg-primary);
+      margin-top: 0;
+    }
+
+    p {
+      color: rgba(255, 255, 255, 0.95);
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  @include mobile {
+    &.content-section--highlighted {
+      padding: $spacing-xl $spacing-lg;
+      margin: $spacing-lg 0;
+    }
+  }
+}
+
+// Styled Links in Content
+// -----------------------------------------------------------------------------
+.content-link {
+  display: inline-block;
+  background-color: var(--color-primary-500);
+  color: white;
+  padding: $spacing-sm $spacing-lg;
+  text-decoration: none;
+  border-radius: $radius-md;
+  font-weight: $font-weight-medium;
+  transition: all $transition-fast;
+  margin-top: $spacing-sm;
+
+  &:hover {
+    background-color: var(--color-primary-600);
+    transform: translateY(-1px);
+  }
+
+  @include mobile {
+    display: block;
+    text-align: center;
+  }
+}
+
+// Process Timeline Styles
+// -----------------------------------------------------------------------------
+.content-process {
+  background: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-primary-800) 100%);
+  color: var(--color-bg-primary);
+  padding: $spacing-2xl;
+  border-radius: $radius-xl;
+  margin: $spacing-xl 0;
+  text-align: center;
+
+  .content-process__title {
+    color: var(--color-bg-primary);
+    margin-top: 0;
+    margin-bottom: $spacing-sm;
+  }
+
+  .content-process__description {
+    color: rgba(255, 255, 255, 0.95);
+    margin-bottom: 0;
+  }
+
+  @include mobile {
+    padding: $spacing-xl;
+    margin: $spacing-lg 0;
+  }
+}
+
+// Value Proposition Cards
+// -----------------------------------------------------------------------------
+.content-values {
+  .content-values__item {
+    &:not(:last-child) {
+      margin-bottom: $spacing-xl;
+    }
+  }
+
+  .content-values__title {
+    @include heading($font-size-lg, $font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-bottom: $spacing-sm;
+  }
+
+  .content-values__description {
+    @include text($font-size-base, $font-weight-normal);
+    color: var(--color-text-secondary);
+    line-height: $line-height-relaxed;
+  }
+}
+
+// Enhanced List Styles
+// -----------------------------------------------------------------------------
+.content-list {
+  list-style: none;
+  padding: 0;
+  margin: $spacing-lg 0;
+
+  .content-list__item {
+    position: relative;
+    padding-left: $spacing-xl;
+    margin-bottom: $spacing-md;
+
+    &::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--color-success);
+      font-weight: $font-weight-bold;
+      font-size: $font-size-lg;
+    }
+  }
+}
+
+// Responsive Content Grid
+// -----------------------------------------------------------------------------
+.content-grid {
+  display: grid;
+  gap: $spacing-lg;
+  margin: $spacing-xl 0;
+
+  @include mobile {
+    gap: $spacing-md;
+    margin: $spacing-lg 0;
+  }
+}
+
+// Content Cards with Enhanced Styling
+// -----------------------------------------------------------------------------
+.content-card {
+  @include card;
+  padding: $spacing-xl;
+  height: 100%;
+
+  .content-card__title {
+    @include heading($font-size-lg, $font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-bottom: $spacing-sm;
+  }
+
+  .content-card__subtitle {
+    @include text($font-size-sm, $font-weight-medium);
+    color: var(--color-text-secondary);
+    margin-bottom: $spacing-md;
+  }
+
+  .content-card__description {
+    @include text($font-size-base, $font-weight-normal);
+    color: var(--color-text-secondary);
+    line-height: $line-height-relaxed;
+    margin-bottom: $spacing-lg;
+  }
+
+  .content-card__button {
+    @include button-primary;
+    width: 100%;
+
+    @include desktop {
+      width: auto;
+    }
+  }
+
+  @include mobile {
+    padding: $spacing-lg;
+  }
+}
+
+// Stats Enhancement
+// -----------------------------------------------------------------------------
+.content-stats {
+  .content-stats__value {
+    font-size: $font-size-4xl;
+    font-weight: $font-weight-extrabold;
+    color: var(--color-primary-500);
+    line-height: 1;
+    margin-bottom: $spacing-xs;
+  }
+
+  .content-stats__label {
+    @include heading($font-size-base, $font-weight-medium);
+    color: var(--color-text-primary);
+    margin-bottom: $spacing-xs;
+  }
+
+  .content-stats__description {
+    @include text($font-size-sm, $font-weight-normal);
+    color: var(--color-text-secondary);
+  }
+}
+
+// Responsive Typography Adjustments
+// -----------------------------------------------------------------------------
+@include mobile {
+  .content-highlight,
+  .content-cta,
+  .content-section,
+  .content-card {
+    h2, h3, h4 {
+      font-size: $font-size-lg;
+    }
+
+    p {
+      font-size: $font-size-sm;
+    }
+  }
+}

@@ -1,0 +1,132 @@
+// =============================================================================
+// TESTIMONIAL SECTION STYLES
+// =============================================================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.testimonial-section {
+  .testimonial-grid {
+    display: grid;
+    gap: $spacing-xl;
+    margin-top: $spacing-4xl;
+
+    &.grid-cols-1 {
+      grid-template-columns: 1fr;
+    }
+
+    &.grid-cols-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    &.grid-cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @include mobile {
+      grid-template-columns: 1fr !important;
+      gap: $spacing-lg;
+    }
+
+    // Tablet view - 2 columns for better use of space
+    @media (min-width: #{$breakpoint-sm}) and (max-width: #{$breakpoint-lg - 1px}) {
+      &.grid-cols-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  }
+
+  .testimonial-card {
+    background: var(--color-bg-primary);
+    border-radius: $radius-xl;
+    padding: $spacing-xl;
+    box-shadow: $shadow-md;
+    border: 1px solid var(--color-border-primary);
+    transition: all $transition-normal;
+    position: relative;
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: $shadow-lg;
+    }
+  }
+
+  .testimonial-quote {
+    position: absolute;
+    top: $spacing-lg;
+    left: $spacing-lg;
+    color: var(--color-primary-200);
+    opacity: 0.3;
+  }
+
+  .testimonial-content {
+    margin: $spacing-lg 0;
+    font-size: $font-size-lg;
+    line-height: $line-height-relaxed;
+    color: var(--color-text-secondary);
+    font-style: italic;
+
+    p {
+      margin: 0;
+      white-space: break-spaces;
+    }
+  }
+
+  .testimonial-rating {
+    margin: $spacing-md 0;
+
+    .star {
+      color: var(--color-border-secondary);
+      margin-right: $spacing-xs;
+
+      &.filled {
+        color: var(--color-warning);
+      }
+    }
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+
+    .author-info {
+      display: flex;
+      align-items: center;
+      gap: $spacing-md;
+    }
+
+    .author-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: $radius-full;
+      overflow: hidden;
+      flex-shrink: 0;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    .author-details {
+      .author-name {
+        font-size: $font-size-lg;
+        font-weight: $font-weight-semibold;
+        color: var(--color-text-primary);
+        margin: 0 0 $spacing-xs 0;
+      }
+
+      .author-title {
+        font-size: $font-size-sm;
+        color: var(--color-text-secondary);
+        margin: 0;
+
+        .author-company {
+          color: var(--color-primary-500);
+          font-weight: $font-weight-medium;
+        }
+      }
+    }
+  }
+}

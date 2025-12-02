@@ -1,0 +1,495 @@
+// =============================================================================
+// SHOWCASE COMPONENTS - MODULAR SCSS
+// =============================================================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Image Showcase Component
+// -----------------------------------------------------------------------------
+.image-showcase {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  @include mobile {
+    background-attachment: scroll; // Better performance on mobile
+    min-height: 80vh;
+  }
+
+  .image-showcase-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    transition: opacity $transition-normal;
+  }
+
+  .image-showcase-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: $spacing-4xl $spacing-md;
+
+    @include mobile {
+      padding: $spacing-2xl $spacing-md;
+    }
+  }
+
+  .image-showcase-text {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+
+    &.text-left {
+      text-align: left;
+      margin: 0;
+    }
+
+    &.text-right {
+      text-align: right;
+      margin: 0 0 0 auto;
+    }
+  }
+
+  .image-showcase-title {
+    font-family: $font-family-primary;
+    font-size: $font-size-5xl;
+    font-weight: $font-weight-extrabold;
+    margin-bottom: $spacing-xl;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    color: white !important; // Force white text for readability on image backgrounds
+
+    @include mobile {
+      font-size: $font-size-3xl;
+    }
+
+    @include tablet {
+      font-size: $font-size-4xl;
+    }
+  }
+
+  .image-showcase-description {
+    font-family: $font-family-primary;
+    font-size: $font-size-xl;
+    font-weight: $font-weight-normal;
+    line-height: 1.7;
+    margin-bottom: $spacing-2xl;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    color: rgba(255, 255, 255, 0.9) !important; // Force light text for readability on image backgrounds
+
+    @include mobile {
+      font-size: $font-size-lg;
+    }
+  }
+
+  .image-showcase-actions {
+    @include flex-center;
+    gap: $spacing-lg;
+    flex-wrap: wrap;
+
+    @include mobile {
+      flex-direction: column;
+      align-items: center;
+      gap: $spacing-md;
+
+      .btn {
+        width: 100%;
+        max-width: 300px;
+      }
+    }
+  }
+}
+
+// Image Showcase Variants
+// -----------------------------------------------------------------------------
+.image-showcase--left {
+  .image-showcase-text {
+    text-align: left;
+    margin: 0;
+  }
+
+  .image-showcase-actions {
+    justify-content: flex-start;
+  }
+}
+
+.image-showcase--right {
+  .image-showcase-text {
+    text-align: right;
+    margin: 0 0 0 auto;
+  }
+
+  .image-showcase-actions {
+    justify-content: flex-end;
+  }
+}
+
+.image-showcase--no-overlay {
+  .image-showcase-overlay {
+    display: none;
+  }
+}
+
+.image-showcase--gradient-overlay {
+  .image-showcase-overlay {
+    background: linear-gradient(135deg, var(--color-primary-600), var(--color-secondary-600)) !important;
+  }
+}
+
+// Story Gallery Component
+// -----------------------------------------------------------------------------
+.story-gallery {
+  padding: $spacing-5xl $spacing-md;
+  background: var(--color-bg-primary);
+
+  &:nth-child(even) {
+    background: var(--color-bg-secondary);
+  }
+
+  .story-gallery-header {
+    text-align: center;
+    margin-bottom: $spacing-5xl;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+
+    .story-gallery-title {
+      font-family: $font-family-primary;
+      font-size: $font-size-4xl;
+      font-weight: $font-weight-bold;
+      margin-bottom: $spacing-lg;
+      color: var(--color-text-primary);
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+
+      @include mobile {
+        font-size: $font-size-3xl;
+      }
+    }
+
+    .story-gallery-description {
+      font-family: $font-family-primary;
+      font-size: $font-size-lg;
+      font-weight: $font-weight-normal;
+      color: var(--color-text-secondary);
+      line-height: 1.7;
+      margin: 0;
+    }
+  }
+
+  .story-gallery-grid {
+    display: grid;
+    gap: $spacing-xl;
+    margin-bottom: $spacing-4xl;
+
+    // Column configurations
+    &--1-cols {
+      grid-template-columns: 1fr;
+    }
+
+    &--2-cols {
+      grid-template-columns: repeat(2, 1fr);
+
+      @include mobile {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    &--3-cols {
+      grid-template-columns: repeat(3, 1fr);
+
+      @include mobile {
+        grid-template-columns: 1fr;
+      }
+
+      @include tablet {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    &--4-cols {
+      grid-template-columns: repeat(4, 1fr);
+
+      @include mobile {
+        grid-template-columns: 1fr;
+      }
+
+      @include tablet {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      @include desktop {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    // Gap configurations
+    &--gap-sm {
+      gap: $spacing-md;
+    }
+
+    &--gap-md {
+      gap: $spacing-xl;
+    }
+
+    &--gap-lg {
+      gap: $spacing-2xl;
+    }
+
+    &--gap-xl {
+      gap: $spacing-3xl;
+    }
+  }
+
+  .story-gallery-item {
+    background: var(--color-bg-primary);
+    border-radius: $radius-xl;
+    overflow: hidden;
+    box-shadow: $shadow-md;
+    transition: all $transition-normal;
+    border: 1px solid var(--color-border-primary);
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: $shadow-xl;
+      border-color: var(--color-primary-300);
+    }
+  }
+
+  .story-gallery-image-container {
+    position: relative;
+    overflow: hidden;
+    height: var(--image-height, 300px);
+
+    .story-gallery-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform $transition-normal;
+    }
+
+    .story-gallery-category {
+      position: absolute;
+      top: $spacing-md;
+      left: $spacing-md;
+      background: var(--color-primary-600);
+      color: white;
+      padding: $spacing-xs $spacing-sm;
+      border-radius: $radius-md;
+      font-size: $font-size-xs;
+      font-weight: $font-weight-semibold;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+  }
+
+  .story-gallery-item:hover .story-gallery-image {
+    transform: scale(1.05);
+  }
+
+  .story-gallery-content {
+    padding: $spacing-lg;
+  }
+
+  .story-gallery-item-title {
+    font-family: $font-family-primary;
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    margin-bottom: $spacing-sm;
+    color: var(--color-text-primary);
+    line-height: 1.3;
+  }
+
+  .story-gallery-item-description {
+    font-family: $font-family-primary;
+    font-size: $font-size-sm;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+    margin-bottom: $spacing-md;
+  }
+
+  .story-gallery-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-xs;
+    margin-bottom: $spacing-md;
+
+    .story-gallery-tag {
+      background: var(--color-bg-secondary);
+      color: var(--color-text-tertiary);
+      padding: $spacing-xs $spacing-sm;
+      border-radius: $radius-sm;
+      font-size: $font-size-xs;
+      font-weight: $font-weight-medium;
+      border: 1px solid var(--color-border-primary);
+    }
+  }
+
+  .story-gallery-item-actions {
+    margin-top: $spacing-md;
+  }
+
+  .story-gallery-actions {
+    @include flex-center;
+    gap: $spacing-lg;
+    flex-wrap: wrap;
+
+    @include mobile {
+      flex-direction: column;
+      align-items: center;
+      gap: $spacing-md;
+
+      .btn {
+        width: 100%;
+        max-width: 300px;
+      }
+    }
+  }
+}
+
+// Story Gallery Variants
+// -----------------------------------------------------------------------------
+.story-gallery--compact {
+  .story-gallery-item {
+    .story-gallery-content {
+      padding: $spacing-md;
+    }
+
+    .story-gallery-item-title {
+      font-size: $font-size-lg;
+    }
+
+    .story-gallery-item-description {
+      font-size: $font-size-xs;
+    }
+  }
+}
+
+.story-gallery--spacious {
+  .story-gallery-item {
+    .story-gallery-content {
+      padding: $spacing-xl;
+    }
+
+    .story-gallery-item-title {
+      font-size: $font-size-2xl;
+    }
+
+    .story-gallery-item-description {
+      font-size: $font-size-base;
+    }
+  }
+}
+
+.story-gallery--minimal {
+  .story-gallery-item {
+    box-shadow: none;
+    border: 1px solid var(--color-border-primary);
+
+    &:hover {
+      box-shadow: $shadow-sm;
+    }
+  }
+}
+
+// Responsive Adjustments
+// -----------------------------------------------------------------------------
+@include mobile {
+  .image-showcase {
+    .image-showcase-content {
+      padding: $spacing-xl $spacing-md;
+    }
+
+    .image-showcase-title {
+      font-size: $font-size-2xl;
+    }
+
+    .image-showcase-description {
+      font-size: $font-size-base;
+    }
+  }
+
+  .story-gallery {
+    padding: $spacing-3xl $spacing-md;
+
+    .story-gallery-header {
+      margin-bottom: $spacing-3xl;
+
+      .story-gallery-title {
+        font-size: $font-size-2xl;
+      }
+
+      .story-gallery-description {
+        font-size: $font-size-base;
+      }
+    }
+  }
+}
+
+@include tablet {
+  .story-gallery {
+    .story-gallery-grid {
+      &--3-cols,
+      &--4-cols {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  }
+}
+
+// Background Image Text Utilities
+// -----------------------------------------------------------------------------
+// Utility class to force light text on any component with background image
+.has-background-image {
+  h1, h2, h3, h4, h5, h6, p, span, div {
+    color: white !important;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+  
+  // Ensure buttons remain visible
+  .btn {
+    // Keep button styling but ensure contrast
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+}
+
+// Animation Utilities
+// -----------------------------------------------------------------------------
+.image-showcase--fade-in {
+  animation: fadeInUp 1s ease-out;
+}
+
+.story-gallery--fade-in {
+  animation: fadeInUp 1s ease-out;
+}
+
+.story-gallery-item--hover-lift {
+  transition: transform $transition-normal;
+
+  &:hover {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://awani.earth/sitemap.xml
+
+# Crawl-delay for respectful crawling
+Crawl-delay: 1
+
+# Disallow admin areas (if any exist in future)
+Disallow: /admin/
+Disallow: /api/
+Disallow: /functions/
+
+# Allow all images
+Allow: /images/
+Allow: /assets/

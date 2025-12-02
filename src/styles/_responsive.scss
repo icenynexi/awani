@@ -1,0 +1,370 @@
+// =============================================================================
+// RESPONSIVE OVERRIDES
+// =============================================================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Mobile responsiveness improvements
+// -----------------------------------------------------------------------------
+// Tablet responsive styles
+@include tablet {
+  .footer {
+    padding: $spacing-2xl 0 $spacing-lg;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr 2fr;
+    gap: $spacing-2xl;
+    text-align: left;
+  }
+
+  .footer-brand {
+    text-align: left;
+  }
+
+  .footer-right-group {
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-xl;
+  }
+
+  .footer-links,
+  .footer-social {
+    text-align: left;
+  }
+
+  .footer-newsletter-section {
+    grid-column: 1 / -1;
+    margin-top: $spacing-lg;
+  }
+}
+
+@include mobile {
+  // Base typography adjustments
+  h1 {
+    font-size: $font-size-3xl !important;
+    line-height: 1.2;
+  }
+
+  h2 {
+    font-size: $font-size-2xl !important;
+  }
+
+  h3 {
+    font-size: $font-size-xl !important;
+  }
+
+  h4 {
+    font-size: $font-size-lg !important;
+  }
+
+  p {
+    font-size: $font-size-base;
+    line-height: 1.6;
+  }
+
+  // Hero section mobile improvements
+  .hero,
+  .hero-fullwidth-bg {
+    padding: $spacing-xl 0;
+    min-height: 100vh;
+
+    .hero-content,
+    .hero-content-centered {
+      flex-direction: column;
+      text-align: center;
+      padding: 0 $spacing-md;
+      
+      .hero-text {
+        margin-bottom: $spacing-xl;
+        
+        h1 {
+          font-size: $font-size-4xl !important;
+          line-height: 1.2;
+          margin-bottom: $spacing-sm;
+          color: white;
+        }
+        
+        .hero-subtitle {
+          font-size: $font-size-lg !important;
+          margin-bottom: $spacing-sm;
+          color: white;
+        }
+        
+        p {
+          font-size: $font-size-lg !important;
+          line-height: 1.5;
+          margin-bottom: $spacing-lg;
+          color: white;
+        }
+      }
+      
+      .hero-actions {
+        justify-content: center;
+        flex-direction: column;
+        gap: $spacing-sm;
+        width: 100%;
+
+        .btn {
+          width: 100%;
+          max-width: 300px;
+          padding: $spacing-sm $spacing-lg;
+        }
+      }
+    }
+  }
+  
+  // Card and grid sections - force single column
+  .card-section,
+  .features-section,
+  .stats-section {
+    padding: $spacing-2xl 0;
+
+    .grid {
+      grid-template-columns: 1fr !important;
+      gap: $spacing-lg;
+    }
+  }
+  
+  // Section headers
+  .section-header {
+    text-align: center;
+    margin-bottom: $spacing-xl;
+    
+    h2 {
+      font-size: $font-size-2xl;
+    }
+
+    p {
+      font-size: $font-size-base;
+    }
+  }
+  
+  // Container improvements
+  .container {
+    padding-left: $spacing-md;
+    padding-right: $spacing-md;
+  }
+
+  // Card improvements
+  .card {
+    padding: $spacing-lg;
+    text-align: center;
+
+    &.card-compact {
+      padding: $spacing-md;
+    }
+
+    &.card-spacious {
+      padding: $spacing-lg;
+    }
+  }
+
+  // Pricing cards centered content
+  .pricing-card {
+    text-align: center;
+
+    .pricing-header,
+    .pricing-features,
+    .pricing-actions {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .features-list {
+      text-align: left;
+      max-width: 100%;
+    }
+  }
+
+  // Team cards centered content
+  .team-member {
+    .member-card {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+
+  // Gallery items centered
+  .gallery-item {
+    text-align: center;
+  }
+
+  // Testimonial cards centered
+  .testimonial-card {
+    text-align: center;
+  }
+
+  // Feature items centered
+  .feature-item {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  // Stat items centered
+  .stat-item {
+    text-align: center;
+  }
+
+  // Benefit cards centered
+  .benefit-card {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .benefit-text {
+      text-align: center;
+      width: 100%;
+    }
+  }
+
+  // Content section mobile optimizations
+  .content-section {
+    padding: $spacing-2xl 0;
+
+    .container {
+      padding: 0 $spacing-md;
+    }
+  }
+
+  .hero {
+    padding: $spacing-2xl 0;
+
+    .container {
+      padding: 0 $spacing-md;
+    }
+  }
+
+  // Footer mobile optimizations
+  .footer {
+    padding: $spacing-xl 0 $spacing-lg;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr !important;
+    gap: $spacing-lg;
+    text-align: center;
+  }
+
+  .footer-right-group {
+    grid-template-columns: 1fr !important;
+    gap: $spacing-md;
+  }
+
+  .footer-brand {
+    text-align: center;
+    margin-bottom: $spacing-lg;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .footer-logo {
+      margin: 0 auto $spacing-md;
+    }
+
+    h3 {
+      max-width: none;
+      text-align: center;
+      margin: 0 auto $spacing-sm;
+    }
+
+    p {
+      max-width: none;
+      text-align: center;
+    }
+  }
+
+  .footer-links,
+  .footer-social {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    a {
+      text-align: center;
+    }
+  }
+
+  .footer-newsletter-section {
+    margin: $spacing-lg 0;
+    padding: $spacing-md 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .footer-bottom {
+    padding-left: 0;
+    text-align: center;
+  }
+
+  // Newsletter mobile optimizations
+  .newsletter-signup {
+    &--footer {
+      .newsletter-form-group {
+        flex-direction: column;
+        gap: $spacing-xs;
+      }
+      
+      .newsletter-submit {
+        width: 100%;
+        padding: $spacing-sm $spacing-md;
+      }
+    }
+    
+    &--default {
+      padding: $spacing-2xl 0;
+      
+      .newsletter-title {
+        font-size: $font-size-2xl;
+      }
+      
+      .newsletter-description {
+        font-size: $font-size-base;
+      }
+    }
+  }
+}
+
+// Tablet responsiveness
+// -----------------------------------------------------------------------------
+@media (max-width: #{$breakpoint-md - 1px}) {
+  .hero {
+    .hero-content {
+      .hero-actions {
+        flex-direction: column;
+        align-items: center;
+        
+        .btn {
+          width: 100%;
+          max-width: 300px;
+        }
+      }
+    }
+  }
+  
+  .card-section {
+    .grid {
+      &.grid-cols-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  }
+  
+  .features-section {
+    .grid {
+      &.grid-cols-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  }
+}
+

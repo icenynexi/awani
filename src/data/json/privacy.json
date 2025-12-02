@@ -1,0 +1,38 @@
+{
+  "pageId": "privacy",
+  "version": "1.0.0",
+  "lastModified": "2025-01-27T00:00:00.000Z",
+  "components": [
+    {
+      "id": "hero-privacy",
+      "type": "hero",
+      "title": "Privacy Policy",
+      "content": "Your privacy is important to us. This policy explains how we collect, use, and protect your information.",
+      "metadata": {
+        "image": "/images/back2-black.JPG",
+        "imageCredit": "Awani Photography"
+      },
+      "createdAt": "2025-01-27T00:00:00.000Z",
+      "updatedAt": "2025-01-27T00:00:00.000Z"
+    },
+    {
+      "id": "privacy-content",
+      "type": "text",
+      "title": "Privacy Policy",
+      "content": "\n      <p><strong>Last updated:</strong> 1/27/2025</p>\n      \n      <h3>1. Information We Collect</h3>\n      <p>We collect information you provide directly to us, such as when you:</p>\n      <ul>\n        <li>Contact us through our website or email</li>\n        <li>Place an order for garments or accessories</li>\n        <li>Request information about our collections</li>\n        <li>Subscribe to our newsletter or updates</li>\n      </ul>\n      \n      <h3>2. Types of Information</h3>\n      <p>The information we collect may include:</p>\n      <ul>\n        <li>Personal information (name, email address, phone number, shipping address)</li>\n        <li>Order information (sizing, design preferences, custom order details)</li>\n        <li>Communication records (emails, order inquiries)</li>\n        <li>Technical information (browser type, IP address for analytics)</li>\n      </ul>\n      \n      <h3>3. How We Use Your Information</h3>\n      <p>We use the information we collect to:</p>\n      <ul>\n        <li>Process and fulfill your orders</li>\n        <li>Communicate with you about your orders and our collections</li>\n        <li>Send you relevant updates and information about new pieces</li>\n        <li>Analyze website usage and improve user experience</li>\n        <li>Comply with legal obligations</li>\n      </ul>\n      \n      <h3>4. Information Sharing</h3>\n      <p>We do not sell, trade, or otherwise transfer your personal information to third parties without your consent, except:</p>\n      <ul>\n        <li>To trusted service providers who assist in our operations</li>\n        <li>When required by law or to protect our rights</li>\n        <li>In connection with a business transfer or acquisition</li>\n      </ul>\n      \n      <h3>5. Data Security</h3>\n      <p>We implement appropriate security measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction.</p>\n      \n      <h3>6. Data Retention</h3>\n      <p>We retain your information for as long as necessary to provide our services and comply with legal obligations.</p>\n      \n      <h3>7. Your Rights</h3>\n      <p>You have the right to:</p>\n      <ul>\n        <li>Access your personal information</li>\n        <li>Correct inaccurate information</li>\n        <li>Request deletion of your information</li>\n        <li>Opt out of marketing communications</li>\n      </ul>\n      \n      <h3>8. Cookies and Tracking</h3>\n      <p>Our website may use cookies and similar tracking technologies to enhance your experience and analyze usage patterns.</p>\n      \n      <h3>9. Third-Party Services</h3>\n      <p>We may use third-party services (such as Google Analytics) that have their own privacy policies. We encourage you to review these policies.</p>\n      \n      <h3>10. Changes to This Policy</h3>\n      <p>We may update this privacy policy from time to time. We will notify you of any changes by posting the new policy on this page.</p>\n      \n      <h3>11. Contact Us</h3>\n      <p>If you have questions about this privacy policy, please contact us on our <a href=\"/contact\">contact page</a>.</p>\n    ",
+      "metadata": {
+        "textAlign": "left",
+        "maxWidth": 900
+      },
+      "createdAt": "2025-01-27T00:00:00.000Z",
+      "updatedAt": "2025-01-27T00:00:00.000Z"
+    }
+  ],
+  "seo": {
+    "title": "Privacy Policy - Awani Luxury Alpaca Wool Clothing",
+    "description": "Privacy policy for Awani. Learn how we collect, use, and protect your personal information when you order our luxury alpaca wool clothing.",
+    "keywords": "privacy policy, data protection, Awani, luxury clothing, alpaca wool, customer information",
+    "canonicalUrl": "/privacy",
+    "noIndex": true
+  }
+}
