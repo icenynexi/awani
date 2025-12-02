@@ -28,7 +28,7 @@ const ImageShowcaseImpl: React.FC<{ component: ContentComponent }> = ({ componen
   const backgroundImage = metadata?.backgroundImage || metadata?.image;
   const overlayOpacity = metadata?.overlayOpacity || 0.6;
   const textAlign = metadata?.textAlign || 'center';
-  const minHeight = metadata?.minHeight || '70vh';
+  const minHeight = metadata?.minHeight || '92vh ';
   const overlayColor = metadata?.overlayColor || 'rgba(0, 0, 0, 0.6)';
   const textColor = metadata?.textColor || 'white';
   const showOverlay = metadata?.showOverlay !== false;

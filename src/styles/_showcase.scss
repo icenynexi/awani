@@ -13,7 +13,7 @@
   background-position: center;
   background-repeat: no-repeat;
   background-attachment: fixed;
-  min-height: 70vh;
+  min-height: 92vh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -21,7 +21,7 @@
 
   @include mobile {
     background-attachment: scroll; // Better performance on mobile
-    min-height: 80vh;
+    min-height: 100vh;
   }
 
   .image-showcase-overlay {

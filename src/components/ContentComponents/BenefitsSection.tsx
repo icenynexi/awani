@@ -27,7 +27,7 @@ export const BenefitsSection: React.FC<BenefitsSectionProps> = ({ component }) =
   const { id, title, content, metadata } = component;
   
   const benefits: BenefitItem[] = metadata?.benefits || [];
-  const backgroundColor = metadata?.backgroundColor || 'var(--color-bg-primary)';
+  const backgroundColor = metadata?.backgroundColor || 'var(--color-bg-secondary)';
   const textColor = metadata?.textColor || 'var(--color-text-primary)';
   
   // Slider state

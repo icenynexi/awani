@@ -1,269 +1,258 @@
 // =============================================================================
 // STORYBOOK HERO STYLES
 // =============================================================================
-// Book-style page-turning animation hero component
+// Full-width page slider with corner navigation
 
 @use '../../styles/variables' as *;
 @use '../../styles/mixins' as *;
 
 .storybook-hero {
   width: 100%;
-  min-height: 100vh;
+  max-width: 100vw;
   position: relative;
-  background: linear-gradient(135deg, var(--color-bg-primary) 0%, var(--color-bg-secondary) 100%);
-  padding: $spacing-2xl 0;
   overflow: hidden;
-
-  @include mobile {
-    min-height: auto;
-    padding: $spacing-xl 0;
-  }
+  background: var(--color-bg-primary);
+  box-sizing: border-box;
 }
 
 .storybook-container {
   position: relative;
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 $spacing-lg;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  width: 100%;
+  max-width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
-.storybook-book {
+.storybook-pages-wrapper {
   position: relative;
   width: 100%;
-  max-width: 1200px;
-  height: 80vh;
-  min-height: 600px;
-  perspective: 2000px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  @include tablet {
-    height: 75vh;
-    min-height: 500px;
-  }
-
-  @include mobile {
-    height: auto;
-    min-height: 400px;
-    perspective: 1500px;
-  }
+  max-width: 100%;
+  height: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent; // Remove tap highlight on mobile
+  touch-action: manipulation; // Improve touch responsiveness
+  user-select: none; // Prevent text selection during swipe
+  -webkit-user-select: none;
 }
 
 .storybook-page {
   position: absolute;
-  width: 48%;
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-width: 100%;
   height: 100%;
-  background: var(--color-bg-card);
-  box-shadow: 
-    -5px 0 30px rgba(0, 0, 0, 0.2),
-    inset -1px 0 0 rgba(255, 255, 255, 0.1);
-  transform-style: preserve-3d;
+  background: var(--color-bg-secondary);
   transition: transform 0.6s cubic-bezier(0.645, 0.045, 0.355, 1);
-  backface-visibility: hidden;
-  border-radius: 0 4px 4px 0;
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  padding: 80px 0 0;
+  touch-action: pan-y; // Allow vertical scrolling within page content
+  pointer-events: auto; // Allow touch events to work on page content
+  -webkit-overflow-scrolling: touch; // Smooth scrolling on iOS
   
-  // Page texture/paper effect
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: 
-      repeating-linear-gradient(
-        90deg,
-        transparent,
-        transparent 98px,
-        rgba(0, 0, 0, 0.03) 100px
-      ),
-      repeating-linear-gradient(
-        0deg,
-        transparent,
-        transparent 98px,
-        rgba(0, 0, 0, 0.03) 100px
-      );
-    pointer-events: none;
-    z-index: 1;
-    opacity: 0.5;
+  // Hide pages that are not active
+  &.prev:not(.adjacent-visible),
+  &.next:not(.adjacent-visible) {
+    visibility: hidden;
   }
-
-  // Book binding effect
-  &::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 3px;
-    background: linear-gradient(
-      to right,
-      rgba(0, 0, 0, 0.3) 0%,
-      rgba(0, 0, 0, 0.1) 50%,
-      transparent 100%
-    );
+  
+  &.active,
+  &.adjacent-visible {
+    visibility: visible;
+  }
+  
+  // During drag, disable transitions for smooth following
+  &.dragging {
+    transition: none !important;
+  }
+  
+  // Show adjacent page during drag
+  &.adjacent-visible {
     z-index: 2;
+  }
+  
+  // Sliding animation
+  &.sliding-next {
+    transform: translateX(-100%) !important;
+  }
+  
+  &.sliding-prev {
+    transform: translateX(100%) !important;
+  }
+  
+  // Mobile swipe optimization
+  @include mobile {
+    // Improve touch responsiveness
+    -webkit-overflow-scrolling: touch;
+    will-change: transform;
+    
+    // Prevent text selection during drag
+    &.dragging {
+      user-select: none;
+      -webkit-user-select: none;
+    }
   }
 }
 
 .storybook-page-content {
-  position: relative;
   width: 100%;
-  height: 100%;
+  max-width: 100%;
+  min-height: 100%;
+  overflow-x: hidden; // Prevent horizontal overflow
   overflow-y: auto;
-  padding: $spacing-xl;
-  z-index: 3;
+  box-sizing: border-box;
   
-  // Custom scrollbar
-  &::-webkit-scrollbar {
-    width: 8px;
-  }
-  
-  &::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  
-  &::-webkit-scrollbar-thumb {
-    background: var(--color-border-tertiary);
-    border-radius: $radius-full;
-    
-    &:hover {
-      background: var(--color-primary-600);
-    }
-  }
-
-  @include mobile {
-    padding: $spacing-md;
+  // Ensure content renderer doesn't add constraints
+  .content-renderer {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box;
   }
 }
 
-// Left Page (Previous)
-.storybook-page-left {
-  left: 0;
-  transform-origin: right center;
-  z-index: 1;
-  
-  &.turning {
-    transform: rotateY(-180deg) translateX(100%);
-    z-index: 3;
-  }
-}
-
-// Center Page (Current)
-.storybook-page-center {
-  left: 50%;
-  transform: translateX(-50%);
-  transform-origin: left center;
-  z-index: 2;
-  box-shadow: 
-    5px 0 30px rgba(0, 0, 0, 0.2),
-    -5px 0 30px rgba(0, 0, 0, 0.2),
-    inset 1px 0 0 rgba(255, 255, 255, 0.1),
-    inset -1px 0 0 rgba(255, 255, 255, 0.1);
-  
-  &.turning-next {
-    transform: translateX(-50%) rotateY(-180deg);
-    z-index: 3;
-  }
-  
-  &.turning-prev {
-    transform: translateX(-50%) rotateY(180deg);
-    z-index: 1;
-  }
-  
-  &.is-turning {
-    box-shadow: 
-      10px 0 50px rgba(0, 0, 0, 0.3),
-      inset -1px 0 0 rgba(255, 255, 255, 0.1);
-  }
-}
-
-// Right Page (Next)
-.storybook-page-right {
-  right: 0;
-  transform-origin: left center;
-  z-index: 1;
-  border-radius: 4px 0 0 4px;
-  
-  &.turning {
-    transform: rotateY(180deg) translateX(-100%);
-    z-index: 3;
-  }
-}
-
-// Navigation Arrows
-.storybook-nav {
+// Navigation Container - Flex Layout
+.storybook-navigation {
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  background: rgba(255, 255, 255, 0.9);
-  border: 2px solid var(--color-border-primary);
-  border-radius: 50%;
-  width: 60px;
-  height: 60px;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  max-width: 100%;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-end;
+  justify-content: space-between;
+  z-index: 100;
+  pointer-events: none; // Allow clicks to pass through, but enable on children
+  padding: 0;
+  box-sizing: border-box;
+  min-height: 150px; // Ensure enough space for corners and controls
+  gap: $spacing-xs; // Small gap to prevent overlap
+  overflow: hidden; // Prevent overflow
+  background: var(--color-bg-secondary);
+  mask-image: linear-gradient(to bottom, transparent, black);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black);
+  
+  @include tablet {
+    min-height: 130px;
+  }
+  
+  @include mobile {
+    min-height: 100px;
+    gap: 0; // No gap on mobile to maximize space
+  }
+}
+
+// Curled Page Corner Navigation
+.storybook-corner {
+  pointer-events: auto; // Re-enable clicks
+  background: transparent;
+  border: none;
+  padding: 0;
   cursor: pointer;
   transition: all $transition-normal;
-  z-index: 10;
-  box-shadow: $shadow-lg;
-  color: var(--color-text-primary);
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
   
-  &:hover:not(:disabled) {
-    background: var(--color-primary-500);
-    color: white;
-    border-color: var(--color-primary-500);
-    transform: translateY(-50%) scale(1.1);
-    box-shadow: $shadow-xl;
+  // Reserve space even when hidden (for centering)
+  &.hidden {
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
   }
   
-  &:active:not(:disabled) {
-    transform: translateY(-50%) scale(0.95);
+  &:hover:not(:disabled):not(.hidden) {
+    transform: scale(1.05);
   }
   
-  &:disabled {
-    opacity: 0.3;
+  &:active:not(:disabled):not(.hidden) {
+    transform: scale(0.95);
+  }
+  
+  &:disabled:not(.hidden) {
     cursor: not-allowed;
   }
   
-  &:focus {
+  &:focus:not(.hidden) {
     outline: 2px solid var(--color-primary-500);
     outline-offset: 2px;
+    border-radius: $radius-md;
   }
-
-  @include mobile {
-    width: 50px;
-    height: 50px;
+  
+  .corner-image {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 150px;
+    max-height: 150px;
+    pointer-events: none;
     
-    svg {
-      width: 24px;
-      height: 24px;
+    @include tablet {
+      max-width: 120px;
+      max-height: 120px;
+    }
+    
+    @include mobile {
+      max-width: 80px;
+      max-height: 80px;
     }
   }
 }
 
-.storybook-nav-prev {
-  left: $spacing-lg;
+.storybook-corner-prev {
+  align-self: flex-end;
+  justify-content: flex-start;
+  margin-left: 0; // Sit at the very edge
   
-  @include mobile {
-    left: $spacing-sm;
+  // Left corner: transparent at top-right, visible at bottom-left (outer edge)
+  .corner-image {
+    mask-image: linear-gradient(to bottom left, transparent, black);
+    -webkit-mask-image: linear-gradient(to bottom left, transparent, black);
   }
 }
 
-.storybook-nav-next {
-  right: $spacing-lg;
+.storybook-corner-next {
+  align-self: flex-end;
+  justify-content: flex-end;
+  
+  // Right corner: transparent at top-left, visible at bottom-right (outer edge)
+  .corner-image {
+    mask-image: linear-gradient(to bottom right, transparent, black);
+    -webkit-mask-image: linear-gradient(to bottom right, transparent, black);
+  }
+  margin-right: 0; // Sit at the very edge
+}
+
+
+// Center Controls Container
+.storybook-center-controls {
+  pointer-events: auto; // Re-enable clicks
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-md;
+  flex: 0 1 auto; // Don't grow, allow shrinking
+  min-width: 0; // Allow shrinking if needed
+  margin: 0 auto;
+  padding: $spacing-lg $spacing-md;
+  max-width: 90%; // Prevent overflow, leave space for corners
+  
+  @include tablet {
+    padding: $spacing-md $spacing-sm;
+    max-width: 85%;
+  }
   
   @include mobile {
-    right: $spacing-sm;
+    gap: $spacing-sm;
+    padding: $spacing-sm $spacing-xs;
+    max-width: 75%; // Smaller on mobile to avoid corner overlap
   }
 }
 
@@ -271,11 +260,21 @@
 .storybook-indicators {
   display: flex;
   gap: $spacing-sm;
-  margin-top: $spacing-xl;
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
-  z-index: 10;
+  background: rgba(255, 255, 255, 0.8);
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-full;
+  backdrop-filter: blur(10px);
+  width: 100%;
+  max-width: 100%;
+  
+  @include mobile {
+    padding: $spacing-xs $spacing-sm;
+    gap: $spacing-xs;
+    max-width: calc(100vw - 160px); // Ensure it doesn't overlap corners
+  }
 }
 
 .storybook-indicator {
@@ -321,53 +320,36 @@
 
 // Page Counter
 .storybook-counter {
-  margin-top: $spacing-md;
   font-size: $font-size-sm;
   color: var(--color-text-secondary);
   font-weight: $font-weight-medium;
-  z-index: 10;
-}
-
-// Enhanced book binding effect when pages turn
-.storybook-book.turning {
-  .storybook-page-center {
-    box-shadow: 
-      15px 0 60px rgba(0, 0, 0, 0.4),
-      inset -2px 0 0 rgba(255, 255, 255, 0.2);
-  }
-}
-
-// Loading/transition states
-.storybook-page {
-  &.transitioning {
-    pointer-events: none;
+  background: rgba(255, 255, 255, 0.8);
+  padding: $spacing-xs $spacing-md;
+  border-radius: $radius-full;
+  backdrop-filter: blur(10px);
+  white-space: nowrap;
+  text-align: center;
+  
+  @include mobile {
+    font-size: $font-size-xs;
+    padding: $spacing-xs $spacing-sm;
   }
 }
 
 // Dark theme adjustments
 [data-theme="dark"] {
+  .storybook-hero {
+    background: var(--color-bg-secondary);
+  }
+  
   .storybook-page {
     background: var(--color-bg-secondary);
-    box-shadow: 
-      -5px 0 30px rgba(0, 0, 0, 0.4),
-      inset -1px 0 0 rgba(255, 255, 255, 0.05);
-    
-    &::before {
-      opacity: 0.3;
-    }
   }
   
-  .storybook-page-center {
-    box-shadow: 
-      5px 0 30px rgba(0, 0, 0, 0.4),
-      -5px 0 30px rgba(0, 0, 0, 0.4),
-      inset 1px 0 0 rgba(255, 255, 255, 0.05),
-      inset -1px 0 0 rgba(255, 255, 255, 0.05);
-  }
-  
-  .storybook-nav {
-    background: var(--color-bg-secondary);
-    border-color: var(--color-border-primary);
+  .storybook-indicators,
+  .storybook-counter {
+    background: rgba(0, 0, 0, 0.6);
+    color: var(--color-text-primary);
   }
 }
 
@@ -377,35 +359,24 @@
     transition: transform 0.3s linear;
   }
   
-  .storybook-nav,
+  .storybook-corner,
   .storybook-indicator {
     transition: none;
   }
 }
 
-// Print styles (hide navigation)
+// Print styles
 @media print {
-  .storybook-nav,
+  .storybook-corner,
   .storybook-indicators,
   .storybook-counter {
     display: none;
   }
   
-  .storybook-book {
-    height: auto;
-    perspective: none;
-  }
-  
   .storybook-page {
     position: static;
-    width: 100%;
     page-break-after: always;
     transform: none !important;
-    box-shadow: none;
-  }
-  
-  .storybook-page-center {
-    transform: none !important;
+    height: auto;
   }
 }
-

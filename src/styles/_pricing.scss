@@ -333,6 +333,7 @@
         padding: $spacing-xs 0;
         color: var(--color-text-secondary);
         font-size: $font-size-sm;
+        flex-direction: row;
 
         .feature-check {
           color: var(--color-success);

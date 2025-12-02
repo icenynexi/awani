@@ -160,8 +160,16 @@
 
   // Footer variant (compact)
   &--footer {
+    width: 100%;
+    max-width: 100%;
+
     .newsletter-header--footer {
       margin-bottom: $spacing-md;
+      text-align: center;
+      
+      @include tablet {
+        text-align: left;
+      }
     }
 
     .newsletter-title--footer {
@@ -170,23 +178,43 @@
       margin-bottom: $spacing-xs;
       color: white;
       padding-bottom: $font-size-xs;
+      
+      @include tablet {
+        font-size: $font-size-lg;
+        margin-bottom: $spacing-xs;
+      }
     }
 
     .newsletter-description--footer {
       color: white;
       font-size: $font-size-sm;
       margin: 0;
-      line-height: 1.4;
+      line-height: 1.5;
+      
+      @include tablet {
+        font-size: $font-size-xs;
+        line-height: 1.4;
+        max-width: 100%;
+      }
     }
 
     .newsletter-form-group {
       display: flex;
       gap: $spacing-sm;
       margin-bottom: $spacing-sm;
+      width: 100%;
+      max-width: 100%;
+      flex-direction: column;
+
+      @include tablet {
+        flex-direction: column;
+        gap: $spacing-sm;
+        width: 100%;
+      }
 
       @include mobile {
         flex-direction: column;
-        gap: $spacing-xs;
+        gap: $spacing-sm;
       }
     }
 
@@ -197,6 +225,24 @@
       background: var(--color-bg-secondary);
       border: 1px solid var(--color-border-primary);
       color: var(--color-text-primary);
+      min-width: 0; // Allow shrinking
+      max-width: 100%;
+
+      @include tablet {
+        width: 100%;
+        flex: none;
+        font-size: $font-size-sm;
+        padding: $spacing-sm $spacing-md;
+        margin-bottom: 0;
+        display: block;
+      }
+
+      @include mobile {
+        width: 100%;
+        flex: none;
+        margin-bottom: 0;
+        display: block;
+      }
 
       &::placeholder {
         color: var(--color-text-tertiary);
@@ -219,6 +265,13 @@
       color: white;
       border: 1px solid var(--color-primary-500);
       white-space: nowrap;
+      flex-shrink: 0;
+
+      @include tablet {
+        width: 100%;
+        font-size: $font-size-sm;
+        padding: $spacing-sm $spacing-md;
+      }
 
       &:hover:not(:disabled) {
         background: var(--color-primary-600);

@@ -4,10 +4,13 @@
 // A hero component that displays multiple components as book pages with
 // page-turning animation from left to right
 
-import React, { useState, useEffect, useCallback } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import type { ContentComponent } from '@/types';
 import { ContentRenderer } from '@/components/ContentRenderer';
+import leftCornerAnimated from '@/assets/images/left-animated.gif';
+import rightCornerAnimated from '@/assets/images/right-animated.gif';
+import leftCornerStill from '@/assets/images/left-still.gif';
+import rightCornerStill from '@/assets/images/right-still.gif';
 import './StorybookHero.scss';
 
 interface StorybookHeroProps {
@@ -27,12 +30,33 @@ export const StorybookHero: React.FC<StorybookHeroProps> = ({ component }) => {
   const [currentPage, setCurrentPage] = useState(0);
   const [isTurning, setIsTurning] = useState(false);
   const [direction, setDirection] = useState<'next' | 'prev' | null>(null);
-
+  
+  // Touch swipe states for smooth dragging
+  const [touchStart, setTouchStart] = useState<{ x: number; y: number } | null>(null);
+  const [touchCurrent, setTouchCurrent] = useState<number | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  
+  // Use refs to avoid stale closures in event listeners
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const touchCurrentRef = useRef<number | null>(null);
+  const isDraggingRef = useRef<boolean>(false);
+  const isTurningRef = useRef<boolean>(false);
+  const currentPageRef = useRef<number>(currentPage);
+  const pagesLengthRef = useRef<number>(pages.length);
+  const goToPageRef = useRef<(pageIndex: number, dir: 'next' | 'prev') => void>(() => {
+    // Placeholder - will be set in useEffect
+  });
+  
+  // Define goToPage before useEffects that reference it
   const goToPage = useCallback((pageIndex: number, dir: 'next' | 'prev') => {
     if (pageIndex < 0 || pageIndex >= pages.length || isTurning) return;
     
     setDirection(dir);
     setIsTurning(true);
+    setTouchStart(null);
+    setTouchCurrent(null);
+    setIsDragging(false);
     
     setTimeout(() => {
       setCurrentPage(pageIndex);
@@ -40,11 +64,29 @@ export const StorybookHero: React.FC<StorybookHeroProps> = ({ component }) => {
       setDirection(null);
     }, 600); // Match animation duration
   }, [pages.length, isTurning]);
+  
+  // Keep refs in sync with state
+  useEffect(() => {
+    isTurningRef.current = isTurning;
+    currentPageRef.current = currentPage;
+    pagesLengthRef.current = pages.length;
+    goToPageRef.current = goToPage;
+  }, [isTurning, currentPage, pages.length, goToPage]);
+  
+  useEffect(() => {
+    touchStartRef.current = touchStart;
+    touchCurrentRef.current = touchCurrent;
+    isDraggingRef.current = isDragging;
+  }, [touchStart, touchCurrent, isDragging]);
+
+  // Swipe gesture constants
+  const minSwipeDistance = 50;
+  const swipeThreshold = 0.25; // 25% of screen width to trigger page change
 
   // Handle keyboard navigation
   useEffect(() => {
     const handleKeyPress = (e: KeyboardEvent) => {
-      if (isTurning) return;
+      if (isTurning || isDragging) return;
       
       if (e.key === 'ArrowLeft' && currentPage > 0) {
         goToPage(currentPage - 1, 'prev');
@@ -55,37 +97,163 @@ export const StorybookHero: React.FC<StorybookHeroProps> = ({ component }) => {
 
     window.addEventListener('keydown', handleKeyPress);
     return () => window.removeEventListener('keydown', handleKeyPress);
-  }, [currentPage, pages.length, isTurning, goToPage]);
+  }, [currentPage, pages.length, isTurning, isDragging, goToPage]);
 
-  // Handle swipe gestures for touch devices
-  const [touchStart, setTouchStart] = useState<number | null>(null);
-  const [touchEnd, setTouchEnd] = useState<number | null>(null);
+  // Simple touch handlers for mobile swipe
+  useEffect(() => {
+    const wrapper = wrapperRef.current;
+    if (!wrapper || pages.length === 0) return;
 
-  const minSwipeDistance = 50;
+    let startX = 0;
+    let startY = 0;
 
-  const onTouchStart = (e: React.TouchEvent) => {
-    setTouchEnd(null);
-    setTouchStart(e.targetTouches[0].clientX);
+    const handleTouchStart = (e: TouchEvent) => {
+      if (isTurningRef.current) return;
+      
+      const touch = e.touches[0];
+      if (!touch) return;
+      
+      startX = touch.clientX;
+      startY = touch.clientY;
+      isDraggingRef.current = true;
+      setIsDragging(true);
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      if (!isDraggingRef.current || isTurningRef.current) return;
+      
+      const touch = e.touches[0];
+      if (!touch) return;
+      
+      const deltaX = Math.abs(touch.clientX - startX);
+      const deltaY = Math.abs(touch.clientY - startY);
+      
+      // If horizontal movement is dominant, prevent scrolling
+      if (deltaX > 10 && deltaX > deltaY) {
+        e.preventDefault();
+      }
+    };
+
+    const handleTouchEnd = (e: TouchEvent) => {
+      if (!isDraggingRef.current) {
+        isDraggingRef.current = false;
+        setIsDragging(false);
+        return;
+      }
+      
+      const touch = e.changedTouches[0];
+      if (!touch) {
+        isDraggingRef.current = false;
+        setIsDragging(false);
+        return;
+      }
+      
+      const endX = touch.clientX;
+      const endY = touch.clientY;
+      
+      const deltaX = startX - endX; // Positive = left swipe, Negative = right swipe
+      const deltaY = Math.abs(endY - startY);
+      const swipeDistance = Math.abs(deltaX);
+      
+      // Reset state
+      isDraggingRef.current = false;
+      setIsDragging(false);
+      
+      // Require at least 50px horizontal swipe and horizontal must be greater than vertical
+      if (swipeDistance < 50 || swipeDistance <= deltaY) {
+        return;
+      }
+      
+      // Change page based on swipe direction
+      const pageIndex = currentPageRef.current;
+      if (deltaX > 0 && pageIndex < pagesLengthRef.current - 1) {
+        // Swiped left - next page
+        goToPageRef.current(pageIndex + 1, 'next');
+      } else if (deltaX < 0 && pageIndex > 0) {
+        // Swiped right - previous page
+        goToPageRef.current(pageIndex - 1, 'prev');
+      }
+    };
+
+    const handleTouchCancel = () => {
+      isDraggingRef.current = false;
+      setIsDragging(false);
+    };
+
+    wrapper.addEventListener('touchstart', handleTouchStart, { passive: false });
+    wrapper.addEventListener('touchmove', handleTouchMove, { passive: false });
+    wrapper.addEventListener('touchend', handleTouchEnd, { passive: true });
+    wrapper.addEventListener('touchcancel', handleTouchCancel, { passive: true });
+
+    return () => {
+      wrapper.removeEventListener('touchstart', handleTouchStart);
+      wrapper.removeEventListener('touchmove', handleTouchMove);
+      wrapper.removeEventListener('touchend', handleTouchEnd);
+      wrapper.removeEventListener('touchcancel', handleTouchCancel);
+    };
+  }, []); // Empty dependency array - all values accessed via refs
+
+  // Calculate drag offset for visual feedback
+  const getDragOffset = (): number => {
+    if (!isDragging || touchStart === null || touchCurrent === null) return 0;
+    return touchCurrent - touchStart.x;
   };
 
-  const onTouchMove = (e: React.TouchEvent) => {
-    setTouchEnd(e.targetTouches[0].clientX);
+  // Calculate transform for current page during drag
+  const getCurrentPageTransform = (index: number): string => {
+    const baseTransform = (index - currentPage) * 100;
+    
+    if (isDragging && touchStart !== null && touchCurrent !== null) {
+      const dragOffset = getDragOffset();
+      const screenWidth = window.innerWidth || 375; // Fallback width
+      
+      // Convert pixel offset to percentage
+      const dragPercentage = (dragOffset / screenWidth) * 100;
+      
+      // Limit drag range (can drag up to 100% in either direction)
+      const maxDrag = 100;
+      const clampedDrag = Math.max(-maxDrag, Math.min(maxDrag, dragPercentage));
+      
+      // Current page moves with drag
+      if (index === currentPage) {
+        const newTransform = baseTransform + clampedDrag;
+        return `translateX(${newTransform}%)`;
+      }
+      
+      // Next page (when dragging left) slides in from right
+      if (index === currentPage + 1 && clampedDrag < 0 && currentPage < pages.length - 1) {
+        const newTransform = baseTransform + clampedDrag;
+        return `translateX(${newTransform}%)`;
+      }
+      
+      // Previous page (when dragging right) slides in from left
+      if (index === currentPage - 1 && clampedDrag > 0 && currentPage > 0) {
+        const newTransform = baseTransform + clampedDrag;
+        return `translateX(${newTransform}%)`;
+      }
+    }
+    
+    return `translateX(${baseTransform}%)`;
   };
 
-  const onTouchEnd = () => {
-    if (!touchStart || !touchEnd) return;
-    if (isTurning) return;
-
-    const distance = touchStart - touchEnd;
-    const isLeftSwipe = distance > minSwipeDistance;
-    const isRightSwipe = distance < -minSwipeDistance;
-
-    if (isLeftSwipe && currentPage < pages.length - 1) {
-      goToPage(currentPage + 1, 'next');
+  // Determine if adjacent page should be visible during drag
+  const shouldShowAdjacentPage = (index: number): boolean => {
+    if (!isDragging || touchStart === null || touchCurrent === null) return false;
+    
+    const dragOffset = getDragOffset();
+    const isDraggingLeft = dragOffset < 0;
+    const isDraggingRight = dragOffset > 0;
+    
+    // Show next page when dragging left
+    if (isDraggingLeft && index === currentPage + 1 && currentPage < pages.length - 1) {
+      return true;
     }
-    if (isRightSwipe && currentPage > 0) {
-      goToPage(currentPage - 1, 'prev');
+    // Show previous page when dragging right
+    if (isDraggingRight && index === currentPage - 1 && currentPage > 0) {
+      return true;
     }
+    
+    return false;
   };
 
   const nextPage = () => {
@@ -104,17 +272,6 @@ export const StorybookHero: React.FC<StorybookHeroProps> = ({ component }) => {
     return null;
   }
 
-  // Calculate page indices for display
-  const getPageIndices = () => {
-    const indices: { left: number | null; center: number; right: number | null } = {
-      left: currentPage > 0 ? currentPage - 1 : null,
-      center: currentPage,
-      right: currentPage < pages.length - 1 ? currentPage + 1 : null,
-    };
-    return indices;
-  };
-
-  const pageIndices = getPageIndices();
   const showPrevButton = currentPage > 0;
   const showNextButton = currentPage < pages.length - 1;
 
@@ -122,85 +279,94 @@ export const StorybookHero: React.FC<StorybookHeroProps> = ({ component }) => {
     <section 
       id={id} 
       className="storybook-hero"
-      onTouchStart={onTouchStart}
-      onTouchMove={onTouchMove}
-      onTouchEnd={onTouchEnd}
     >
       <div className="storybook-container">
-        {/* Navigation Arrows */}
-        {showPrevButton && (
-          <button
-            className="storybook-nav storybook-nav-prev"
-            onClick={prevPage}
-            aria-label="Previous page"
-            disabled={isTurning}
-            type="button"
-          >
-            <ChevronLeft size={32} />
-          </button>
-        )}
-
-        {showNextButton && (
-          <button
-            className="storybook-nav storybook-nav-next"
-            onClick={nextPage}
-            aria-label="Next page"
-            disabled={isTurning}
-            type="button"
-          >
-            <ChevronRight size={32} />
-          </button>
-        )}
-
-        {/* Book Container */}
-        <div className="storybook-book">
-          {/* Left Page (Previous) */}
-          {pageIndices.left !== null && (
-            <div className={`storybook-page storybook-page-left ${direction === 'prev' && isTurning ? 'turning' : ''}`}>
-              <div className="storybook-page-content">
-                <ContentRenderer components={[pages[pageIndices.left]]} />
+        {/* Page Container - Full Width */}
+        <div 
+          ref={wrapperRef}
+          className="storybook-pages-wrapper"
+        >
+          {pages.map((page, index) => {
+            const isActive = index === currentPage;
+            const isPrev = index < currentPage;
+            const isNext = index > currentPage;
+            const isSliding = isTurning && isActive;
+            const showAdjacent = shouldShowAdjacentPage(index);
+            
+            return (
+              <div
+                key={page.id}
+                className={`storybook-page ${isActive ? 'active' : ''} ${isPrev ? 'prev' : ''} ${isNext ? 'next' : ''} ${isSliding ? `sliding-${direction}` : ''} ${isDragging ? 'dragging' : ''} ${showAdjacent ? 'adjacent-visible' : ''}`}
+                style={{
+                  transform: getCurrentPageTransform(index),
+                  transition: isDragging ? 'none' : 'transform 0.6s cubic-bezier(0.645, 0.045, 0.355, 1)',
+                }}
+              >
+                <div className="storybook-page-content">
+                  <ContentRenderer components={[page]} />
+                </div>
               </div>
-            </div>
-          )}
-
-          {/* Center Page (Current) */}
-          <div className={`storybook-page storybook-page-center ${direction ? `turning-${direction}` : ''} ${isTurning ? 'is-turning' : ''}`}>
-            <div className="storybook-page-content">
-              <ContentRenderer components={[pages[pageIndices.center]]} />
-            </div>
-          </div>
-
-          {/* Right Page (Next) */}
-          {pageIndices.right !== null && (
-            <div className={`storybook-page storybook-page-right ${direction === 'next' && isTurning ? 'turning' : ''}`}>
-              <div className="storybook-page-content">
-                <ContentRenderer components={[pages[pageIndices.right]]} />
-              </div>
-            </div>
-          )}
+            );
+          })}
         </div>
 
-        {/* Page Indicator Dots */}
-        {pages.length > 1 && (
-          <div className="storybook-indicators">
-            {pages.map((_, index) => (
-              <button
-                key={index}
-                className={`storybook-indicator ${index === currentPage ? 'active' : ''}`}
-                onClick={() => goToPage(index, index > currentPage ? 'next' : 'prev')}
-                aria-label={`Go to page ${index + 1}`}
-                disabled={isTurning}
-                type="button"
-              >
-                <span className="sr-only">Page {index + 1}</span>
-              </button>
-            ))}
-          </div>
-        )}
+        {/* Navigation Container */}
+        <div className="storybook-navigation">
+          {/* Curled Page Corner Navigation - Always render to maintain centering */}
+          <button
+            className={`storybook-corner storybook-corner-prev ${!showPrevButton ? 'hidden' : ''}`}
+            onClick={prevPage}
+            aria-label="Previous page"
+            disabled={isTurning || !showPrevButton}
+            type="button"
+          >
+            <img 
+              src={isTurning && direction === 'prev' ? leftCornerAnimated : leftCornerStill} 
+              alt="Previous page"
+              className="corner-image"
+            />
+          </button>
 
-        {/* Page Counter */}
-        <div className="storybook-counter">
-          Page {currentPage + 1} of {pages.length}
+          {/* Centered Controls */}
+          <div className="storybook-center-controls">
+            {/* Page Indicator Dots */}
+            {pages.length > 1 && (
+              <div className="storybook-indicators">
+                {pages.map((_, index) => (
+                  <button
+                    key={index}
+                    className={`storybook-indicator ${index === currentPage ? 'active' : ''}`}
+                    onClick={() => goToPage(index, index > currentPage ? 'next' : 'prev')}
+                    aria-label={`Go to page ${index + 1}`}
+                    disabled={isTurning}
+                    type="button"
+                  >
+                    <span className="sr-only">Page {index + 1}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* Page Counter */}
+            <div className="storybook-counter">
+              Page {currentPage + 1} of {pages.length}
+            </div>
+          </div>
+
+          {/* Next Corner - Always render to maintain centering */}
+          <button
+            className={`storybook-corner storybook-corner-next ${!showNextButton ? 'hidden' : ''}`}
+            onClick={nextPage}
+            aria-label="Next page"
+            disabled={isTurning || !showNextButton}
+            type="button"
+          >
+            <img 
+              src={isTurning && direction === 'next' ? rightCornerAnimated : rightCornerStill} 
+              alt="Next page"
+              className="corner-image"
+            />
+          </button>
         </div>
       </div>
     </section>
