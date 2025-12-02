@@ -47,7 +47,7 @@ export const NotFoundPage: React.FC = () => {
       
       <Footer
         brand="Awani"
-        description="Biofield Tuning and sound healing services with Christina on Ometepe Island. Transform your life through energy healing."
+        description="Luxury alpaca wool clothing made from organic fibers. Handcrafted by Peruvian artisans in the Sacred Valley. Sustainable high-end fashion."
         links={footerLinks}
         socialLinks={socialLinks}
       />

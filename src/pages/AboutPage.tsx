@@ -37,7 +37,7 @@ export const AboutPage: React.FC = () => {
       
       <Footer
         brand="Awani"
-        description="Meet Christina, Biofield Tuning practitioner and sound healer on Ometepe Island. Learn about her healing journey and methodology."
+        description="Learn about Awani's commitment to creating luxury clothing from organic alpaca wool. Discover our story, values, and the artisans who bring our designs to life."
         links={footerLinks}
         socialLinks={socialLinks}
       />

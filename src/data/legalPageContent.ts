@@ -11,7 +11,7 @@ export const termsPageComponents: ContentComponent[] = [
     title: 'Terms of Service',
     content: 'Please read these terms carefully before using our services.',
     metadata: {
-      image: '/images/back1-brown.JPG',
+      image: '/images/back1-brown.jpg',
       imageCredit: 'Hannah Spray Photography<br><a href="https://www.hannahsprayphotography.com" target="_blank" rel="noopener noreferrer">www.hannahsprayphotography.com</a>'
     },
     createdAt: new Date(),
@@ -97,7 +97,7 @@ export const privacyPageComponents: ContentComponent[] = [
     title: 'Privacy Policy',
     content: 'Your privacy is important to us. This policy explains how we collect, use, and protect your information.',
     metadata: {
-      image: '/images/back2-black.JPG',
+      image: '/images/back2-black.jpg',
       imageCredit: 'Hannah Spray Photography<br><a href="https://www.hannahsprayphotography.com" target="_blank" rel="noopener noreferrer">www.hannahsprayphotography.com</a>'
     },
     createdAt: new Date(),
@@ -189,7 +189,7 @@ export const notFoundPageComponents: ContentComponent[] = [
     title: '404 - Page Not Found',
     content: 'The page you\'re looking for doesn\'t exist or has been moved.',
     metadata: {
-      image: '/images/back1-black.JPG',
+      image: '/images/back1-black.jpg',
       imageCredit: 'Hannah Spray Photography<br><a href="https://www.hannahsprayphotography.com" target="_blank" rel="noopener noreferrer">www.hannahsprayphotography.com</a>'
     },
     createdAt: new Date(),
@@ -211,8 +211,8 @@ export const notFoundPageComponents: ContentComponent[] = [
       <p>Here are some helpful links to get you back on track:</p>
       <ul>
         <li><a href="/">Go to Homepage</a> - Start from the beginning</li>
-        <li><a href="/services">View Collections</a> - See our pieces</li>
-        <li><a href="/services">Browse Collections</a> - Check out our garments</li>
+        <li><a href="/collections">View Collections</a> - See our pieces</li>
+        <li><a href="/collections">Browse Collections</a> - Check out our garments</li>
         <li><a href="/about">About Us</a> - Learn more about Awani</li>
         <li><a href="/contact">Contact Us</a> - Get in touch with us</li>
       </ul>

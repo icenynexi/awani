@@ -8,7 +8,7 @@ import type { ContentComponent, NavItem } from '@/types';
 // Navigation items
 export const navItems: NavItem[] = [
   { label: 'Home', href: '/' },
-  { label: 'Collections', href: '/services' },
+  { label: 'Collections', href: '/collections' },
   { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ];
@@ -45,7 +45,7 @@ export const homePageComponents: ContentComponent[] = [
           variant: 'primary',
           size: 'lg',
           action: 'internal',
-          url: '/services'
+          url: '/collections'
         },
         {
           label: 'Our Story',
@@ -95,7 +95,7 @@ export const homePageComponents: ContentComponent[] = [
         {
           title: 'Made to Order',
           description: 'After our first batch, new pieces will be made to order. This ensures each garment is created with intention and care, connecting you directly to the artisans who craft it.',
-          icon: 'fi-ts-user'
+          icon: 'fi-ts-gift'
         }
       ]
     },
@@ -126,7 +126,7 @@ export const homePageComponents: ContentComponent[] = [
       textAlign: 'left',
       maxWidth: 900,
       imagePosition: 'left',
-      image: '/images/top1.JPG',
+      image: '/images/top1.jpg',
       imageAlt: 'The Story of Awani',
       imageCredit: 'Awani Photography'
     },
@@ -139,7 +139,7 @@ export const homePageComponents: ContentComponent[] = [
     title: 'From Fiber to Fashion',
     content: 'Witness the journey of our alpaca wool from the Andean highlands to your wardrobe. Each step of our process—from shearing to spinning, dyeing to weaving—is carried out with meticulous attention to detail and respect for traditional craftsmanship.',
     metadata: {
-      backgroundImage: '/images/front-style.JPG',
+      backgroundImage: '/images/front-style.jpg',
       overlayOpacity: 0.6,
       buttons: [
         {
@@ -147,7 +147,7 @@ export const homePageComponents: ContentComponent[] = [
           variant: 'primary',
           size: 'lg',
           action: 'internal',
-          url: '/services'
+          url: '/collections'
         },
         {
           label: 'Our Process',
@@ -175,14 +175,14 @@ export const homePageComponents: ContentComponent[] = [
         <p>Less washing means more harmony with your skin, your water, and our earth. Alpaca's natural properties mean your garment becomes a companion that adapts to you, rather than something that needs constant maintenance.</p>
       </div>
 
-      <div style="background: rgba(239, 68, 68, 0.1); border: 2px solid rgba(239, 68, 68, 0.3); padding: 1.5rem; margin: 2rem 0; border-radius: 8px;">
+      <div style="background: rgb(97 64 10 / 10%); border: 2px solid rgba(239, 68, 68, 0.3); padding: 1.5rem; margin: 2rem 0; border-radius: 8px;">
         <h4 style="color: #8b5a3c; margin-bottom: 1rem;">⚠️ Important Care Notice</h4>
         <p style="font-weight: 600; margin-bottom: 0.5rem;">IF YOU PUT THESE GARMENTS THROUGH A WASHING MACHINE...THEY WILL BE RUINED.</p>
         <p>These pieces require gentle, hand-wash care. They are living materials that respond to how you treat them. Honor them, and they will honor you.</p>
       </div>
       
       <div style="text-align: center; margin-top: 2rem;">
-        <a href="/services" class="btn btn-primary" style="margin-right: 1rem;">The Collection</a>
+        <a href="/collections" class="btn btn-primary" style="margin-right: 1rem;">The Collection</a>
         <a href="/about" class="btn btn-secondary">Care Guide</a>
       </div>
     `,
@@ -250,7 +250,7 @@ export const homePageComponents: ContentComponent[] = [
           variant: 'primary',
           size: 'lg',
           action: 'internal',
-          url: '/services'
+          url: '/collections'
         }
       ]
     },
@@ -269,20 +269,20 @@ export const homePageComponents: ContentComponent[] = [
           title: 'First Batch Collection',
           subtitle: 'Available Now',
           content: 'Our initial collection of ponchos, kimono garments, and accessories, each entirely one-of-a-kind. These pieces are ready to find their home with someone who values natural materials and traditional craftsmanship.',
-          image: '/images/pants1.JPG',
+          image: '/images/pants1.jpg',
           imageCredit: 'Awani Photography',
           button: {
             label: 'View Collection',
             variant: 'primary',
             action: 'internal',
-            url: '/services'
+            url: '/collections'
           }
         },
         {
           title: 'Made to Order',
           subtitle: 'After First Batch',
           content: 'New pieces will be made to order, ensuring each garment is created with intention and care. Connect directly with the process, from fiber selection to the final handcrafted details.',
-          image: '/images/pants2.JPG',
+          image: '/images/pants2.jpg',
           imageCredit: 'Awani Photography',
           button: {
             label: 'Contact to Order',
@@ -295,7 +295,7 @@ export const homePageComponents: ContentComponent[] = [
           title: 'Leather Accessories',
           subtitle: 'Hand-Stitched Craft',
           content: 'A local Peruvian woman creates beautiful hand-stitched leatherwork—holsters and bags that carry the same reverence for natural materials. Contact us to see more pictures and learn about these unique pieces.',
-          image: '/images/leather-front.JPG',
+          image: '/images/leather-front.jpg',
           imageCredit: 'Awani Photography',
           button: {
             label: 'Contact for Details',
@@ -316,7 +316,7 @@ export const homePageComponents: ContentComponent[] = [
     content: `
       <p>As with all things wild and natural, alpaca responds best to gentle hands and slow care. Honor them, and they will soften with you over time.</p>
 
-      <div style="background: rgba(239, 68, 68, 0.1); border: 2px solid rgba(239, 68, 68, 0.3); padding: 1.5rem; margin: 2rem 0; border-radius: 8px;">
+      <div style="background: rgb(97 64 10 / 10%); border: 2px solid rgba(239, 68, 68, 0.3); padding: 1.5rem; margin: 2rem 0; border-radius: 8px;">
         <h4 style="color: #8b5a3c; margin-bottom: 1rem;">⚠️ Critical: Hand Wash Only</h4>
         <p style="font-weight: 600;">IF YOU PUT THESE GARMENTS THROUGH A WASHING MACHINE...THEY WILL BE RUINED.</p>
       </div>
@@ -355,7 +355,7 @@ export const homePageComponents: ContentComponent[] = [
     content: 'I\'ll be in the USA in mid-September and will deliver accordingly. Each piece is waiting to find its home with someone who values natural materials, traditional craftsmanship, and the connection between what we wear and where it comes from.',
     fullWidth: true,
     metadata: {
-      image: '/images/top2.JPG',
+      image: '/images/top2.jpg',
       overlayOpacity: 0.6,
       minHeight: '70vh',
       imageCredit: 'Awani Photography',
@@ -365,7 +365,7 @@ export const homePageComponents: ContentComponent[] = [
           variant: 'primary',
           size: 'lg',
           action: 'internal',
-          url: '/services'
+          url: '/collections'
         },
         {
           label: 'Contact Me',

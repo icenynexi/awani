@@ -158,7 +158,7 @@ export const serviceStructuredData = {
   },
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
-    "name": "Biofield Tuning Services",
+    "name": "Awani Collections & Custom Craftsmanship",
     "itemListElement": [
       {
         "@type": "Offer",
@@ -206,7 +206,7 @@ export const serviceImagesStructuredData = {
   "@type": "ImageGallery",
   "name": "Awani Luxury Collections",
   "description": "Visual representation of our luxury alpaca wool collections: Essential pieces, luxury designs, custom made-to-order, and limited editions.",
-  "url": "https://awani.earth/services",
+  "url": "https://awani.earth/collections",
   "image": [
     {
       "@type": "ImageObject",
@@ -263,7 +263,7 @@ export const seoData = {
     title: "Awani Collections - Luxury Alpaca Wool Clothing",
     description: "Explore our curated collections of luxury alpaca wool clothing. Essential pieces for everyday wear, luxury designs for special occasions, and custom made-to-order garments tailored to you.",
     keywords: "alpaca wool clothing, luxury collections, essential collection, luxury collection, custom clothing, made-to-order, sustainable fashion, organic alpaca, luxury sweaters",
-    canonicalUrl: "/services",
+    canonicalUrl: "/collections",
     structuredData: [serviceStructuredData, businessStructuredData, serviceImagesStructuredData]
   },
   contact: {

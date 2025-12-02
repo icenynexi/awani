@@ -168,7 +168,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
       <div className={cn('contact-form-success', className)}>
         <div className="success-message">
           <h3>Thank You!</h3>
-          <p>Your message has been sent successfully. I'll get back to you within 24 hours to discuss your healing goals and how Biofield Tuning can support your wellness journey.</p>
+          <p>Your message has been sent successfully. I'll get back to you within 24 hours to answer your questions about our collections or help you reserve your piece.</p>
           <Button
             variant="secondary"
             onClick={() => {
@@ -229,7 +229,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
 
 
       <div className="input-group">
-        <label htmlFor="message">Healing Goals & Details *</label>
+        <label htmlFor="message">Message *</label>
         <textarea
           id="message"
           name="message"
@@ -237,7 +237,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
           onChange={handleInputChange}
           className={errors.message ? 'error' : ''}
           rows={6}
-          placeholder="Tell us about your healing goals, current challenges, and what you hope to achieve through Biofield Tuning..."
+          placeholder="Tell us about the piece you're interested in, ask questions about sizing or care, or let us know how we can help..."
         />
         {errors.message && <span className="field-error">{errors.message}</span>}
       </div>
@@ -251,7 +251,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
             checked={formData.subscribeToNewsletter || false}
             onChange={handleInputChange}
           />
-          <span>Subscribe to our newsletter for wellness tips, healing insights, and exclusive offers</span>
+          <span>Subscribe to our newsletter for new collection updates, care tips, and exclusive offers</span>
         </label>
       </div>
 

@@ -1,0 +1,64 @@
+// =============================================================================
+// SHOPPING BAG ICON STYLES
+// =============================================================================
+
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.shopping-bag-icon {
+  position: relative;
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+  padding: $spacing-sm;
+  border-radius: $radius-md;
+  transition: all $transition-fast;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  
+  .bag-icon {
+    transition: transform $transition-fast;
+  }
+  
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    
+    .bag-icon {
+      transform: scale(1.1);
+    }
+  }
+  
+  &:focus {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 2px;
+  }
+  
+  &:active {
+    transform: scale(0.95);
+  }
+  
+  .bag-badge {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background-color: var(--color-primary-500);
+    color: white;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    border-radius: $radius-full;
+    min-width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 $spacing-xs;
+    line-height: 1;
+    box-shadow: $shadow-sm;
+    border: 2px solid var(--color-bg-nav);
+  }
+}
+

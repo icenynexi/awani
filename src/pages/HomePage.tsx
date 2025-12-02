@@ -13,7 +13,7 @@ import { seoData } from '@/data/seoData';
 
 export const HomePage: React.FC = () => {
   // Analytics tracking with automatic page views, scroll depth, and time on page
-  useAnalytics('Awani - Biofield Tuning & Energy Healing');
+  useAnalytics('Awani - Luxury Alpaca Wool Clothing');
   
   // Load page data with caching and Firebase integration
   const { data, loading, error, reload } = usePageData('home', {
@@ -68,7 +68,7 @@ export const HomePage: React.FC = () => {
       
       <Footer
         brand="Awani"
-        description="Biofield Tuning and sound healing services with Christina on Ometepe Island. Transform your life through energy healing."
+        description="Luxury alpaca wool clothing made from organic fibers. Handcrafted by Peruvian artisans in the Sacred Valley. Sustainable high-end fashion."
         links={footerLinks}
         socialLinks={socialLinks}
       />

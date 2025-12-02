@@ -1,0 +1,411 @@
+// =============================================================================
+// STORYBOOK HERO STYLES
+// =============================================================================
+// Book-style page-turning animation hero component
+
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.storybook-hero {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  background: linear-gradient(135deg, var(--color-bg-primary) 0%, var(--color-bg-secondary) 100%);
+  padding: $spacing-2xl 0;
+  overflow: hidden;
+
+  @include mobile {
+    min-height: auto;
+    padding: $spacing-xl 0;
+  }
+}
+
+.storybook-container {
+  position: relative;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 $spacing-lg;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.storybook-book {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  height: 80vh;
+  min-height: 600px;
+  perspective: 2000px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @include tablet {
+    height: 75vh;
+    min-height: 500px;
+  }
+
+  @include mobile {
+    height: auto;
+    min-height: 400px;
+    perspective: 1500px;
+  }
+}
+
+.storybook-page {
+  position: absolute;
+  width: 48%;
+  height: 100%;
+  background: var(--color-bg-card);
+  box-shadow: 
+    -5px 0 30px rgba(0, 0, 0, 0.2),
+    inset -1px 0 0 rgba(255, 255, 255, 0.1);
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.645, 0.045, 0.355, 1);
+  backface-visibility: hidden;
+  border-radius: 0 4px 4px 0;
+  overflow: hidden;
+  
+  // Page texture/paper effect
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 98px,
+        rgba(0, 0, 0, 0.03) 100px
+      ),
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 98px,
+        rgba(0, 0, 0, 0.03) 100px
+      );
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.5;
+  }
+
+  // Book binding effect
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.3) 0%,
+      rgba(0, 0, 0, 0.1) 50%,
+      transparent 100%
+    );
+    z-index: 2;
+  }
+}
+
+.storybook-page-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  padding: $spacing-xl;
+  z-index: 3;
+  
+  // Custom scrollbar
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: var(--color-border-tertiary);
+    border-radius: $radius-full;
+    
+    &:hover {
+      background: var(--color-primary-600);
+    }
+  }
+
+  @include mobile {
+    padding: $spacing-md;
+  }
+}
+
+// Left Page (Previous)
+.storybook-page-left {
+  left: 0;
+  transform-origin: right center;
+  z-index: 1;
+  
+  &.turning {
+    transform: rotateY(-180deg) translateX(100%);
+    z-index: 3;
+  }
+}
+
+// Center Page (Current)
+.storybook-page-center {
+  left: 50%;
+  transform: translateX(-50%);
+  transform-origin: left center;
+  z-index: 2;
+  box-shadow: 
+    5px 0 30px rgba(0, 0, 0, 0.2),
+    -5px 0 30px rgba(0, 0, 0, 0.2),
+    inset 1px 0 0 rgba(255, 255, 255, 0.1),
+    inset -1px 0 0 rgba(255, 255, 255, 0.1);
+  
+  &.turning-next {
+    transform: translateX(-50%) rotateY(-180deg);
+    z-index: 3;
+  }
+  
+  &.turning-prev {
+    transform: translateX(-50%) rotateY(180deg);
+    z-index: 1;
+  }
+  
+  &.is-turning {
+    box-shadow: 
+      10px 0 50px rgba(0, 0, 0, 0.3),
+      inset -1px 0 0 rgba(255, 255, 255, 0.1);
+  }
+}
+
+// Right Page (Next)
+.storybook-page-right {
+  right: 0;
+  transform-origin: left center;
+  z-index: 1;
+  border-radius: 4px 0 0 4px;
+  
+  &.turning {
+    transform: rotateY(180deg) translateX(-100%);
+    z-index: 3;
+  }
+}
+
+// Navigation Arrows
+.storybook-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid var(--color-border-primary);
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all $transition-normal;
+  z-index: 10;
+  box-shadow: $shadow-lg;
+  color: var(--color-text-primary);
+  
+  &:hover:not(:disabled) {
+    background: var(--color-primary-500);
+    color: white;
+    border-color: var(--color-primary-500);
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: $shadow-xl;
+  }
+  
+  &:active:not(:disabled) {
+    transform: translateY(-50%) scale(0.95);
+  }
+  
+  &:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+  
+  &:focus {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 2px;
+  }
+
+  @include mobile {
+    width: 50px;
+    height: 50px;
+    
+    svg {
+      width: 24px;
+      height: 24px;
+    }
+  }
+}
+
+.storybook-nav-prev {
+  left: $spacing-lg;
+  
+  @include mobile {
+    left: $spacing-sm;
+  }
+}
+
+.storybook-nav-next {
+  right: $spacing-lg;
+  
+  @include mobile {
+    right: $spacing-sm;
+  }
+}
+
+// Page Indicators (Dots)
+.storybook-indicators {
+  display: flex;
+  gap: $spacing-sm;
+  margin-top: $spacing-xl;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  z-index: 10;
+}
+
+.storybook-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-border-secondary);
+  border: 2px solid var(--color-border-primary);
+  cursor: pointer;
+  transition: all $transition-fast;
+  padding: 0;
+  
+  &:hover:not(:disabled) {
+    background: var(--color-primary-400);
+    border-color: var(--color-primary-500);
+    transform: scale(1.2);
+  }
+  
+  &.active {
+    background: var(--color-primary-500);
+    border-color: var(--color-primary-600);
+    width: 32px;
+    border-radius: $radius-full;
+  }
+  
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+}
+
+// Page Counter
+.storybook-counter {
+  margin-top: $spacing-md;
+  font-size: $font-size-sm;
+  color: var(--color-text-secondary);
+  font-weight: $font-weight-medium;
+  z-index: 10;
+}
+
+// Enhanced book binding effect when pages turn
+.storybook-book.turning {
+  .storybook-page-center {
+    box-shadow: 
+      15px 0 60px rgba(0, 0, 0, 0.4),
+      inset -2px 0 0 rgba(255, 255, 255, 0.2);
+  }
+}
+
+// Loading/transition states
+.storybook-page {
+  &.transitioning {
+    pointer-events: none;
+  }
+}
+
+// Dark theme adjustments
+[data-theme="dark"] {
+  .storybook-page {
+    background: var(--color-bg-secondary);
+    box-shadow: 
+      -5px 0 30px rgba(0, 0, 0, 0.4),
+      inset -1px 0 0 rgba(255, 255, 255, 0.05);
+    
+    &::before {
+      opacity: 0.3;
+    }
+  }
+  
+  .storybook-page-center {
+    box-shadow: 
+      5px 0 30px rgba(0, 0, 0, 0.4),
+      -5px 0 30px rgba(0, 0, 0, 0.4),
+      inset 1px 0 0 rgba(255, 255, 255, 0.05),
+      inset -1px 0 0 rgba(255, 255, 255, 0.05);
+  }
+  
+  .storybook-nav {
+    background: var(--color-bg-secondary);
+    border-color: var(--color-border-primary);
+  }
+}
+
+// Accessibility improvements
+@media (prefers-reduced-motion: reduce) {
+  .storybook-page {
+    transition: transform 0.3s linear;
+  }
+  
+  .storybook-nav,
+  .storybook-indicator {
+    transition: none;
+  }
+}
+
+// Print styles (hide navigation)
+@media print {
+  .storybook-nav,
+  .storybook-indicators,
+  .storybook-counter {
+    display: none;
+  }
+  
+  .storybook-book {
+    height: auto;
+    perspective: none;
+  }
+  
+  .storybook-page {
+    position: static;
+    width: 100%;
+    page-break-after: always;
+    transform: none !important;
+    box-shadow: none;
+  }
+  
+  .storybook-page-center {
+    transform: none !important;
+  }
+}
+

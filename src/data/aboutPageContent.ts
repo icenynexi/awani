@@ -13,7 +13,7 @@ export const aboutPageComponents: ContentComponent[] = [
     content: 'Awani is the Quechua word for "I Weave." This is a co-op project, alpaca textiles are sourced locally and crafted by Peruvian artisans in the Sacred Valley. Each piece carries the story of the land and the hands that created it.',
     fullWidth: false,
     metadata: {
-      image: '/images/front-style2.JPG',
+      image: '/images/front-style2.jpg',
       overlayOpacity: 0.5,
       minHeight: '80vh',
       buttons: [
@@ -22,7 +22,7 @@ export const aboutPageComponents: ContentComponent[] = [
           variant: 'primary',
           size: 'lg',
           action: 'internal',
-          url: '/services'
+          url: '/collections'
         },
         {
           label: 'Contact Us',
@@ -122,7 +122,7 @@ export const aboutPageComponents: ContentComponent[] = [
         {
           title: 'Untreated & Undyed',
           description: 'This clothing is untreated, undyed, and biodegradable. We honor the natural colors and properties of alpaca wool, allowing each piece to speak in its own voice.',
-          icon: 'fi-ts-palette'
+          icon: 'fi-ts-hand-holding-seeding'
         },
         {
           title: 'Traditional Weaving',
@@ -142,7 +142,7 @@ export const aboutPageComponents: ContentComponent[] = [
         {
           title: 'Made to Order',
           description: 'After the first batch, new pieces will be made to order. This ensures each garment is created with intention, connecting you directly to the artisans who craft it.',
-          icon: 'fi-ts-user'
+          icon: 'fi-ts-gift'
         }
       ]
     },
@@ -182,102 +182,37 @@ export const aboutPageComponents: ContentComponent[] = [
     updatedAt: new Date(),
   },
   {
-    id: 'benefits-and-care',
-    type: 'benefits',
-    title: 'Benefits and Post Session Client Care',
-    content: 'Biofield Tuning may help with these conditions, and here\'s what to expect during and after your session.',
-    metadata: {
-      columns: 2,
-      benefits: [
-        {
-          title: 'Physical Conditions',
-          description: 'Biofield Tuning can provide relief for various physical conditions including chronic pain, autoimmune diseases, and hormonal imbalances.',
-          icon: 'fi-ts-lower-back',
-          highlight: true,
-          conditions: [
-            'Chronic Pain',
-            'Fibromyalgia', 
-            'Migraines/Headaches',
-            'Digestive Issues',
-            'Autoimmune Diseases',
-            'Adrenal Stress',
-            'Menstrual Issues'
-          ]
-        },
-        {
-          title: 'Mental & Emotional Wellness',
-          description: 'Support for mental health challenges, emotional processing, and psychological well-being through energy field balancing.',
-          icon: 'fi-ts-heart-brain',
-          highlight: true,
-          conditions: [
-            'Anxiety',
-            'Depression', 
-            'PTSD',
-            'Fear/Phobias',
-            'Addiction',
-            'Grief',
-            'Life Traumas',
-            'Athletic Blocks'
-          ]
-        },
-        {
-          title: 'Balance & Coordination',
-          description: 'Improvement in balance-related conditions through precise energy field alignment and nervous system support.',
-          icon: 'fi-ts-barefoot',
-          highlight: true,
-          conditions: [
-            'Vertigo',
-            'Balance Issues',
-            'Coordination Problems'
-          ]
-        }
-      ],
-      buttons: [
-        {
-          label: 'Book Your Session',
-          variant: 'primary',
-          size: 'lg',
-          action: 'internal',
-          url: '/contact'
-        }
-      ]
-    },
-    createdAt: new Date(),
-    updatedAt: new Date(),
-  },
-  {
-    id: 'session-experience',
+    id: 'care-and-longevity',
     type: 'text',
-    title: 'What to Expect During and After Your Session',
+    title: 'Care & Longevity',
     content: `
-      <p>Each body is unique, and every individual may respond differently after a Biofield Tuning session. Many clients report feeling lighter, clearer, calmer, more relaxed, and more self-aware.</p>
+      <p>As with all things wild and natural, alpaca responds best to gentle hands and slow care. Honor them, and they will soften with you over time.</p>
+
+      <div style="background: rgb(97 64 10 / 10%); border: 2px solid rgba(239, 68, 68, 0.3); padding: 1.5rem; margin: 2rem 0; border-radius: 8px;">
+        <h4 style="color: #8b5a3c; margin-bottom: 1rem;">⚠️ Critical: Hand Wash Only</h4>
+        <p style="font-weight: 600; margin-bottom: 0.5rem;">IF YOU PUT THESE GARMENTS THROUGH A WASHING MACHINE...THEY WILL BE RUINED.</p>
+        <p>These pieces require gentle, hand-wash care. They are living materials that respond to how you treat them.</p>
+      </div>
+
+      <h3>Washing Instructions</h3>
+      <ul>
+        <li><strong>Hand wash only.</strong> Fill a basin with cool to lukewarm water.</li>
+        <li>Add a small amount of natural shampoo (no bleach, no softeners).</li>
+        <li>Gently submerge garments. Swirl softly. Do not rub, stretch, or wring.</li>
+        <li>Let soak for 3–5 minutes. Rinse gently in clean water.</li>
+      </ul>
+
+      <h3>Drying Instructions</h3>
+      <ul>
+        <li>Gently press excess water out (do not twist).</li>
+        <li>Lay flat on a towel in shaded, ventilated space.</li>
+        <li>Let air dry fully. Avoid direct sun.</li>
+      </ul>
 
       <div class="content-highlight content-highlight--info">
-        <h4>Common Post-Session Experiences</h4>
-        <p>Most clients experience immediate relief and a sense of deep relaxation. You may feel energized, emotionally lighter, or experience a profound sense of peace and clarity. Some clients report better sleep, improved mood, and reduced physical tension within hours of their session.</p>
+        <h4>Remember</h4>
+        <p>Alpaca breathes with you. These garments rarely ask to be washed—just aired out, like old friends by a fire. Let them rest between wears, and they'll soften, reshape, and continue walking beside you.</p>
       </div>
-
-      <h3>Understanding Detox Responses</h3>
-      <p>At times, a temporary detox response may occur as the body rebalances. These symptoms can vary and may include:</p>
-      <ul>
-        <li>Fatigue or temporary tiredness</li>
-        <li>Heightened emotions or emotional releases</li>
-        <li>Mild headaches or head pressure</li>
-        <li>Brief dizziness or lightheadedness</li>
-        <li>Increased thirst or hunger</li>
-      </ul>
-      
-      <p>These responses are generally mild and typically pass within 1–3 days as your energy field integrates the healing work. If any discomfort persists beyond this timeframe, please reach out to your practitioner for a follow-up adjustment.</p>
-
-      <div class="content-highlight content-highlight--success">
-        <h4>Post-Session Care Recommendations</h4>
-        <p><strong>Stay Hydrated:</strong> Drink plenty of clean, filtered water to support your body's natural detoxification process.</p>
-        <p><strong>Mineral Bath:</strong> Take a warm bath with Epsom salts or mineral salts to help ground and integrate the session energy.</p>
-        <p><strong>Grounding Practice:</strong> Spend time with bare feet on the Earth to absorb naturally balancing negative ions and help integrate the session work.</p>
-        <p><strong>Rest & Integration:</strong> Allow yourself time to rest and process. Avoid overstimulation and honor your body's need for gentle care.</p>
-      </div>
-
-      <p>Remember that healing is a process, and each session builds upon the previous work. Your body's wisdom will guide the pace and depth of your healing journey.</p>
     `,
     metadata: {
       textAlign: 'left',
@@ -290,48 +225,48 @@ export const aboutPageComponents: ContentComponent[] = [
     id: 'faq',
     type: 'faq',
     title: 'Frequently Asked Questions',
-    content: 'Common questions about Christina and her Biofield Tuning practice.',
+    content: 'Common questions about Awani and our alpaca wool clothing.',
     metadata: {
       faqs: [
         {
-          question: 'What is Biofield Tuning and how does it work?',
-          answer: 'Biofield Tuning is a sound healing modality that uses specialized tuning forks to assess and balance your energy field. The technique is based on the understanding that our bodies have measurable energy fields that can be influenced through specific sound frequencies, creating measurable healing outcomes.'
+          question: 'What makes Awani garments special?',
+          answer: 'Each piece is entirely one-of-a-kind, handcrafted by genuine Peruvian artisans in the Sacred Valley using pure alpaca wool. They are untreated, undyed, and biodegradable. Pure alpaca, zero synthetics.'
         },
         {
-          question: 'What makes Christina\'s approach different?',
-          answer: 'Christina brings a scientific, evidence-based approach to Biofield Tuning. With advanced practitioner certification and ongoing education in energy medicine, she focuses on creating measurable, reproducible results rather than just symptom relief. Her methodology combines rigorous training with compassionate, trauma-informed care.'
+          question: 'Why are the pieces one-of-a-kind?',
+          answer: 'Natural variations in the alpaca fiber, combined with traditional hand-weaving techniques and each artisan\'s individual touch, ensure that no two pieces are exactly alike. This is especially true for our kimono garments with rare shalina weavings.'
         },
         {
-          question: 'What can I expect during my first session?',
-          answer: 'Your first session begins with a thorough assessment of your energy field to identify areas of tension, trauma, and energetic blocks. Christina will explain what she\'s finding and what she\'s doing throughout the process. Most people experience deep relaxation, sometimes with sensations of tingling, warmth, or emotional releases as tension is released.'
+          question: 'Can I wash these in a washing machine?',
+          answer: 'No. IF YOU PUT THESE GARMENTS THROUGH A WASHING MACHINE, THEY WILL BE RUINED. These pieces require gentle hand-washing only. Alpaca\'s natural properties mean they rarely need washing—just airing out between wears.'
         },
         {
-          question: 'How many sessions will I need?',
-          answer: 'Most people experience significant relief within 1-3 sessions, though some conditions may require more extensive work. Christina will discuss your specific needs during your consultation and create a personalized healing plan based on your unique situation and goals.'
+          question: 'What sizes are available?',
+          answer: 'Ponchos and kimono garments come in various sizes. Unfortunately, the pants only come in approximately medium size (waist 28-31). Contact me to discuss sizing for made-to-order pieces after the first batch.'
         },
         {
-          question: 'Is Biofield Tuning safe for everyone?',
-          answer: 'Biofield Tuning is generally very safe and gentle. However, if you have a pacemaker, are pregnant, or have any serious medical conditions, please consult with your healthcare provider before scheduling a session. Christina always prioritizes your safety and wellbeing.'
+          question: 'When will you be in the USA?',
+          answer: 'I\'ll be in the USA in mid-September and will deliver accordingly. Contact me to pay and reserve your piece.'
         },
         {
-          question: 'Can I do remote sessions?',
-          answer: 'Absolutely! Remote sessions are just as effective as in-person sessions. The healing energy works across any distance, and many clients prefer the comfort and convenience of receiving sessions in their own space. Christina has extensive experience with remote healing work.'
+          question: 'What is shalina weaving?',
+          answer: 'Shalina is a rare traditional Peruvian weaving technique. Our kimono garments featuring shalina weavings are collector pieces, each entirely unique and showcasing generations of weaving knowledge.'
         },
         {
-          question: 'What conditions can Biofield Tuning help with?',
-          answer: 'Biofield Tuning can help with chronic pain, stress, anxiety, trauma, sleep issues, emotional blocks, and many other conditions. It works by addressing the underlying energetic patterns that contribute to physical and emotional symptoms, rather than just treating the symptoms themselves.'
+          question: 'Are new pieces available after the first batch?',
+          answer: 'Yes, new pieces will be made to order after the first batch. This ensures each garment is created with intention, connecting you directly to the artisans who craft it.'
         },
         {
-          question: 'What is the difference between Standard, Halo Activation, and Group sessions?',
-          answer: 'Standard sessions focus on general energy field balancing and healing. Halo Activation is a specialized technique that awakens the pineal gland to enhance creativity, focus, and intuition. Group sessions create a collective healing field where participants benefit from both individual attention and the amplified energy of the group.'
+          question: 'What about the leather accessories?',
+          answer: 'There is a local Peruvian woman who makes beautiful hand-stitched leatherwork—holsters and bags. She has many more pieces available. Contact me and I\'ll share more pictures.'
         },
         {
-          question: 'How do I prepare for a session?',
-          answer: 'Come as you are! There\'s no special preparation needed. Wear comfortable clothing and avoid heavy meals or caffeine before your session. Most importantly, come with an open mind and heart, ready to receive the healing that\'s right for you in that moment.'
+          question: 'Why are these garments biodegradable?',
+          answer: 'Because they are pure alpaca wool with zero synthetics, untreated and undyed, these garments will naturally return to the soil when their journey is complete—just as we do. This is part of honoring the land they came from.'
         },
         {
-          question: 'What happens after a session?',
-          answer: 'Healing continues after your session ends. Christina provides comprehensive aftercare guidance including hydration, rest, and self-care practices to support your body\'s natural healing process. You may experience continued shifts and integration for several days following your session.'
+          question: 'How do I care for my Awani piece?',
+          answer: 'As with all things wild and natural, alpaca responds best to gentle hands and slow care. Honor them, and they will soften with you over time. Hand wash only, air dry, and let them rest between wears. They\'ll continue walking beside you for years.'
         }
       ]
     },

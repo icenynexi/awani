@@ -5,6 +5,7 @@
 import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { ThemeSwitcher } from '@/components/ThemeSwitcher';
+import { ShoppingBagIcon } from '@/components/ShoppingBag';
 import { analytics } from '@/services/analytics';
 import type { NavItem } from '@/types';
 
@@ -73,6 +74,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <div className="navbar-actions">
             {/* {showThemeSwitcher && <ThemeSwitcher />} */}
+            <ShoppingBagIcon />
             
             <button
               onClick={toggleMobileMenu}

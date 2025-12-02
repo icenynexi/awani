@@ -33,7 +33,7 @@ export const PaymentSuccessPage: React.FC = () => {
           sessionId: bookingId,
           status: 'booked',
           amount: 'To be arranged',
-          service: 'Biofield Tuning Session',
+          service: 'Awani Clothing Order',
           email: 'Confirmed via email',
           paymentMethod: 'other'
         });
@@ -180,7 +180,7 @@ export const PaymentSuccessPage: React.FC = () => {
                     </li>
                     <li>
                       <CheckCircle size={16} />
-                      <span>Your appointment is confirmed and will proceed as scheduled</span>
+                      <span>Your order is confirmed and will be delivered in mid-September</span>
                     </li>
                   </>
                 ) : (
@@ -191,11 +191,11 @@ export const PaymentSuccessPage: React.FC = () => {
                     </li>
                     <li>
                       <Clock size={16} />
-                      <span>We'll contact you within 24 hours to discuss next steps</span>
+                      <span>We'll contact you within 24 hours to confirm your order details</span>
                     </li>
                     <li>
                       <CheckCircle size={16} />
-                      <span>Your service will begin as scheduled</span>
+                      <span>Your order will be delivered in mid-September</span>
                     </li>
                   </>
                 )}

@@ -35,7 +35,7 @@ export const PrivacyPage: React.FC = () => {
       
       <Footer
         brand="Awani"
-        description="Privacy policy for Awani Biofield Tuning services. Learn how we protect your health information and personal data."
+        description="Privacy policy for Awani. Learn how we collect, use, and protect your personal information when you shop with us or place a custom order."
         links={footerLinks}
         socialLinks={socialLinks}
       />

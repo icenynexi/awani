@@ -37,7 +37,7 @@ export const ServicesPage: React.FC = () => {
       
       <Footer
         brand="Awani"
-        description="Biofield Tuning services including Standard sessions, Adrenal Rhythm Reset, Sonic Meridian Flush, and remote healing options."
+        description="Explore our curated catalog of luxury alpaca wool clothing. Handcrafted ponchos, kimono garments, alpaca pants, and leather accessories."
         links={footerLinks}
         socialLinks={socialLinks}
       />

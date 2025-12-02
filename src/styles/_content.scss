@@ -127,7 +127,7 @@
     border-left-color: var(--color-error);
     
     [data-theme="dark"] & {
-      background-color: rgba(239, 68, 68, 0.1);
+      background-color: rgb(97 64 10 / 10%);
       border-left-color: var(--color-error);
     }
   }
@@ -143,7 +143,7 @@
   }
 
   &.content-highlight--info {
-    background-color: var(--color-blue-100);
+    background-color: var(--color-primary-200);
     border-left-color: var(--color-info);
     
     [data-theme="dark"] & {

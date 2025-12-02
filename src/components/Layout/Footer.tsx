@@ -93,7 +93,7 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
         <div className="footer-bottom">
           <p>
-            Made with &nbsp;<Heart size={16} style={{ color: 'var(--color-error)' }} />&nbsp; by{' '}
+            Made with &nbsp;<Heart size={16} style={{ color: 'var(--color-error-700)' }} />&nbsp; by{' '}
             <a href="https://alexfinger.com" target="_blank" rel="noopener noreferrer">
              Alex Finger Consulting
             </a> | {copyright}

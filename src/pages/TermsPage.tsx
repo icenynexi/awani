@@ -35,7 +35,7 @@ export const TermsPage: React.FC = () => {
       
       <Footer
         brand="Awani"
-        description="Terms of service for Awani Biofield Tuning and sound healing services. Read our policies and guidelines."
+        description="Terms of service for Awani. Read our terms and conditions for purchasing luxury alpaca wool clothing, custom orders, and returns."
         links={footerLinks}
         socialLinks={socialLinks}
       />

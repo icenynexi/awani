@@ -22,6 +22,7 @@ import {
   LogoCloudSection,
   NewsletterSection,
   BenefitsSection,
+  StorybookHero,
 } from '@/components/ContentComponents';
 
 interface ContentRendererProps {
@@ -92,6 +93,9 @@ export const ContentRenderer: React.FC<ContentRendererProps> = ({ components }) 
         break;
       case 'benefits':
         componentElement = <BenefitsSection key={component.id} component={component} />;
+        break;
+      case 'storybook-hero':
+        componentElement = <StorybookHero key={component.id} component={component} />;
         break;
       default:
         console.warn(`Unknown component type: ${component.type}`);

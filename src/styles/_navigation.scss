@@ -25,7 +25,6 @@
   padding: $spacing-md 0;
   border-bottom: 1px solid rgba(184, 160, 133, 0.2);
   background-color: var(--color-bg-nav);
-  background-image: linear-gradient(to bottom, rgba(45, 37, 32, 0.98), rgba(45, 37, 32, 0.95));
   position: sticky;
   top: 0;
   z-index: $z-sticky;
@@ -223,6 +222,15 @@
   p {
     color: white;
     margin-bottom: $spacing-md;
+  }
+
+  a {
+    color: var(--color-primary-100);
+    font-weight: $font-weight-medium;
+
+    &:hover {
+      color: var(--color-primary-200);
+    }
   }
 
   .footer-links {

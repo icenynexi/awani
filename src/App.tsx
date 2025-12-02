@@ -15,7 +15,9 @@ import { PaymentSuccessPage } from '@/pages/PaymentSuccessPage';
 import { UnsubscribePage } from '@/pages/UnsubscribePage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { ToastProvider } from '@/contexts/ToastContext';
+import { ShoppingBagProvider } from '@/contexts/ShoppingBagContext';
 import { ToastPortal, BackToTop } from '@/components/ui';
+import { ShoppingBagModal } from '@/components/ShoppingBag';
 import { NotFoundHandler } from '@/components/NotFoundHandler';
 import '@/styles/main.scss';
 
@@ -23,7 +25,8 @@ function App() {
   return (
     <HelmetProvider>
       <ToastProvider>
-        <Router
+        <ShoppingBagProvider>
+          <Router
           future={{
             v7_startTransition: true,
             v7_relativeSplatPath: true,
@@ -34,7 +37,7 @@ function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/about" element={<AboutPage />} />
-              <Route path="/services" element={<ServicesPage />} />
+              <Route path="/collections" element={<ServicesPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/payment" element={<PaymentPage />} />
               <Route path="/payment/success" element={<PaymentSuccessPage />} />
@@ -47,7 +50,9 @@ function App() {
         </NotFoundHandler>
         <ToastPortal />
         <BackToTop />
+        <ShoppingBagModal />
       </Router>
+      </ShoppingBagProvider>
       </ToastProvider>
     </HelmetProvider>
   );

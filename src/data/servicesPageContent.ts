@@ -9,7 +9,7 @@ export const servicesPageComponents: ContentComponent[] = [
   {
     id: 'hero-collections',
     type: 'hero',
-    title: 'The Collection',
+    title: 'Our Collections',
     content: 'Each piece is entirely one-of-a-kind, handcrafted by genuine Peruvian artisans in the Sacred Valley. Pure alpaca. Zero synthetics. Biodegradable by design.',
     metadata: {
       buttons: [
@@ -26,7 +26,7 @@ export const servicesPageComponents: ContentComponent[] = [
           target: 'pricing'
         }
       ],
-      image: '/images/top1.JPG',
+      image: '/images/top1.jpg',
       imageCredit: 'Awani Photography'
     },
     createdAt: new Date(),
@@ -35,7 +35,7 @@ export const servicesPageComponents: ContentComponent[] = [
   {
     id: 'collections-overview',
     type: 'card',
-    title: 'The Collection',
+    title: 'Our Collections',
     content: 'Each piece is entirely one-of-a-kind, handcrafted by genuine Peruvian artisans using pure alpaca wool from the Sacred Valley. Untreated, undyed, and biodegradable.',
     metadata: {
       columns: 3,
@@ -44,39 +44,21 @@ export const servicesPageComponents: ContentComponent[] = [
           title: 'Ponchos',
           subtitle: 'Handcrafted in Peru',
           content: 'Beautiful ponchos in pure Peruvian alpaca wool. Each piece is unique, with natural variations that tell the story of the fiber and the artisan who wove it. Available in various styles and natural colors.',
-          button: {
-            label: 'Contact to Reserve',
-            variant: 'primary',
-            action: 'internal',
-            url: '/contact'
-          },
-          image: '/images/top2.JPG',
+          image: '/images/top2.jpg',
           imageCredit: 'Awani Photography'
         },
         {
           title: 'Kimono Garments',
           subtitle: 'Rare Shalina Weavings',
           content: 'Exceptional kimono pieces featuring rare shalina weavings. Each is entirely unique, showcasing traditional Peruvian weaving techniques passed down through generations. These are collector pieces.',
-          button: {
-            label: 'Contact for Availability',
-            variant: 'primary',
-            action: 'internal',
-            url: '/contact'
-          },
-          image: '/images/front1-black.JPG',
+          image: '/images/front1-black.jpg',
           imageCredit: 'Awani Photography'
         },
         {
           title: 'Pants',
           subtitle: 'Limited Sizes Available',
           content: 'Handcrafted alpaca wool pants in three styles. Unfortunately, these pants only come in approximately medium size (waist 28-31). Each pair is one-of-a-kind, crafted with the same reverence for natural materials.',
-          button: {
-            label: 'Check Availability',
-            variant: 'secondary',
-            action: 'internal',
-            url: '/contact'
-          },
-          image: '/images/pants3.JPG',
+          image: '/images/pants3.jpg',
           imageCredit: 'Awani Photography'
         }
       ]
@@ -94,11 +76,9 @@ export const servicesPageComponents: ContentComponent[] = [
       pricing: [
         {
           name: 'Poncho',
-          price: '$198 - $240',
+          montageImage: '/images/ponchos.jpg',
           description: 'Handcrafted ponchos in pure Peruvian alpaca wool. Each piece is unique, with natural variations that tell the story of the fiber and the artisan who wove it. Available in various styles and natural colors.',
-          image: '/images/poncho1.jpg',
-          images: ['/images/poncho1.jpg', '/images/poncho2.jpg', '/images/poncho3.jpg', '/images/poncho4.jpg'],
-          sizes: ['One Size', 'Small', 'Medium', 'Large'],
+          sizes: ['One Size'],
           features: [
             'Pure alpaca, zero synthetics',
             'Handcrafted in Sacred Valley',
@@ -106,6 +86,24 @@ export const servicesPageComponents: ContentComponent[] = [
             'Untreated and undyed',
             'Biodegradable by design',
             'Natural color variations'
+          ],
+          products: [
+            {
+              image: '/images/poncho1.jpg',
+              price: '$198'
+            },
+            {
+              image: '/images/poncho2.jpg',
+              price: '$155'
+            },
+            {
+              image: '/images/poncho3.jpg',
+              price: '$198'
+            },
+            {
+              image: '/images/poncho4.jpg',
+              price: '$198'
+            }
           ],
           button: {
             label: 'Buy Now',
@@ -117,11 +115,9 @@ export const servicesPageComponents: ContentComponent[] = [
         },
         {
           name: 'Kimono',
-          price: 'Contact for Pricing',
+          montageImage: '/images/kimonos.jpg',
           description: 'Exceptional kimono pieces featuring rare shalina weavings. Each is entirely unique, showcasing traditional Peruvian weaving techniques passed down through generations. These are collector pieces.',
-          image: '/images/kimono1.jpg',
-          images: ['/images/kimono1.jpg', '/images/kimono2.jpg', '/images/kimono3.jpg', '/images/kimono4.jpg'],
-          sizes: ['One Size', 'Small', 'Medium'],
+          sizes: ['One Size'],
           features: [
             'Rare shalina weavings',
             'Entirely one-of-a-kind',
@@ -129,6 +125,24 @@ export const servicesPageComponents: ContentComponent[] = [
             'Sacred Valley craftsmanship',
             'Limited availability',
             'Contact for details'
+          ],
+          products: [
+            {
+              image: '/images/kimono1.jpg',
+              price: '$240'
+            },
+            {
+              image: '/images/kimono2.jpg',
+              price: '$240'
+            },
+            {
+              image: '/images/kimono3.jpg',
+              price: '$240'
+            },
+            {
+              image: '/images/kimono4.jpg',
+              price: '$240'
+            }
           ],
           button: {
             label: 'Buy Now',
@@ -140,10 +154,8 @@ export const servicesPageComponents: ContentComponent[] = [
         },
         {
           name: 'Pants',
-          price: '$120',
+          montageImage: '/images/pants.jpg',
           description: 'Handcrafted alpaca wool pants in three styles. Unfortunately, these pants only come in approximately medium size (waist 28-31). Each pair is one-of-a-kind, crafted with the same reverence for natural materials.',
-          image: '/images/pants1.JPG',
-          images: ['/images/pants1.JPG', '/images/pants2.JPG', '/images/pants3.JPG', '/images/pants4.JPG'],
           sizes: ['Medium (Waist 28-31)'],
           features: [
             'Three styles available',
@@ -152,6 +164,24 @@ export const servicesPageComponents: ContentComponent[] = [
             'Limited sizes (waist 28-31)',
             'One-of-a-kind',
             'Contact for availability'
+          ],
+          products: [
+            {
+              image: '/images/pants1.jpg',
+              price: '$120'
+            },
+            {
+              image: '/images/pants2.jpg',
+              price: '$120'
+            },
+            {
+              image: '/images/pants3.jpg',
+              price: '$120'
+            },
+            {
+              image: '/images/pants4.jpg',
+              price: '$120'
+            }
           ],
           button: {
             label: 'Buy Now',
@@ -163,10 +193,8 @@ export const servicesPageComponents: ContentComponent[] = [
         },
         {
           name: 'Leather',
-          price: '$330 - $380',
+          montageImage: '/images/leathers.jpg',
           description: 'Beautiful hand-stitched leatherwork by a local Peruvian artisan. Holsters and bags that carry the same reverence for natural materials and traditional craftsmanship. Various styles available.',
-          image: '/images/leather-front.JPG',
-          images: ['/images/leather-front.JPG', '/images/leather-front2.JPG', '/images/leather-front-brown.JPG', '/images/leather-back-brown.JPG', '/images/leather-pouch.JPG', '/images/leather-strap.JPG'],
           sizes: ['One Size'],
           features: [
             'Hand-stitched leather',
@@ -175,6 +203,24 @@ export const servicesPageComponents: ContentComponent[] = [
             'Various styles available',
             'Contact for pictures',
             'Supporting local craft'
+          ],
+          products: [
+            {
+              image: '/images/leather-front.jpg',
+              price: '$330'
+            },
+            {
+              image: '/images/leather-front2.jpg',
+              price: '$330'
+            },
+            {
+              image: '/images/leather-front-brown.jpg',
+              price: '$330'
+            },
+            {
+              image: '/images/leather-back-brown.jpg',
+              price: '$380'
+            }
           ],
           button: {
             label: 'Buy Now',
@@ -194,7 +240,7 @@ export const servicesPageComponents: ContentComponent[] = [
     type: 'text',
     title: 'Care Instructions',
     content: `
-      <div style="background: rgba(239, 68, 68, 0.1); border: 2px solid rgba(239, 68, 68, 0.3); padding: 1.5rem; margin: 2rem 0; border-radius: 8px;">
+      <div style="background: rgb(97 64 10 / 10%); border: 2px solid rgba(239, 68, 68, 0.3); padding: 1.5rem; margin: 2rem 0; border-radius: 8px;">
         <h4 style="color: #8b5a3c; margin-bottom: 1rem;">⚠️ Critical: Hand Wash Only</h4>
         <p style="font-weight: 600; margin-bottom: 0.5rem;">IF YOU PUT THESE GARMENTS THROUGH A WASHING MACHINE...THEY WILL BE RUINED.</p>
         <p>These pieces require gentle, hand-wash care. They are living materials that respond to how you treat them.</p>
@@ -301,7 +347,7 @@ export const servicesPageComponents: ContentComponent[] = [
           url: '/about'
         }
       ],
-      backgroundImage: '/images/back1.JPG',
+      backgroundImage: '/images/back1.jpg',
       imageCredit: 'Awani Photography'
     },
     createdAt: new Date(),

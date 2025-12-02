@@ -224,6 +224,8 @@ export interface ContentComponent {
       highlight?: boolean;
       conditions?: string[];
     }[];
+    // Storybook hero properties
+    pages?: ContentComponent[]; // Array of components to display as book pages
   };
   createdAt: Date;
   updatedAt: Date;
@@ -231,6 +233,7 @@ export interface ContentComponent {
 
 export type ContentType =
   | 'hero'
+  | 'storybook-hero'
   | 'text'
   | 'image'
   | 'card'

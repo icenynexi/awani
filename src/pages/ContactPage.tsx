@@ -53,7 +53,7 @@ export const ContactPage: React.FC = () => {
             <div className="contact-form-wrapper">
               <div className="form-intro">
                 <h2>Get In Touch</h2>
-                <p>Choose how you'd like to connect with me.</p>
+                {/* <p>Choose how you'd like to connect with me.</p>
                 
                 <div className="form-type-selector">
                   <button
@@ -66,9 +66,9 @@ export const ContactPage: React.FC = () => {
                     className={`form-type-btn ${formType === 'schedule' ? 'active' : ''}`}
                     onClick={() => setFormType('schedule')}
                   >
-                    Schedule Free Consultation
+                    Reserve Your Piece
                   </button>
-                </div>
+                </div> */}
               </div>
               
               {formType === 'contact' ? (
@@ -83,7 +83,7 @@ export const ContactPage: React.FC = () => {
       
       <Footer
         brand="Awani"
-        description="Contact Awani to schedule your Biofield Tuning session or free consultation. Begin your healing journey today."
+        description="Get in touch with Awani to start your custom order, ask questions about our collections, or learn more about our luxury alpaca wool clothing."
         links={footerLinks}
         socialLinks={socialLinks}
       />

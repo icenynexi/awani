@@ -20,3 +20,4 @@ export { TeamSection } from './TeamSection';
 export { LogoCloudSection } from './LogoCloudSection';
 export { NewsletterSection } from './NewsletterSection';
 export { BenefitsSection } from './BenefitsSection';
+export { StorybookHero } from './StorybookHero';
