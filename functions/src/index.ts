@@ -259,10 +259,21 @@ interface PaymentIntentData {
   };
 }
 
+interface ShoppingBagItem {
+  id: string;
+  categoryName: string;
+  productName: string;
+  price: number;
+  priceDisplay: string;
+  quantity: number;
+  size: string;
+  image?: string;
+}
+
 interface CheckoutSessionData {
   paymentConfig: {
     type: 'one-time' | 'recurring-weekly' | 'recurring-monthly' | 'recurring-yearly';
-    category: 'professional-services' | 'subscription-content' | 'course-package' | 'consultation';
+    category: 'professional-services' | 'subscription-content' | 'course-package' | 'consultation' | 'shopping-bag';
     amount: number;
     currency: string;
     name: string;
@@ -671,7 +682,7 @@ function generateCalendarEvent(data: ScheduleCallData, startDate: Date, endDate:
   
   // Build comprehensive description with meeting details
   const descriptionParts = [
-    `${toTitleCase(data.serviceName || 'Biofield Tuning Session')} with Christina Hillegass`,
+    `${toTitleCase(data.serviceName || 'Awani Session')} with Christina Hillegass`,
     '',
     '🔗 JOIN ZOOM MEETING:',
     'https://us06web.zoom.us/j/5737490020?pwd=Q5LDZgWjsQasR8zM1xoglsiKvRYCTL.1',
@@ -680,7 +691,7 @@ function generateCalendarEvent(data: ScheduleCallData, startDate: Date, endDate:
     'Passcode: Available in the link above',
     '',
     '📋 SESSION DETAILS:',
-    `Service: ${toTitleCase(data.serviceName || 'Biofield Tuning Session')}`,
+    `Service: ${toTitleCase(data.serviceName || 'Awani Session')}`,
     `Duration: 30 minutes`,
     `Client: ${toTitleCase(data.clientName)}`,
     `Email: ${data.clientEmail}`,
@@ -727,7 +738,7 @@ function generateCalendarEvent(data: ScheduleCallData, startDate: Date, endDate:
     `DTSTAMP:${formatDateToICS(now)}`,
     `DTSTART:${formatDateToICS(startDate)}`,
     `DTEND:${formatDateToICS(endDate)}`,
-    `SUMMARY:${toTitleCase(data.serviceName || 'Biofield Tuning Session')} - ${toTitleCase(data.clientName)}`,
+    `SUMMARY:${toTitleCase(data.serviceName || 'Awani Session')} - ${toTitleCase(data.clientName)}`,
     `DESCRIPTION:${description}`,
     'LOCATION:Zoom Meeting - https://us06web.zoom.us/j/5737490020?pwd=Q5LDZgWjsQasR8zM1xoglsiKvRYCTL.1',
     'STATUS:CONFIRMED',
@@ -805,7 +816,7 @@ function generateClientConfirmationEmail(data: ScheduleCallData, startDate: Date
           
           <div class="details">
             <h3>Appointment Details</h3>
-            <p><strong>Service:</strong> ${toTitleCase(data.serviceName || 'Biofield Tuning Session')}</p>
+            <p><strong>Service:</strong> ${toTitleCase(data.serviceName || 'Awani Session')}</p>
             <p><strong>Date:</strong> ${formatDate(startDate, data.timezone)}</p>
             <p><strong>Time:</strong> ${formatTime(startDate, data.timezone)} - ${formatTime(endDate, data.timezone)}</p>
             <p><strong>Duration:</strong> 30 minutes</p>
@@ -884,7 +895,7 @@ Hi ${toTitleCase(data.clientName)},
 Thank you for scheduling with Awani. Here are your appointment details:
 
 Appointment Details:
-- Service: ${toTitleCase(data.serviceName || 'Biofield Tuning Session')}
+- Service: ${toTitleCase(data.serviceName || 'Awani Session')}
 - Date: ${formatDate(startDate, data.timezone)}
 - Time: ${formatTime(startDate, data.timezone)} - ${formatTime(endDate, data.timezone)}
 - Duration: 30 minutes
@@ -1064,6 +1075,261 @@ Booking ID: ${callId}
 
 ---
 This booking was made through ${data.source === 'payment_page' ? 'the payment page' : 'the contact form'} on awani.earth
+  `.trim();
+
+  return { html, text };
+}
+
+function generateShoppingBagOrderConfirmationEmail(
+  customerName: string,
+  customerEmail: string,
+  items: ShoppingBagItem[],
+  totalAmount: number,
+  orderId: string,
+  sessionId: string
+) {
+  const totalDisplay = `$${(totalAmount / 100).toFixed(2)}`;
+  
+  // Generate itemized list HTML
+  const itemsHtml = items.map(item => {
+    const itemTotal = (item.price * item.quantity) / 100;
+    return `
+      <tr style="border-bottom: 1px solid #e5e7eb;">
+        <td style="padding: 16px 0; vertical-align: top;">
+          <strong style="color: #3b1a4b;">${item.categoryName} - ${item.productName}</strong>
+          ${item.size ? `<br><span style="color: #6b7280; font-size: 14px;">Size: ${item.size}</span>` : ''}
+        </td>
+        <td style="padding: 16px 0; text-align: center; color: #6b7280;">${item.quantity}</td>
+        <td style="padding: 16px 0; text-align: right; color: #3b1a4b; font-weight: 500;">$${itemTotal.toFixed(2)}</td>
+      </tr>
+    `;
+  }).join('');
+
+  const html = `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="utf-8">
+      <title>Order Confirmation - Awani</title>
+      <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: #810603; color: white; padding: 20px; text-align: center; border-radius: 8px 8px 0 0; }
+        .content { background: #f9fafb; padding: 30px; border-radius: 0 0 8px 8px; }
+        .order-details { background: white; padding: 20px; border-radius: 8px; margin: 20px 0; }
+        .items-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        .items-table th { text-align: left; padding: 12px 0; border-bottom: 2px solid #3b1a4b; color: #3b1a4b; font-weight: 600; }
+        .items-table th:last-child { text-align: right; }
+        .items-table th:nth-child(2) { text-align: center; }
+        .total-row { border-top: 2px solid #3b1a4b; font-weight: 600; font-size: 18px; }
+        .total-row td { padding: 16px 0; color: #3b1a4b; }
+        .total-row td:last-child { text-align: right; }
+        .footer { text-align: center; margin-top: 30px; color: #666; font-size: 14px; }
+        .success-badge { background: #10b981; color: white; padding: 8px 16px; border-radius: 6px; display: inline-block; margin-bottom: 20px; }
+      </style>
+    </head>
+    <body>
+      <div class="container">
+        <div class="header">
+          <h1>Order Confirmed!</h1>
+          <p>Thank you for your purchase</p>
+        </div>
+        
+        <div class="content">
+          <div class="success-badge">✅ Payment Successful</div>
+          
+          <p>Hi ${toTitleCase(customerName)},</p>
+          
+          <p>Thank you for your order from Awani! We've received your payment and your order is being processed.</p>
+          
+          <div class="order-details">
+            <h3>Order Details</h3>
+            <p><strong>Order ID:</strong> ${orderId}</p>
+            <p><strong>Transaction ID:</strong> ${sessionId}</p>
+            
+            <table class="items-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Qty</th>
+                  <th>Price</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${itemsHtml}
+                <tr class="total-row">
+                  <td colspan="2"><strong>Total</strong></td>
+                  <td><strong>${totalDisplay}</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          
+          <p>You will receive a shipping confirmation email once your order has been shipped. If you have any questions about your order, please don't hesitate to reach out.</p>
+          
+          <p>Best regards,<br>Christina Hillegass<br><em>Awani</em></p>
+        </div>
+        
+        <div class="footer">
+          <p>This order was placed through awani.earth</p>
+          <p>Questions? Reply to this email or contact christina@awani.earth</p>
+        </div>
+      </div>
+    </body>
+    </html>
+  `;
+
+  const text = `
+Order Confirmed!
+
+Hi ${toTitleCase(customerName)},
+
+Thank you for your order from Awani! We've received your payment and your order is being processed.
+
+Order Details:
+- Order ID: ${orderId}
+- Transaction ID: ${sessionId}
+
+Items Ordered:
+${items.map(item => {
+  const itemTotal = (item.price * item.quantity) / 100;
+  return `- ${item.categoryName} - ${item.productName}${item.size ? ` (Size: ${item.size})` : ''} x${item.quantity} = $${itemTotal.toFixed(2)}`;
+}).join('\n')}
+
+Total: ${totalDisplay}
+
+You will receive a shipping confirmation email once your order has been shipped. If you have any questions about your order, please don't hesitate to reach out.
+
+Best regards,
+Christina Hillegass
+Awani
+
+---
+This order was placed through awani.earth
+Questions? Reply to this email or contact christina@awani.earth
+  `.trim();
+
+  return { html, text };
+}
+
+function generateShoppingBagAdminNotificationEmail(
+  customerName: string,
+  customerEmail: string,
+  items: ShoppingBagItem[],
+  totalAmount: number,
+  orderId: string,
+  sessionId: string
+) {
+  const totalDisplay = `$${(totalAmount / 100).toFixed(2)}`;
+  
+  // Generate itemized list HTML
+  const itemsHtml = items.map(item => {
+    const itemTotal = (item.price * item.quantity) / 100;
+    return `
+      <tr style="border-bottom: 1px solid #e5e7eb;">
+        <td style="padding: 16px 0; vertical-align: top;">
+          <strong style="color: #3b1a4b;">${item.categoryName} - ${item.productName}</strong>
+          ${item.size ? `<br><span style="color: #6b7280; font-size: 14px;">Size: ${item.size}</span>` : ''}
+        </td>
+        <td style="padding: 16px 0; text-align: center; color: #6b7280;">${item.quantity}</td>
+        <td style="padding: 16px 0; text-align: right; color: #3b1a4b; font-weight: 500;">$${itemTotal.toFixed(2)}</td>
+      </tr>
+    `;
+  }).join('');
+
+  const html = `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="utf-8">
+      <title>New Order - Awani</title>
+      <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: #10b981; color: white; padding: 20px; text-align: center; border-radius: 8px 8px 0 0; }
+        .content { background: #f9fafb; padding: 30px; border-radius: 0 0 8px 8px; }
+        .order-details { background: white; padding: 20px; border-radius: 8px; margin: 20px 0; }
+        .items-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        .items-table th { text-align: left; padding: 12px 0; border-bottom: 2px solid #10b981; color: #10b981; font-weight: 600; }
+        .items-table th:last-child { text-align: right; }
+        .items-table th:nth-child(2) { text-align: center; }
+        .total-row { border-top: 2px solid #10b981; font-weight: 600; font-size: 18px; }
+        .total-row td { padding: 16px 0; color: #10b981; }
+        .total-row td:last-child { text-align: right; }
+        .footer { text-align: center; margin-top: 30px; color: #666; font-size: 14px; }
+      </style>
+    </head>
+    <body>
+      <div class="container">
+        <div class="header">
+          <h1>New Order Received!</h1>
+          <p>A customer has placed an order</p>
+        </div>
+        
+        <div class="content">
+          <div class="order-details">
+            <h3>Customer Information</h3>
+            <p><strong>Name:</strong> ${toTitleCase(customerName)}</p>
+            <p><strong>Email:</strong> ${customerEmail}</p>
+            
+            <h3 style="margin-top: 24px;">Order Details</h3>
+            <p><strong>Order ID:</strong> ${orderId}</p>
+            <p><strong>Transaction ID:</strong> ${sessionId}</p>
+            
+            <table class="items-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Qty</th>
+                  <th>Price</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${itemsHtml}
+                <tr class="total-row">
+                  <td colspan="2"><strong>Total</strong></td>
+                  <td><strong>${totalDisplay}</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          
+          <p>This order was placed through the Awani shopping bag checkout.</p>
+        </div>
+        
+        <div class="footer">
+          <p>Order notification from awani.earth</p>
+        </div>
+      </div>
+    </body>
+    </html>
+  `;
+
+  const text = `
+New Order Received!
+
+A customer has placed an order.
+
+Customer Information:
+- Name: ${toTitleCase(customerName)}
+- Email: ${customerEmail}
+
+Order Details:
+- Order ID: ${orderId}
+- Transaction ID: ${sessionId}
+
+Items Ordered:
+${items.map(item => {
+  const itemTotal = (item.price * item.quantity) / 100;
+  return `- ${item.categoryName} - ${item.productName}${item.size ? ` (Size: ${item.size})` : ''} x${item.quantity} = $${itemTotal.toFixed(2)}`;
+}).join('\n')}
+
+Total: ${totalDisplay}
+
+This order was placed through the Awani shopping bag checkout.
+
+---
+Order notification from awani.earth
   `.trim();
 
   return { html, text };
@@ -1525,6 +1791,8 @@ export const createCheckoutSession = onRequest(async (req, res) => {
         paymentCategory: paymentConfig.category,
         paymentName: paymentConfig.name,
         paymentDescription: paymentConfig.description,
+        // Include all metadata from paymentConfig (including shopping bag items)
+        ...(paymentConfig.metadata || {}),
       },
     };
     
@@ -1747,10 +2015,10 @@ export const stripeWebhook = onRequest(async (req, res) => {
             startTime: session.metadata.appointmentDate,
             endTime: session.metadata.appointmentEndDate,
             timezone: session.metadata.timezone || 'America/New_York',
-            notes: `Payment completed via Stripe (Session: ${session.id}). Service: ${session.metadata?.serviceName || 'Biofield Tuning Session'}. Company: ${session.metadata?.company || 'N/A'}`,
+            notes: `Payment completed via Stripe (Session: ${session.id}). Service: ${session.metadata?.serviceName || 'Awani Session'}. Company: ${session.metadata?.company || 'N/A'}`,
             meetingType: 'session',
             paymentMethod: 'stripe' as const,
-            serviceName: session.metadata?.serviceName || 'Biofield Tuning Session',
+            serviceName: session.metadata?.serviceName || 'Awani Session',
             serviceAmount: session.amount_total || 0,
             company: session.metadata?.company || ''
           };
@@ -1908,6 +2176,147 @@ export const stripeWebhook = onRequest(async (req, res) => {
           logger.error('Error creating appointment booking from Stripe payment:', {
             sessionId: session.id,
             error: appointmentError instanceof Error ? appointmentError.message : 'Unknown error'
+          });
+        }
+      }
+      
+      // Check if this is a shopping bag order
+      if (session.metadata?.checkoutType === 'shopping-bag') {
+        logger.info('Processing shopping bag order from Stripe payment:', session.id);
+        
+        try {
+          const customerName = session.customer_details?.name || session.metadata?.customerName || 'Customer';
+          const customerEmail = session.customer_details?.email || session.customer_email || '';
+          
+          if (!customerEmail) {
+            logger.error('Shopping bag order missing customer email:', {
+              sessionId: session.id
+            });
+          } else {
+            // Parse items from metadata
+            let items: ShoppingBagItem[] = [];
+            try {
+              const itemsJson = session.metadata?.items;
+              if (itemsJson) {
+                items = JSON.parse(itemsJson) as ShoppingBagItem[];
+              }
+            } catch (parseError) {
+              logger.error('Failed to parse shopping bag items from metadata:', {
+                sessionId: session.id,
+                error: parseError instanceof Error ? parseError.message : 'Unknown error'
+              });
+            }
+            
+            const totalAmount = session.amount_total || 0;
+            const orderId = `order-${Date.now()}-${session.id.substring(0, 8)}`;
+            
+            // Create order document in Firestore
+            const orderData = {
+              orderId,
+              sessionId: session.id,
+              customerName,
+              customerEmail,
+              items,
+              totalAmount,
+              currency: session.currency || 'usd',
+              status: 'paid',
+              paymentStatus: session.payment_status,
+              createdAt: admin.firestore.FieldValue.serverTimestamp(),
+              updatedAt: admin.firestore.FieldValue.serverTimestamp()
+            };
+            
+            await db.collection('orders').doc(orderId).set(orderData);
+            
+            logger.info('Order document created:', {
+              orderId,
+              sessionId: session.id,
+              itemCount: items.length,
+              totalAmount
+            });
+            
+            // Generate and send order confirmation email to customer
+            const customerEmailContent = generateShoppingBagOrderConfirmationEmail(
+              customerName,
+              customerEmail,
+              items,
+              totalAmount,
+              orderId,
+              session.id
+            );
+            
+            const customerEmailResult = await sendEmailViaSMTP({
+              to: customerEmail,
+              subject: `Order Confirmation - ${orderId}`,
+              html: customerEmailContent.html,
+              text: customerEmailContent.text,
+              replyTo: process.env.CONTACT_EMAIL || 'christina@awani.earth',
+              from: process.env.SMTP_USER || 'noreply@awani.earth'
+            });
+            
+            if (customerEmailResult.success) {
+              logger.info('Order confirmation email sent to customer:', {
+                orderId,
+                sessionId: session.id,
+                customerMessageId: customerEmailResult.messageId,
+                customerEmail
+              });
+            } else {
+              logger.error('Failed to send order confirmation email:', {
+                orderId,
+                sessionId: session.id,
+                error: customerEmailResult.error,
+                customerEmail
+              });
+            }
+            
+            // Send notification email to admin
+            if (process.env.CONTACT_EMAIL) {
+              const adminEmailContent = generateShoppingBagAdminNotificationEmail(
+                customerName,
+                customerEmail,
+                items,
+                totalAmount,
+                orderId,
+                session.id
+              );
+              
+              const adminEmailResult = await sendEmailViaSMTP({
+                to: process.env.CONTACT_EMAIL || 'christina@awani.earth',
+                cc: 'chillegass1@gmail.com',
+                subject: `New Order Received - ${orderId} - ${totalAmount / 100}`,
+                html: adminEmailContent.html,
+                text: adminEmailContent.text,
+                replyTo: customerEmail,
+                from: process.env.SMTP_USER || 'noreply@awani.earth'
+              });
+              
+              if (adminEmailResult.success) {
+                logger.info('Order notification email sent to admin:', {
+                  orderId,
+                  sessionId: session.id,
+                  adminMessageId: adminEmailResult.messageId
+                });
+              } else {
+                logger.error('Failed to send order notification email to admin:', {
+                  orderId,
+                  sessionId: session.id,
+                  error: adminEmailResult.error
+                });
+              }
+            }
+            
+            logger.info('Successfully processed shopping bag order:', {
+              orderId,
+              sessionId: session.id,
+              customerEmail,
+              itemCount: items.length,
+              totalAmount
+            });
+          }
+        } catch (shoppingBagError) {
+          logger.error('Error processing shopping bag order:', {
+            sessionId: session.id,
+            error: shoppingBagError instanceof Error ? shoppingBagError.message : 'Unknown error'
           });
         }
       }
@@ -2342,7 +2751,7 @@ export const handle404 = onRequest(async (req, res) => {
           <meta charset="UTF-8">
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
           <title>404 - Page Not Found | Awani</title>
-          <meta name="description" content="The page you're looking for doesn't exist. Browse our Biofield Tuning services or contact Christina for sound healing and energy work sessions.">
+          <meta name="description" content="The page you're looking for doesn't exist. Browse our Awani services or contact Christina for sound healing and energy work sessions.">
           <meta name="robots" content="noindex,nofollow">
         </head>
         <body>
