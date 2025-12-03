@@ -27,6 +27,8 @@ const HeroSectionImpl: React.FC<{ component: ContentComponent }> = ({ component 
   const buttons = metadata?.buttons || [];
   const image = metadata?.image;
   const imageCredit = metadata?.imageCredit;
+  const logo = metadata?.logo;
+  const showLogo = metadata?.showLogo || false;
   const fullWidth = component.fullWidth || false;
   
   // Convert old ButtonConfig to new ActionConfig
@@ -50,8 +52,15 @@ const HeroSectionImpl: React.FC<{ component: ContentComponent }> = ({ component 
       >
         <div className="hero-overlay">
           <div className="hero-content hero-content-centered">
+            {showLogo && logo && (
+              <div className="hero-logo">
+                <img src={logo} alt="Awani" className="hero-logo-image" />
+                <h1 className="hero-logo-text">Awani</h1>
+              </div>
+            )}
             <div className="hero-text">
-              <h1>{title}</h1>
+              {!showLogo && <h1>{title}</h1>}
+              {showLogo && <h2>{title}</h2>}
               <p>{content}</p>
               
               {actions.length > 0 && (

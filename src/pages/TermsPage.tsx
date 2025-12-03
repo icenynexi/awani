@@ -2,7 +2,7 @@
 // TERMS PAGE COMPONENT
 // =============================================================================
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Navbar, Footer } from '@/components/Layout';
 import { ContentRenderer } from '@/components/ContentRenderer';
 import { SEOHead } from '@/components/SEO';
@@ -12,6 +12,29 @@ import { seoData } from '@/data/seoData';
 
 export const TermsPage: React.FC = () => {
   const seo = seoData.terms;
+  
+  // Handle hash-based deep linking
+  useEffect(() => {
+    const handleHashScroll = () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash) {
+        // Small delay to ensure DOM is ready
+        setTimeout(() => {
+          const element = document.getElementById(hash);
+          if (element) {
+            element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 100);
+      }
+    };
+
+    // Handle initial hash
+    handleHashScroll();
+
+    // Handle hash changes
+    window.addEventListener('hashchange', handleHashScroll);
+    return () => window.removeEventListener('hashchange', handleHashScroll);
+  }, []);
   
   return (
     <div className="terms-page">

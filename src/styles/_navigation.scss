@@ -217,6 +217,17 @@
   width: 100%;
   overflow-x: hidden; // Prevent horizontal overflow
 
+  // Hide footer on homepage only (but keep accessible to crawlers)
+  .home-page & {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(100%);
+  }
+
   @include tablet {
     padding: $spacing-2xl $spacing-lg $spacing-lg;
   }

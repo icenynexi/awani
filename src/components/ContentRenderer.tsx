@@ -22,6 +22,7 @@ import {
   LogoCloudSection,
   NewsletterSection,
   BenefitsSection,
+  ContactFormSection,
   StorybookHero,
 } from '@/components/ContentComponents';
 
@@ -93,6 +94,9 @@ export const ContentRenderer: React.FC<ContentRendererProps> = ({ components }) 
         break;
       case 'benefits':
         componentElement = <BenefitsSection key={component.id} component={component} />;
+        break;
+      case 'contact-form':
+        componentElement = <ContactFormSection key={component.id} component={component} />;
         break;
       case 'storybook-hero':
         componentElement = <StorybookHero key={component.id} component={component} />;

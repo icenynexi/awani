@@ -2,7 +2,7 @@
 // STORYBOOK HERO COMPONENT
 // =============================================================================
 // A hero component that displays multiple components as book pages with
-// page-turning animation from left to right
+// left-to-right navigation
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import type { ContentComponent } from '@/types';
@@ -27,7 +27,18 @@ export const StorybookHero: React.FC<StorybookHeroProps> = ({ component }) => {
   // Get pages from metadata - each page is a full component
   const pages: ContentComponent[] = metadata?.pages || [];
   
-  const [currentPage, setCurrentPage] = useState(0);
+  // Initialize currentPage from URL hash if present
+  const getInitialPage = (): number => {
+    if (typeof window === 'undefined') return 0;
+    const hash = window.location.hash.replace('#', '');
+    if (hash) {
+      const pageIndex = pages.findIndex(page => page.id === hash);
+      return pageIndex >= 0 ? pageIndex : 0;
+    }
+    return 0;
+  };
+
+  const [currentPage, setCurrentPage] = useState(getInitialPage);
   const [isTurning, setIsTurning] = useState(false);
   const [direction, setDirection] = useState<'next' | 'prev' | null>(null);
   
@@ -49,7 +60,7 @@ export const StorybookHero: React.FC<StorybookHeroProps> = ({ component }) => {
   });
   
   // Define goToPage before useEffects that reference it
-  const goToPage = useCallback((pageIndex: number, dir: 'next' | 'prev') => {
+  const goToPage = useCallback((pageIndex: number, dir: 'next' | 'prev', updateHash = true) => {
     if (pageIndex < 0 || pageIndex >= pages.length || isTurning) return;
     
     setDirection(dir);
@@ -58,13 +69,36 @@ export const StorybookHero: React.FC<StorybookHeroProps> = ({ component }) => {
     setTouchCurrent(null);
     setIsDragging(false);
     
+    // Update URL hash for deep linking
+    if (updateHash && typeof window !== 'undefined' && pages[pageIndex]) {
+      const newHash = pages[pageIndex].id;
+      window.history.replaceState(null, '', `#${newHash}`);
+    }
+    
     setTimeout(() => {
       setCurrentPage(pageIndex);
       setIsTurning(false);
       setDirection(null);
     }, 600); // Match animation duration
-  }, [pages.length, isTurning]);
+  }, [pages, isTurning]);
   
+  // Handle hash changes for deep linking
+  useEffect(() => {
+    const handleHashChange = () => {
+      if (typeof window === 'undefined') return;
+      const hash = window.location.hash.replace('#', '');
+      if (hash) {
+        const pageIndex = pages.findIndex(page => page.id === hash);
+        if (pageIndex >= 0 && pageIndex !== currentPage && !isTurning) {
+          goToPage(pageIndex, pageIndex > currentPage ? 'next' : 'prev', false);
+        }
+      }
+    };
+
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, [pages, currentPage, isTurning, goToPage]);
+
   // Keep refs in sync with state
   useEffect(() => {
     isTurningRef.current = isTurning;
@@ -78,10 +112,6 @@ export const StorybookHero: React.FC<StorybookHeroProps> = ({ component }) => {
     touchCurrentRef.current = touchCurrent;
     isDraggingRef.current = isDragging;
   }, [touchStart, touchCurrent, isDragging]);
-
-  // Swipe gesture constants
-  const minSwipeDistance = 50;
-  const swipeThreshold = 0.25; // 25% of screen width to trigger page change
 
   // Handle keyboard navigation
   useEffect(() => {

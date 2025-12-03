@@ -168,7 +168,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
       <div className={cn('contact-form-success', className)}>
         <div className="success-message">
           <h3>Thank You!</h3>
-          <p>Your message has been sent successfully. I'll get back to you within 24 hours to answer your questions about our collections or help you reserve your piece.</p>
+          <p>Your message has been sent successfully. I'll get back to you within 24 hours to answer your questions about our collections.</p>
           <Button
             variant="secondary"
             onClick={() => {

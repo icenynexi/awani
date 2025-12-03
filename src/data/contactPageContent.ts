@@ -11,8 +11,7 @@ export const contactPageComponents: ContentComponent[] = [
     title: 'Contact Me to Pay and Reserve',
     content: 'I\'ll be in the USA in mid-September and will deliver accordingly. Each piece is entirely one-of-a-kind, handcrafted by genuine Peruvian artisans in the Sacred Valley. Contact me to reserve your piece or ask questions.',
     metadata: {
-      image: '/images/front1-black.jpg',
-      imageCredit: 'Awani Photography'
+      image: '/images/front1-black.jpg'
     },
     createdAt: new Date(),
     updatedAt: new Date(),

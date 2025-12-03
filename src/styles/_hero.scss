@@ -12,6 +12,18 @@
   align-items: center;
   position: relative;
   
+  // Homepage only: full viewport height
+  .home-page & {
+    min-height: 100vh;
+    .hero-text {
+      h2 {
+        @include heading-font($font-size-4xl, $font-weight-heading-semibold);
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        color:white;
+      }
+    }
+  }
+  
   .hero-overlay {
     position: absolute;
     top: 0;
@@ -33,6 +45,37 @@
     align-items: center;
     justify-content: center;
     width: 100%;
+    
+    .hero-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: -1rem;
+      
+      .hero-logo-image {
+        width: 120px;
+        height: auto;
+        margin-bottom: 1rem;
+        filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+        
+        @include mobile {
+          width: 100px;
+        }
+      }
+      
+      .hero-logo-text {
+        @include heading-font($font-size-6xl, $font-weight-heading-semibold);
+        color: white;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        margin: 0;
+        letter-spacing: 0.05em;
+        
+        @include mobile {
+          @include heading-font($font-size-4xl, $font-weight-heading-semibold);
+        }
+      }
+    }
     
     .hero-text {
       color: white;
@@ -82,7 +125,10 @@
   
   // Mobile responsiveness
   @include mobile {
-    min-height: 100vh;
+    // Only homepage gets 100vh on mobile, others keep 80vh
+    .home-page & {
+      min-height: 100vh;
+    }
     padding: $spacing-lg 0;
     
     .hero-content-centered {

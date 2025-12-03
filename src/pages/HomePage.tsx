@@ -3,7 +3,7 @@
 // =============================================================================
 
 import React from 'react';
-import { Navbar, Footer } from '@/components/Layout';
+import { Footer } from '@/components/Layout';
 import { ContentRenderer } from '@/components/ContentRenderer';
 import { SEOHead } from '@/components/SEO';
 import { LoadingPage, ErrorPage } from '@/components/LoadingPage';
@@ -54,12 +54,6 @@ export const HomePage: React.FC = () => {
         keywords={seoKeywords}
         canonicalUrl={seoCanonical}
         structuredData={seoStructured}
-      />
-      
-      <Navbar 
-        brand="Awani"
-        navItems={navItems}
-        showThemeSwitcher={true}
       />
       
       <main className="main-content">

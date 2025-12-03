@@ -49,7 +49,7 @@
   overflow-y: auto;
   overflow-x: hidden;
   box-sizing: border-box;
-  padding: 2rem 0 0;
+  padding: 4rem 0 0;
   touch-action: pan-y; // Allow vertical scrolling within page content
   pointer-events: auto; // Allow touch events to work on page content
   -webkit-overflow-scrolling: touch; // Smooth scrolling on iOS

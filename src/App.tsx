@@ -2,12 +2,11 @@
 // MAIN APP COMPONENT
 // =============================================================================
 
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { HomePage } from '@/pages/HomePage';
 import { AboutPage } from '@/pages/AboutPage';
 import { ServicesPage } from '@/pages/ServicesPage';
-import { ContactPage } from '@/pages/ContactPage';
 import { TermsPage } from '@/pages/TermsPage';
 import { PrivacyPage } from '@/pages/PrivacyPage';
 import { PaymentPage } from '@/pages/PaymentPage';
@@ -38,7 +37,7 @@ function App() {
               <Route path="/" element={<HomePage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/collections" element={<ServicesPage />} />
-              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/contact" element={<Navigate to="/about" replace />} />
               <Route path="/payment" element={<PaymentPage />} />
               <Route path="/payment/success" element={<PaymentSuccessPage />} />
               <Route path="/unsubscribe" element={<UnsubscribePage />} />

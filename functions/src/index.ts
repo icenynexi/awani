@@ -1165,7 +1165,20 @@ function generateShoppingBagOrderConfirmationEmail(
             </table>
           </div>
           
-          <p>You will receive a shipping confirmation email once your order has been shipped. If you have any questions about your order, please don't hesitate to reach out.</p>
+          <div class="order-details" style="margin-top: 30px; background: #f5f0e8; border-left: 4px solid #AF702D;">
+            <h3 style="margin-top: 0; color: #574a3d;">Delivery & Care Instructions</h3>
+            <p><strong>Delivery:</strong> Your custom piece will be delivered within 2-4 weeks. Each garment is made to order by artisans in the Sacred Valley of Peru.</p>
+            <p><strong>Care Instructions:</strong></p>
+            <ul style="margin: 10px 0; padding-left: 20px;">
+              <li><strong>Hand wash only.</strong> Use cool to lukewarm water with natural shampoo (no bleach, no softeners).</li>
+              <li>Gently submerge and swirl. Do not rub, stretch, or wring.</li>
+              <li>Lay flat on a towel to air dry. Avoid direct sun.</li>
+              <li>Alpaca rarely needs washing—just air out between wears.</li>
+            </ul>
+            <p style="color: #8b5a3c; font-weight: 600; margin-top: 15px;">⚠️ Critical: Never put these garments through a washing machine—they will be ruined.</p>
+          </div>
+          
+          <p>If you have any questions about your order, please don't hesitate to reach out.</p>
           
           <p>Best regards,<br>Christina Hillegass<br><em>Awani</em></p>
         </div>
@@ -1198,7 +1211,19 @@ ${items.map(item => {
 
 Total: ${totalDisplay}
 
-You will receive a shipping confirmation email once your order has been shipped. If you have any questions about your order, please don't hesitate to reach out.
+DELIVERY & CARE INSTRUCTIONS:
+
+Delivery: Your custom piece will be delivered within 2-4 weeks. Each garment is made to order by artisans in the Sacred Valley of Peru.
+
+Care Instructions:
+- Hand wash only. Use cool to lukewarm water with natural shampoo (no bleach, no softeners).
+- Gently submerge and swirl. Do not rub, stretch, or wring.
+- Lay flat on a towel to air dry. Avoid direct sun.
+- Alpaca rarely needs washing—just air out between wears.
+
+⚠️ Critical: Never put these garments through a washing machine—they will be ruined.
+
+If you have any questions about your order, please don't hesitate to reach out.
 
 Best regards,
 Christina Hillegass

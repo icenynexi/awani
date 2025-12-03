@@ -12,7 +12,6 @@ export const termsPageComponents: ContentComponent[] = [
     content: 'Please read these terms carefully before using our services.',
     metadata: {
       image: '/images/back1-brown.jpg',
-      imageCredit: 'Hannah Spray Photography<br><a href="https://www.hannahsprayphotography.com" target="_blank" rel="noopener noreferrer">www.hannahsprayphotography.com</a>'
     },
     createdAt: new Date(),
     updatedAt: new Date(),
@@ -67,19 +66,43 @@ export const termsPageComponents: ContentComponent[] = [
       </ul>
       
       <h3>6. Delivery</h3>
-      <p>Delivery will be coordinated based on availability. I'll be in the USA in mid-September and will deliver accordingly. Contact us to arrange delivery details.</p>
+      <p>Each piece is custom made to order and will be delivered within 2-4 weeks of purchase. Delivery times may vary based on the complexity of your order and artisan availability. We will keep you informed of your order status throughout the process.</p>
       
       <h3>7. Limitation of Liability</h3>
       <p>Our liability is limited to the amount paid for the specific product. We are not liable for indirect, incidental, or consequential damages, including damage from improper care or washing.</p>
       
       <h3>8. Returns and Exchanges</h3>
-      <p>Due to the one-of-a-kind nature of our pieces, returns and exchanges are limited. Please contact us to discuss any concerns about your order. Each piece is unique, so please review details carefully before purchase.</p>
+      <p>Due to the one-of-a-kind nature of our pieces, returns and exchanges are limited. Returns are possible for minimally acceptable reasons. Please contact Awani to discuss any concerns about your order or to initiate a return. Each piece is unique, so please review details carefully before purchase.</p>
       
       <h3>9. Changes to Terms</h3>
       <p>We reserve the right to modify these terms at any time. Continued use of our services constitutes acceptance of the modified terms.</p>
       
       <h3>10. Contact Information</h3>
-      <p>For questions about these terms, please contact us on our <a href="/contact">contact page</a>.</p>
+      <p>For questions about these terms, please contact us on our <a href="/about#contact-form">contact page</a>.</p>
+    `,
+    metadata: {
+      textAlign: 'left',
+      maxWidth: 900
+    },
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    id: 'shipping',
+    type: 'text',
+    title: 'Shipping & Returns',
+    content: `
+      <h3>Shipping</h3>
+      <p>Each piece is custom made to order and will be delivered within 2-4 weeks of purchase. Delivery times may vary based on the complexity of your order and artisan availability in the Sacred Valley of Peru.</p>
+      
+      <p>We will keep you informed of your order status throughout the process. Once your piece is ready, we will coordinate shipping and provide you with tracking information.</p>
+      
+      <h3>Returns</h3>
+      <p>Due to the one-of-a-kind, handcrafted nature of our pieces, returns are possible for minimally acceptable reasons only. Each piece is entirely unique, crafted specifically for you by Peruvian artisans using traditional techniques.</p>
+      
+      <p>If you have concerns about your order or wish to initiate a return, please contact Awani through our <a href="/about#contact-form">contact form</a>. We will work with you to address any issues and determine the best course of action.</p>
+      
+      <p>Please note that returns must be requested within a reasonable timeframe and items must be in their original condition, unworn, and with all original packaging and care instructions.</p>
     `,
     metadata: {
       textAlign: 'left',
@@ -98,7 +121,6 @@ export const privacyPageComponents: ContentComponent[] = [
     content: 'Your privacy is important to us. This policy explains how we collect, use, and protect your information.',
     metadata: {
       image: '/images/back2-black.jpg',
-      imageCredit: 'Hannah Spray Photography<br><a href="https://www.hannahsprayphotography.com" target="_blank" rel="noopener noreferrer">www.hannahsprayphotography.com</a>'
     },
     createdAt: new Date(),
     updatedAt: new Date(),
@@ -190,7 +212,6 @@ export const notFoundPageComponents: ContentComponent[] = [
     content: 'The page you\'re looking for doesn\'t exist or has been moved.',
     metadata: {
       image: '/images/back1-black.jpg',
-      imageCredit: 'Hannah Spray Photography<br><a href="https://www.hannahsprayphotography.com" target="_blank" rel="noopener noreferrer">www.hannahsprayphotography.com</a>'
     },
     createdAt: new Date(),
     updatedAt: new Date(),

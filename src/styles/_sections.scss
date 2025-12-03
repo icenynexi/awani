@@ -13,6 +13,11 @@
   text-align: center;
   padding: $spacing-4xl 0;
   background-color: var(--color-primary-950);
+  
+  // Homepage only: full viewport height
+  .home-page & {
+    min-height: 100vh;
+  }
 
   .container {
     @include container-responsive;

@@ -20,4 +20,5 @@ export { TeamSection } from './TeamSection';
 export { LogoCloudSection } from './LogoCloudSection';
 export { NewsletterSection } from './NewsletterSection';
 export { BenefitsSection } from './BenefitsSection';
+export { ContactFormSection } from './ContactFormSection';
 export { StorybookHero } from './StorybookHero';

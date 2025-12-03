@@ -216,6 +216,8 @@ export interface ContentComponent {
     imageCaption?: string; // Caption for the image
     // Hero section properties
     imageCredit?: string; // HTML string for image credit (e.g., "Photo by <a href='...'>Photographer</a>")
+    logo?: string; // Logo image path
+    showLogo?: boolean; // Whether to show logo in hero
     // Benefits section properties
     benefits?: {
       title: string;
@@ -250,7 +252,8 @@ export type ContentType =
   | 'logo-cloud'
   | 'newsletter'
   | 'image-showcase'
-  | 'benefits';
+  | 'benefits'
+  | 'contact-form';
 
 // Theme Types
 // -----------------------------------------------------------------------------
