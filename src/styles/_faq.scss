@@ -8,8 +8,8 @@
 .faq-section {
   .faq-grid {
     display: grid;
-    gap: $spacing-2xl;
-    margin-top: $spacing-4xl;
+    gap: $spacing-xl; // Reduced from $spacing-2xl
+    margin-top: $spacing-xl; // Reduced from $spacing-4xl
     max-width: 800px;
     margin: 0 auto;
 
@@ -23,7 +23,7 @@
 
     @include mobile {
       grid-template-columns: 1fr !important;
-      gap: $spacing-xl;
+      gap: $spacing-lg; // Reduced from $spacing-xl
     }
 
     // Tablet view remains 2 columns if needed
@@ -48,7 +48,7 @@
       }
 
       .category-title {
-        font-size: $font-size-xl;
+        font-size: $font-size-lg; // Reduced from $font-size-xl
         font-weight: $font-weight-semibold;
         color: var(--color-text-primary);
         margin: 0;
@@ -58,7 +58,7 @@
     .faq-list {
       display: flex;
       flex-direction: column;
-      gap: $spacing-md;
+      gap: $spacing-sm; // Reduced from $spacing-md
     }
   }
 
@@ -79,11 +79,11 @@
     text-align: left;
     background: transparent;
     border: none;
-    padding: $spacing-lg;
+    padding: $spacing-md; // Reduced from $spacing-lg
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: $spacing-md;
+    gap: $spacing-sm; // Reduced from $spacing-md
     cursor: pointer;
     transition: all $transition-fast;
 
@@ -98,7 +98,7 @@
 
     .question-text {
       flex: 1;
-      font-size: $font-size-base;
+      font-size: $font-size-sm; // Reduced from $font-size-base
       font-weight: $font-weight-medium;
       color: var(--color-text-primary);
     }
@@ -122,7 +122,7 @@
 
     &.open {
       max-height: 500px;
-      padding: 0 $spacing-lg $spacing-lg;
+      padding: 0 $spacing-md $spacing-md; // Reduced from $spacing-lg
 
       @include mobile {
         max-height: 800px;
@@ -130,13 +130,14 @@
     }
 
     .answer-content {
-      padding-top: $spacing-lg;
+      padding-top: $spacing-md; // Reduced from $spacing-lg
       border-top: 1px solid var(--color-border-primary);
 
       p {
         margin: 0;
         color: var(--color-text-secondary);
-        line-height: $line-height-relaxed;
+        font-size: $font-size-sm; // Reduced
+        line-height: $line-height-normal; // Reduced from $line-height-relaxed
       }
     }
   }

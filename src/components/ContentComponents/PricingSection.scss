@@ -1,0 +1,105 @@
+// =============================================================================
+// PRICING SECTION MODAL STYLES
+// =============================================================================
+
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+// Full-width toggle button
+.product-image-fullscreen-toggle {
+  position: absolute;
+  top: $spacing-sm;
+  right: $spacing-sm;
+  background: rgba(255, 255, 255, 0.95);
+  border: 2px solid var(--color-border-primary);
+  border-radius: $radius-md;
+  padding: $spacing-sm;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100; // High z-index to stay visible when expanded
+  transition: all $transition-fast;
+  color: var(--color-text-primary);
+  box-shadow: $shadow-md;
+  backdrop-filter: blur(4px);
+  min-width: 36px;
+  min-height: 36px;
+
+  &:hover {
+    background: rgba(255, 255, 255, 1);
+    transform: scale(1.05);
+    box-shadow: $shadow-lg;
+    border-color: var(--color-primary-500);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  &:focus {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 2px;
+  }
+
+  svg {
+    pointer-events: none;
+    stroke-width: 2.5;
+  }
+}
+
+// Expanded state for product card
+.catalog-product-card {
+  transition: all $transition-normal;
+  
+  &.expanded {
+    position: relative;
+    z-index: 100; // Bring expanded card to front
+    
+    .product-image-container {
+      height: 80vh;
+      min-height: 500px;
+      transition: height $transition-normal;
+      
+      @include mobile {
+        height: 70vh;
+        min-height: 400px;
+      }
+      
+      .product-main-image {
+        height: 100%;
+        
+        img {
+          object-fit: cover;
+          height: 100%;
+          width: 100%;
+        }
+      }
+      
+      .product-image-thumbnails {
+        display: none; // Hide thumbnails when expanded
+      }
+    }
+    
+    .product-info {
+      display: none; // Hide product info when expanded
+    }
+  }
+  
+  // Mobile optimizations
+  @include mobile {
+    .product-image-fullscreen-toggle {
+      min-width: 40px;
+      min-height: 40px;
+      padding: $spacing-xs;
+      top: $spacing-xs;
+      right: $spacing-xs;
+      
+      svg {
+        width: 18px;
+        height: 18px;
+      }
+    }
+  }
+}
+

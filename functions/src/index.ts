@@ -268,6 +268,10 @@ interface ShoppingBagItem {
   quantity: number;
   size: string;
   image?: string;
+  description?: string;
+  categoryDescription?: string;
+  sku?: string;
+  addedAt?: number;
 }
 
 interface CheckoutSessionData {
@@ -1872,6 +1876,21 @@ export const createCheckoutSession = onRequest(async (req, res) => {
           quantity: 1,
         },
       ];
+      
+      // Enable shipping address collection for shopping bag orders (physical products)
+      // Shopping bag orders are identified by checkoutType in metadata
+      if (paymentConfig.metadata?.checkoutType === 'shopping-bag') {
+        sessionConfig.shipping_address_collection = {
+          allowed_countries: ['US', 'CA', 'MX', 'GB', 'AU', 'DE', 'FR', 'IT', 'ES', 'NL', 'BE', 'CH', 'AT', 'SE', 'NO', 'DK', 'FI', 'PL', 'PT', 'IE', 'NZ', 'JP', 'KR', 'SG', 'HK', 'NI'],
+        };
+        // Also store customer name in metadata if provided (for shopping bag orders)
+        if (req.body.customerName) {
+          sessionConfig.metadata = {
+            ...sessionConfig.metadata,
+            customerName: req.body.customerName,
+          };
+        }
+      }
     }
     
     const session = await stripe.checkout.sessions.create(sessionConfig);
@@ -2210,38 +2229,150 @@ export const stripeWebhook = onRequest(async (req, res) => {
         logger.info('Processing shopping bag order from Stripe payment:', session.id);
         
         try {
+          // Extract customer information - prioritize Stripe checkout details, fallback to metadata
           const customerName = session.customer_details?.name || session.metadata?.customerName || 'Customer';
           const customerEmail = session.customer_details?.email || session.customer_email || '';
+          
+          // Extract shipping address - check both Stripe shipping details and metadata
+          let shippingAddress: {
+            street?: string;
+            city?: string;
+            state?: string;
+            zip?: string;
+            country?: string;
+            line1?: string;
+            line2?: string;
+            postal_code?: string;
+          } = {};
+          
+          // First, try to get from Stripe shipping details (if collected by Stripe)
+          if (session.shipping_details?.address) {
+            shippingAddress = {
+              street: session.shipping_details.address.line1 || '',
+              city: session.shipping_details.address.city || '',
+              state: session.shipping_details.address.state || '',
+              zip: session.shipping_details.address.postal_code || '',
+              country: session.shipping_details.address.country || '',
+              line1: session.shipping_details.address.line1 || '',
+              line2: session.shipping_details.address.line2 || '',
+              postal_code: session.shipping_details.address.postal_code || ''
+            };
+          }
+          
+          // Override with metadata if available (from our form)
+          if (session.metadata?.shippingStreet || session.metadata?.shippingCity) {
+            shippingAddress = {
+              street: session.metadata.shippingStreet || '',
+              city: session.metadata.shippingCity || '',
+              state: session.metadata.shippingState || '',
+              zip: session.metadata.shippingZip || '',
+              country: session.metadata.shippingCountry || '',
+              line1: session.metadata.shippingStreet || '',
+              line2: '',
+              postal_code: session.metadata.shippingZip || ''
+            };
+          }
           
           if (!customerEmail) {
             logger.error('Shopping bag order missing customer email:', {
               sessionId: session.id
             });
           } else {
-            // Parse items from metadata
+            // Parse items from metadata - ensure all item details are captured
             let items: ShoppingBagItem[] = [];
             try {
               const itemsJson = session.metadata?.items;
               if (itemsJson) {
                 items = JSON.parse(itemsJson) as ShoppingBagItem[];
+                
+                // Validate and log each item to ensure all data is present
+                items.forEach((item, index) => {
+                  if (!item.id || !item.categoryName || !item.productName) {
+                    logger.warn('Shopping bag item missing required fields:', {
+                      sessionId: session.id,
+                      itemIndex: index,
+                      item: item
+                    });
+                  }
+                });
+                
+                logger.info('Parsed shopping bag items:', {
+                  sessionId: session.id,
+                  itemCount: items.length,
+                  items: items.map(item => ({
+                    id: item.id,
+                    categoryName: item.categoryName,
+                    productName: item.productName,
+                    size: item.size,
+                    quantity: item.quantity,
+                    price: item.price,
+                    priceDisplay: item.priceDisplay,
+                    hasDescription: !!item.description,
+                    hasCategoryDescription: !!item.categoryDescription,
+                    hasImage: !!item.image
+                  }))
+                });
+              } else {
+                logger.error('Shopping bag order missing items metadata:', {
+                  sessionId: session.id
+                });
               }
             } catch (parseError) {
               logger.error('Failed to parse shopping bag items from metadata:', {
                 sessionId: session.id,
-                error: parseError instanceof Error ? parseError.message : 'Unknown error'
+                error: parseError instanceof Error ? parseError.message : 'Unknown error',
+                itemsJson: session.metadata?.items
               });
+            }
+            
+            // Validate that we have items before creating order
+            if (items.length === 0) {
+              logger.error('Shopping bag order has no items:', {
+                sessionId: session.id,
+                customerEmail
+              });
+              throw new Error('Order must contain at least one item');
             }
             
             const totalAmount = session.amount_total || 0;
             const orderId = `order-${Date.now()}-${session.id.substring(0, 8)}`;
             
-            // Create order document in Firestore
+            // Create order document in Firestore with complete customer, shipping, and itemized order information
             const orderData = {
               orderId,
               sessionId: session.id,
               customerName,
               customerEmail,
-              items,
+              shippingAddress: {
+                street: shippingAddress.street || shippingAddress.line1 || '',
+                city: shippingAddress.city || '',
+                state: shippingAddress.state || '',
+                zip: shippingAddress.zip || shippingAddress.postal_code || '',
+                country: shippingAddress.country || '',
+                line1: shippingAddress.line1 || shippingAddress.street || '',
+                line2: shippingAddress.line2 || '',
+                postal_code: shippingAddress.postal_code || shippingAddress.zip || ''
+              },
+              // Store complete itemized order data with all item details including SKU
+              items: items.map(item => ({
+                id: item.id,
+                sku: item.sku || '', // Product SKU for inventory tracking
+                categoryName: item.categoryName,
+                productName: item.productName,
+                size: item.size,
+                quantity: item.quantity,
+                price: item.price,
+                priceDisplay: item.priceDisplay,
+                image: item.image || '',
+                description: item.description || '',
+                categoryDescription: item.categoryDescription || '',
+                addedAt: item.addedAt || Date.now(),
+                // Calculate line total for each item
+                lineTotal: item.price * item.quantity,
+                lineTotalDisplay: `$${((item.price * item.quantity) / 100).toFixed(2)}`
+              })),
+              itemCount: items.length,
+              totalItems: items.reduce((sum, item) => sum + item.quantity, 0),
               totalAmount,
               currency: session.currency || 'usd',
               status: 'paid',
@@ -2252,11 +2383,22 @@ export const stripeWebhook = onRequest(async (req, res) => {
             
             await db.collection('orders').doc(orderId).set(orderData);
             
-            logger.info('Order document created:', {
+            logger.info('Order document created with complete itemized data:', {
               orderId,
               sessionId: session.id,
               itemCount: items.length,
-              totalAmount
+              totalItems: orderData.totalItems,
+              totalAmount,
+              customerName,
+              customerEmail,
+              hasShippingAddress: !!(shippingAddress.street || shippingAddress.line1),
+              itemsSummary: items.map(item => ({
+                categoryName: item.categoryName,
+                productName: item.productName,
+                size: item.size,
+                quantity: item.quantity,
+                price: item.priceDisplay
+              }))
             });
             
             // Generate and send order confirmation email to customer
@@ -3069,3 +3211,227 @@ export const sendWelcomeEmail = onCall(async (request) => {
 
 // Export the Express app as a Firebase 2nd gen function
 export const sendContactEmailHttp = onRequest(app);
+
+// Product Migration Function
+export const migrateProductsToFirestore = onRequest(async (req, res) => {
+  // Set CORS headers
+  res.set('Access-Control-Allow-Origin', '*');
+  res.set('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.set('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  
+  if (req.method === 'OPTIONS') {
+    res.status(204).send();
+    return;
+  }
+
+  // Simple authentication check - you can add proper auth later
+  const authToken = req.headers.authorization;
+  if (authToken !== `Bearer ${process.env.MIGRATION_TOKEN || 'migration-secret-token'}`) {
+    res.status(401).json({ error: 'Unauthorized' });
+    return;
+  }
+
+  try {
+    logger.info('Starting product migration to Firestore');
+
+    // Product data from homepage
+    const productsData = [
+      {
+        name: 'Poncho',
+        category: 'Ponchos and Kimonos',
+        montageImage: '/images/ponchos.jpg',
+        description: 'Handcrafted ponchos in pure Peruvian alpaca wool. Each piece is unique, with natural variations that tell the story of the fiber and the artisan who wove it. Available in various styles and natural colors.',
+        sizes: ['One Size'],
+        features: [
+          'Pure alpaca, zero synthetics',
+          'Handcrafted in Sacred Valley',
+          'One-of-a-kind pieces',
+          'Untreated and undyed',
+          'Biodegradable by design',
+          'Natural color variations'
+        ],
+        variants: [
+          { image: '/images/poncho1.jpg', price: '$324' },
+          { image: '/images/poncho2.jpg', price: '$324' },
+          { image: '/images/poncho3.jpg', price: '$324' },
+          { image: '/images/poncho4.jpg', price: '$324' }
+        ],
+        popular: true,
+        displayOrder: 1
+      },
+      {
+        name: 'Kimono',
+        category: 'Ponchos and Kimonos',
+        montageImage: '/images/kimonos.jpg',
+        description: 'Exceptional kimono pieces featuring rare shalina weavings. Each is entirely unique, showcasing traditional Peruvian weaving techniques passed down through generations. These are collector pieces.',
+        sizes: ['One Size'],
+        features: [
+          'Rare shalina weavings',
+          'Entirely one-of-a-kind',
+          'Traditional techniques',
+          'Sacred Valley craftsmanship',
+          'Limited availability',
+          'Contact for details'
+        ],
+        variants: [
+          { image: '/images/kimono1.jpg', price: '$360' },
+          { image: '/images/kimono2.jpg', price: '$360' },
+          { image: '/images/kimono3.jpg', price: '$360' },
+          { image: '/images/kimono4.jpg', price: '$360' }
+        ],
+        popular: false,
+        displayOrder: 2
+      },
+      {
+        name: 'Pants',
+        category: 'Pants and Accessories',
+        montageImage: '/images/pants.jpg',
+        description: 'Handcrafted alpaca wool pants in three styles. Unfortunately, these pants only come in approximately medium size (waist 28-31). Each pair is one-of-a-kind, crafted with the same reverence for natural materials.',
+        sizes: ['Medium (Waist 28-31)'],
+        features: [
+          'Three styles available',
+          'Pure alpaca wool',
+          'Handcrafted in Peru',
+          'Limited sizes (waist 28-31)',
+          'One-of-a-kind',
+          'Contact for availability'
+        ],
+        variants: [
+          { image: '/images/pants1.jpg', price: '$150' },
+          { image: '/images/pants2.jpg', price: '$150' },
+          { image: '/images/pants3.jpg', price: '$150' },
+          { image: '/images/pants4.jpg', price: '$150' }
+        ],
+        popular: false,
+        displayOrder: 3
+      },
+      {
+        name: 'Leather',
+        category: 'Pants and Accessories',
+        montageImage: '/images/leathers.jpg',
+        description: 'Beautiful hand-stitched leatherwork by a local Peruvian artisan. Holsters and bags that carry the same reverence for natural materials and traditional craftsmanship. Various styles available.',
+        sizes: ['One Size'],
+        features: [
+          'Hand-stitched leather',
+          'Local Peruvian artisan',
+          'Traditional craftsmanship',
+          'Various styles available',
+          'Contact for pictures',
+          'Supporting local craft'
+        ],
+        variants: [
+          { image: '/images/leather-front.jpg', price: '$150' },
+          { image: '/images/leather-front2.jpg', price: '$150' },
+          { image: '/images/leather-front-brown.jpg', price: '$150' },
+          { image: '/images/leather-back-brown.jpg', price: '$150' }
+        ],
+        popular: false,
+        displayOrder: 4
+      }
+    ];
+
+    const results = [];
+
+    for (const productData of productsData) {
+      // Generate base SKU
+      const baseSku = `AWANI-${productData.name.toUpperCase().replace(/\s+/g, '-')}`;
+      
+      // Calculate base price (lowest variant price)
+      const prices = productData.variants.map(v => parseInt(v.price.replace('$', '')));
+      const basePrice = Math.min(...prices);
+      
+      // Create product variants with SKUs
+      const variants = productData.variants.map((variant, index) => {
+        const variantSku = `${baseSku}-V${index + 1}`;
+        const priceInCents = parseInt(variant.price.replace('$', '')) * 100;
+        
+        return {
+          id: `variant-${Date.now()}-${index}`,
+          sku: variantSku,
+          image: variant.image,
+          price: priceInCents,
+          priceDisplay: variant.price,
+          isAvailable: true,
+          variantName: `${productData.name} - Option ${index + 1}`,
+          createdAt: admin.firestore.Timestamp.now(),
+          updatedAt: admin.firestore.Timestamp.now(),
+        };
+      });
+
+      // Create product document
+      const productDoc = {
+        sku: baseSku,
+        name: productData.name,
+        category: productData.category,
+        montageImage: productData.montageImage,
+        description: productData.description,
+        categoryDescription: productData.description,
+        sizes: productData.sizes,
+        features: productData.features,
+        variants: variants,
+        price: basePrice * 100, // Base price in cents
+        priceDisplay: `$${basePrice}`,
+        priceRange: prices.length > 0 && Math.min(...prices) !== Math.max(...prices)
+          ? `$${Math.min(...prices)} - $${Math.max(...prices)}`
+          : `$${basePrice}`,
+        isActive: true,
+        isPopular: productData.popular || false,
+        displayOrder: productData.displayOrder,
+        tags: [
+          productData.name.toLowerCase(),
+          productData.category.toLowerCase(),
+          'alpaca',
+          'handcrafted',
+          'peru',
+          'sustainable',
+          'natural'
+        ],
+        metadata: {
+          material: productData.name === 'Leather' ? 'Hand-stitched Leather' : 'Pure Alpaca Wool',
+          origin: 'Sacred Valley, Peru',
+          careInstructions: 'Hand wash only. Use cool to lukewarm water with natural shampoo. Lay flat to air dry.',
+        },
+        createdAt: admin.firestore.Timestamp.now(),
+        updatedAt: admin.firestore.Timestamp.now(),
+      };
+
+      // Add to Firestore
+      const docRef = await db.collection('products').add(productDoc);
+      results.push({
+        productId: docRef.id,
+        name: productData.name,
+        sku: baseSku,
+        variantCount: variants.length,
+        variantSkus: variants.map(v => v.sku)
+      });
+
+      logger.info('Product migrated', {
+        productId: docRef.id,
+        name: productData.name,
+        sku: baseSku,
+        variantCount: variants.length
+      });
+    }
+
+    logger.info('Product migration completed', {
+      totalProducts: results.length,
+      totalVariants: results.reduce((sum, r) => sum + r.variantCount, 0)
+    });
+
+    res.status(200).json({
+      success: true,
+      message: 'Products migrated successfully',
+      results: results,
+      summary: {
+        totalProducts: results.length,
+        totalVariants: results.reduce((sum, r) => sum + r.variantCount, 0)
+      }
+    });
+  } catch (error) {
+    logger.error('Error migrating products:', error);
+    res.status(500).json({
+      success: false,
+      error: error instanceof Error ? error.message : 'Unknown error'
+    });
+  }
+});

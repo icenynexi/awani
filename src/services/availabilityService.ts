@@ -78,7 +78,7 @@ class AvailabilityService {
         timeSlots
       };
     } catch (error) {
-      console.error('Error getting available slots:', error);
+      // Error getting available slots
       // If anything fails, return empty slots rather than error
       return {
         success: true,
@@ -116,7 +116,7 @@ class AvailabilityService {
         callId: result.callId
       };
     } catch (error) {
-      console.error('Error booking time slot:', error);
+      // Error booking time slot
       return {
         success: false,
         error: 'Failed to schedule call'
@@ -130,7 +130,7 @@ class AvailabilityService {
   private async getAvailabilityBlocks(startDate: Date, endDate: Date): Promise<AvailabilityBlock[]> {
     try {
       if (!db) {
-        console.warn('Firestore not initialized');
+        // Firestore not initialized
         return [];
       }
 
@@ -172,7 +172,7 @@ class AvailabilityService {
 
       return blocks;
     } catch (error) {
-      console.error('Error fetching availability blocks:', error);
+      // Error fetching availability blocks
       return [];
     }
   }
@@ -261,7 +261,7 @@ class AvailabilityService {
   private async getScheduledCalls(startDate: Date, endDate: Date): Promise<ScheduledCall[]> {
     try {
       if (!db) {
-        console.warn('Firestore not initialized');
+        // Firestore not initialized
         return [];
       }
       
@@ -275,11 +275,6 @@ class AvailabilityService {
         where('startTime', '<=', Timestamp.fromDate(endDate)),
         orderBy('startTime')
       );
-
-      console.log('Querying scheduled calls:', {
-        startDate: startDate.toISOString(),
-        endDate: endDate.toISOString()
-      });
 
       const querySnapshot = await getDocs(q);
       const calls: ScheduledCall[] = [];
@@ -295,22 +290,9 @@ class AvailabilityService {
         } as ScheduledCall);
       });
 
-      console.log(`Found ${calls.length} scheduled calls:`, calls.map(c => ({
-        id: c.id,
-        start: c.startTime?.toDate?.()?.toISOString(),
-        end: c.endTime?.toDate?.()?.toISOString(),
-        status: c.status
-      })));
-
       return calls;
     } catch (error) {
-      // Log the error so we can see what's failing
-      console.error('Error fetching scheduled calls from Firestore:', error);
-      console.error('Error details:', {
-        message: error instanceof Error ? error.message : 'Unknown error',
-        code: (error as any)?.code,
-        name: (error as any)?.name
-      });
+      // Error fetching scheduled calls from Firestore
       // If Firestore fails, return empty array (all slots appear available)
       return [];
     }

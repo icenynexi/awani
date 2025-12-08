@@ -19,6 +19,13 @@ interface PaymentFormData {
   email: string;
   name: string;
   company?: string;
+  shippingAddress: {
+    street: string;
+    city: string;
+    state: string;
+    zip: string;
+    country: string;
+  };
 }
 
 type PaymentMethod = 'stripe' | 'other';
@@ -31,6 +38,13 @@ export const PaymentScreen: React.FC<PaymentScreenProps> = ({ className = '' }) 
     email: '',
     name: '',
     company: '',
+    shippingAddress: {
+      street: '',
+      city: '',
+      state: '',
+      zip: '',
+      country: 'US',
+    },
   });
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -52,14 +66,34 @@ export const PaymentScreen: React.FC<PaymentScreenProps> = ({ className = '' }) 
     }
   }, [searchParams]);
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    
+    // Handle nested shipping address fields
+    if (name.startsWith('shipping.')) {
+      const field = name.replace('shipping.', '') as keyof PaymentFormData['shippingAddress'];
+      setFormData(prev => ({
+        ...prev,
+        shippingAddress: {
+          ...prev.shippingAddress,
+          [field]: value,
+        },
+      }));
+    } else {
+      setFormData(prev => ({ ...prev, [name]: value }));
+    }
   };
 
   const handleProceedToPayment = async () => {
     if (!paymentConfig || !formData.email || !formData.name) {
       setError('Please fill in all required fields');
+      return;
+    }
+
+    // Validate shipping address
+    const { shippingAddress } = formData;
+    if (!shippingAddress.street || !shippingAddress.city || !shippingAddress.state || !shippingAddress.zip || !shippingAddress.country) {
+      setError('Please fill in all shipping address fields');
       return;
     }
 
@@ -74,7 +108,7 @@ export const PaymentScreen: React.FC<PaymentScreenProps> = ({ className = '' }) 
       setError(null);
 
       try {
-        // Create checkout session using payment service with appointment details
+        // Create checkout session using payment service with appointment details and shipping address
         const response = await paymentService.createCheckoutSession({
           paymentConfig: {
             ...paymentConfig,
@@ -84,7 +118,12 @@ export const PaymentScreen: React.FC<PaymentScreenProps> = ({ className = '' }) 
               appointmentEndDate: selectedTimeSlot.end,
               timezone: selectedTimeSlot.timezone,
               company: formData.company || '',
-              paymentMethod: 'stripe'
+              paymentMethod: 'stripe',
+              shippingStreet: formData.shippingAddress.street,
+              shippingCity: formData.shippingAddress.city,
+              shippingState: formData.shippingAddress.state,
+              shippingZip: formData.shippingAddress.zip,
+              shippingCountry: formData.shippingAddress.country,
             }
           },
           customerEmail: formData.email,
@@ -112,6 +151,13 @@ export const PaymentScreen: React.FC<PaymentScreenProps> = ({ className = '' }) 
       return;
     }
 
+    // Validate shipping address
+    const { shippingAddress } = formData;
+    if (!shippingAddress.street || !shippingAddress.city || !shippingAddress.state || !shippingAddress.zip || !shippingAddress.country) {
+      setError('Please fill in all shipping address fields');
+      return;
+    }
+
     setIsLoading(true);
     setError(null);
 
@@ -124,12 +170,13 @@ export const PaymentScreen: React.FC<PaymentScreenProps> = ({ className = '' }) 
         startTime: selectedTimeSlot.start,
         endTime: selectedTimeSlot.end,
         timezone: selectedTimeSlot.timezone,
-        notes: `Payment method: Other (to be arranged). Service: ${paymentConfig?.name}. Company: ${formData.company || 'N/A'}`,
+        notes: `Payment method: Other (to be arranged). Service: ${paymentConfig?.name}. Company: ${formData.company || 'N/A'}. Shipping Address: ${formData.shippingAddress.street}, ${formData.shippingAddress.city}, ${formData.shippingAddress.state} ${formData.shippingAddress.zip}, ${formData.shippingAddress.country}`,
         meetingType: 'session',
         paymentMethod: 'other' as const,
         serviceName: paymentConfig?.name || '',
         serviceAmount: paymentConfig?.amount || 0,
-        company: formData.company || ''
+        company: formData.company || '',
+        shippingAddress: formData.shippingAddress
       };
 
       const response = await availabilityService.bookTimeSlot(bookingRequest);
@@ -316,6 +363,106 @@ export const PaymentScreen: React.FC<PaymentScreenProps> = ({ className = '' }) 
                     onChange={handleInputChange}
                     placeholder="Your Company"
                   />
+                </div>
+
+                <div className="shipping-section">
+                  <h4>Shipping Address</h4>
+                  <div className="shipping-notice">
+                    <CheckCircle size={16} />
+                    <span>Free shipping and handling on all orders</span>
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="shipping.street">Street Address *</label>
+                    <input
+                      type="text"
+                      id="shipping.street"
+                      name="shipping.street"
+                      value={formData.shippingAddress.street}
+                      onChange={handleInputChange}
+                      placeholder="123 Main Street"
+                      required
+                    />
+                  </div>
+
+                  <div className="form-row">
+                    <div className="form-group">
+                      <label htmlFor="shipping.city">City *</label>
+                      <input
+                        type="text"
+                        id="shipping.city"
+                        name="shipping.city"
+                        value={formData.shippingAddress.city}
+                        onChange={handleInputChange}
+                        placeholder="New York"
+                        required
+                      />
+                    </div>
+
+                    <div className="form-group">
+                      <label htmlFor="shipping.state">State *</label>
+                      <input
+                        type="text"
+                        id="shipping.state"
+                        name="shipping.state"
+                        value={formData.shippingAddress.state}
+                        onChange={handleInputChange}
+                        placeholder="NY"
+                        required
+                      />
+                    </div>
+
+                    <div className="form-group">
+                      <label htmlFor="shipping.zip">ZIP Code *</label>
+                      <input
+                        type="text"
+                        id="shipping.zip"
+                        name="shipping.zip"
+                        value={formData.shippingAddress.zip}
+                        onChange={handleInputChange}
+                        placeholder="10001"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="shipping.country">Country *</label>
+                    <select
+                      id="shipping.country"
+                      name="shipping.country"
+                      value={formData.shippingAddress.country}
+                      onChange={handleInputChange}
+                      required
+                    >
+                      <option value="US">United States</option>
+                      <option value="CA">Canada</option>
+                      <option value="MX">Mexico</option>
+                      <option value="GB">United Kingdom</option>
+                      <option value="AU">Australia</option>
+                      <option value="DE">Germany</option>
+                      <option value="FR">France</option>
+                      <option value="IT">Italy</option>
+                      <option value="ES">Spain</option>
+                      <option value="NL">Netherlands</option>
+                      <option value="BE">Belgium</option>
+                      <option value="CH">Switzerland</option>
+                      <option value="AT">Austria</option>
+                      <option value="SE">Sweden</option>
+                      <option value="NO">Norway</option>
+                      <option value="DK">Denmark</option>
+                      <option value="FI">Finland</option>
+                      <option value="PL">Poland</option>
+                      <option value="PT">Portugal</option>
+                      <option value="IE">Ireland</option>
+                      <option value="NZ">New Zealand</option>
+                      <option value="JP">Japan</option>
+                      <option value="KR">South Korea</option>
+                      <option value="SG">Singapore</option>
+                      <option value="HK">Hong Kong</option>
+                      <option value="OTHER">Other</option>
+                    </select>
+                  </div>
                 </div>
 
                 {/* Payment Method Selection */}

@@ -17,6 +17,7 @@ import {
   StoryGallerySection,
   TimelineSection,
   PricingSection,
+  ProductsSection,
   FAQSection,
   TeamSection,
   LogoCloudSection,
@@ -24,6 +25,7 @@ import {
   BenefitsSection,
   ContactFormSection,
   StorybookHero,
+  TwoColumnSection,
 } from '@/components/ContentComponents';
 
 interface ContentRendererProps {
@@ -74,6 +76,9 @@ export const ContentRenderer: React.FC<ContentRendererProps> = ({ components }) 
       case 'pricing':
         componentElement = <PricingSection key={component.id} component={component} />;
         break;
+      case 'products':
+        componentElement = <ProductsSection key={component.id} component={component} />;
+        break;
       case 'faq':
         componentElement = <FAQSection key={component.id} component={component} />;
         break;
@@ -101,8 +106,11 @@ export const ContentRenderer: React.FC<ContentRendererProps> = ({ components }) 
       case 'storybook-hero':
         componentElement = <StorybookHero key={component.id} component={component} />;
         break;
+      case 'two-column':
+        componentElement = <TwoColumnSection key={component.id} component={component} />;
+        break;
       default:
-        console.warn(`Unknown component type: ${component.type}`);
+        // Unknown component type
         return null;
     }
 

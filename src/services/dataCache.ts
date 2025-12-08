@@ -34,7 +34,7 @@ export class DataCacheService {
       sessionStorage.removeItem(test);
       return true;
     } catch (e) {
-      console.warn('sessionStorage not available, caching disabled');
+      // sessionStorage not available, caching disabled
       return false;
     }
   }
@@ -52,7 +52,7 @@ export class DataCacheService {
         sessionStorage.setItem(CACHE_VERSION_KEY, CACHE_VERSION);
       }
     } catch (error) {
-      console.error('Error checking cache version:', error);
+      // Error checking cache version
     }
   }
 
@@ -81,14 +81,14 @@ export class DataCacheService {
       
       // Validate cached data structure
       if (!data || !data.pageId || !Array.isArray(data.components)) {
-        console.warn(`Invalid cached data for ${pageId}, clearing...`);
+        // Invalid cached data, clearing
         this.remove(pageId);
         return null;
       }
 
       return data as PageDataBundle;
     } catch (error) {
-      console.error(`Error reading cache for ${pageId}:`, error);
+      // Error reading cache
       return null;
     }
   }
@@ -105,7 +105,7 @@ export class DataCacheService {
       
       // Check if data is too large (sessionStorage typically has ~5-10MB limit)
       if (json.length > 4 * 1024 * 1024) {
-        console.warn(`Data too large to cache for ${pageId} (${(json.length / 1024 / 1024).toFixed(2)}MB)`);
+        // Data too large to cache
         return false;
       }
 
@@ -114,7 +114,7 @@ export class DataCacheService {
     } catch (error) {
       // Handle quota exceeded error
       if (error instanceof DOMException && error.name === 'QuotaExceededError') {
-        console.warn('Session storage quota exceeded, clearing old cache...');
+        // Session storage quota exceeded, clearing old cache
         this.clearAll();
         
         // Try again after clearing
@@ -123,12 +123,12 @@ export class DataCacheService {
           sessionStorage.setItem(cacheKey, JSON.stringify(data));
           return true;
         } catch (retryError) {
-          console.error('Failed to cache after clearing:', retryError);
+          // Failed to cache after clearing
           return false;
         }
       }
       
-      console.error(`Error caching ${pageId}:`, error);
+      // Error caching
       return false;
     }
   }
@@ -143,7 +143,7 @@ export class DataCacheService {
       const cacheKey = this.getCacheKey(pageId);
       sessionStorage.removeItem(cacheKey);
     } catch (error) {
-      console.error(`Error removing cache for ${pageId}:`, error);
+      // Error removing cache
     }
   }
 
@@ -162,7 +162,7 @@ export class DataCacheService {
       });
       
     } catch (error) {
-      console.error('Error clearing cache:', error);
+      // Error clearing cache
     }
   }
 
@@ -196,7 +196,7 @@ export class DataCacheService {
         items,
       };
     } catch (error) {
-      console.error('Error getting cache stats:', error);
+      // Error getting cache stats
       return { totalItems: 0, totalSize: 0, items: [] };
     }
   }
@@ -233,7 +233,7 @@ export class DataCacheService {
           this.set(pageId, data);
         }
       } catch (error) {
-        console.error(`Error preloading ${pageId}:`, error);
+        // Error preloading
       }
     });
 

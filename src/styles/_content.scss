@@ -9,8 +9,8 @@
 // Base Content Section
 // -----------------------------------------------------------------------------
 .content-section {
-  padding: $spacing-3xl 0;
-  background-color: var(--color-bg-secondary);
+  padding: $spacing-2xl 0; // Reduced from $spacing-3xl
+  background-color: var(--color-bg-primary);
   transition: background-color $transition-normal;
 
   &:nth-child(even) {
@@ -23,29 +23,29 @@
 
   .section-header {
     text-align: center;
-    margin-bottom: $spacing-2xl;
+    margin-bottom: $spacing-xl; // Reduced from $spacing-2xl
     max-width: 800px;
     margin-left: auto;
     margin-right: auto;
 
     h2 {
       color: var(--color-text-primary);
-      margin-bottom: $spacing-sm;
-      font-size: $font-size-3xl;
+      margin-bottom: $spacing-xs; // Reduced from $spacing-sm
+      font-size: $font-size-2xl; // Reduced from $font-size-3xl
       font-weight: $font-weight-bold;
     }
 
     p {
       color: var(--color-text-secondary);
-      font-size: $font-size-lg;
-      line-height: $line-height-relaxed;
+      font-size: $font-size-base; // Reduced from $font-size-lg
+      line-height: $line-height-normal; // Reduced from $line-height-relaxed
     }
   }
 
   // Grid layouts
   .grid {
     display: grid;
-    gap: $spacing-xl;
+    gap: $spacing-lg; // Reduced from $spacing-xl
     
     &.grid-cols-1 {
       grid-template-columns: 1fr;
@@ -65,26 +65,26 @@
   }
 
   @include mobile {
-    padding: $spacing-2xl 0;
+    padding: $spacing-xl 0; // Reduced from $spacing-2xl
 
     .container {
       padding: 0 $spacing-md;
     }
 
     .section-header {
-      margin-bottom: $spacing-xl;
+      margin-bottom: $spacing-lg; // Reduced from $spacing-xl
 
       h2 {
-        font-size: $font-size-2xl;
+        font-size: $font-size-xl; // Reduced from $font-size-2xl
       }
 
       p {
-        font-size: $font-size-base;
+        font-size: $font-size-sm; // Reduced from $font-size-base
       }
     }
 
     .grid {
-      gap: $spacing-lg;
+      gap: $spacing-md; // Reduced from $spacing-lg
       grid-template-columns: 1fr !important;
     }
   }
@@ -102,9 +102,9 @@
 // Highlighted Content Sections
 // -----------------------------------------------------------------------------
 .content-highlight {
-  padding: $spacing-xl $spacing-lg;
+  padding: $spacing-lg $spacing-md; // Reduced from $spacing-xl $spacing-lg
   border-radius: $radius-lg;
-  margin: $spacing-xl 0;
+  margin: $spacing-lg 0; // Reduced from $spacing-xl
   border-left: 4px solid;
   background-color: var(--color-bg-secondary);
   transition: background-color $transition-normal, border-color $transition-normal;
@@ -177,8 +177,8 @@
   }
 
   @include mobile {
-    padding: $spacing-lg $spacing-md;
-    margin: $spacing-lg 0;
+    padding: $spacing-md $spacing-sm; // Reduced
+    margin: $spacing-md 0; // Reduced
     border-left-width: 3px;
   }
 }

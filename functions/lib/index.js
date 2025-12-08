@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.sendContactEmailHttp = exports.sendWelcomeEmail = exports.sendWeeklyNewsletter = exports.handle404 = exports.getCheckoutSession = exports.getSubscriptionStatus = exports.cancelSubscription = exports.createSubscription = exports.createStripeCustomer = exports.stripeWebhook = exports.createCheckoutSession = exports.createPaymentIntent = exports.unsubscribeHttp = exports.unsubscribeFromNewsletter = exports.getNewsletterStatus = exports.subscribeToNewsletter = exports.sendAppointmentEmail = exports.scheduleCall = void 0;
+exports.migrateProductsToFirestore = exports.sendContactEmailHttp = exports.sendWelcomeEmail = exports.sendWeeklyNewsletter = exports.handle404 = exports.getCheckoutSession = exports.getSubscriptionStatus = exports.cancelSubscription = exports.createSubscription = exports.createStripeCustomer = exports.stripeWebhook = exports.createCheckoutSession = exports.createPaymentIntent = exports.unsubscribeHttp = exports.unsubscribeFromNewsletter = exports.getNewsletterStatus = exports.subscribeToNewsletter = exports.sendAppointmentEmail = exports.scheduleCall = void 0;
 const https_1 = require("firebase-functions/v2/https");
 const https_2 = require("firebase-functions/v2/https");
 const scheduler_1 = require("firebase-functions/v2/scheduler");
@@ -514,7 +514,7 @@ function generateCalendarEvent(data, startDate, endDate) {
     const now = new Date();
     // Build comprehensive description with meeting details
     const descriptionParts = [
-        `${toTitleCase(data.serviceName || 'Biofield Tuning Session')} with Christina Hillegass`,
+        `${toTitleCase(data.serviceName || 'Awani Session')} with Christina Hillegass`,
         '',
         '🔗 JOIN ZOOM MEETING:',
         'https://us06web.zoom.us/j/5737490020?pwd=Q5LDZgWjsQasR8zM1xoglsiKvRYCTL.1',
@@ -523,7 +523,7 @@ function generateCalendarEvent(data, startDate, endDate) {
         'Passcode: Available in the link above',
         '',
         '📋 SESSION DETAILS:',
-        `Service: ${toTitleCase(data.serviceName || 'Biofield Tuning Session')}`,
+        `Service: ${toTitleCase(data.serviceName || 'Awani Session')}`,
         `Duration: 30 minutes`,
         `Client: ${toTitleCase(data.clientName)}`,
         `Email: ${data.clientEmail}`,
@@ -551,7 +551,7 @@ function generateCalendarEvent(data, startDate, endDate) {
         `DTSTAMP:${formatDateToICS(now)}`,
         `DTSTART:${formatDateToICS(startDate)}`,
         `DTEND:${formatDateToICS(endDate)}`,
-        `SUMMARY:${toTitleCase(data.serviceName || 'Biofield Tuning Session')} - ${toTitleCase(data.clientName)}`,
+        `SUMMARY:${toTitleCase(data.serviceName || 'Awani Session')} - ${toTitleCase(data.clientName)}`,
         `DESCRIPTION:${description}`,
         'LOCATION:Zoom Meeting - https://us06web.zoom.us/j/5737490020?pwd=Q5LDZgWjsQasR8zM1xoglsiKvRYCTL.1',
         'STATUS:CONFIRMED',
@@ -623,7 +623,7 @@ function generateClientConfirmationEmail(data, startDate, endDate, callId) {
           
           <div class="details">
             <h3>Appointment Details</h3>
-            <p><strong>Service:</strong> ${toTitleCase(data.serviceName || 'Biofield Tuning Session')}</p>
+            <p><strong>Service:</strong> ${toTitleCase(data.serviceName || 'Awani Session')}</p>
             <p><strong>Date:</strong> ${formatDate(startDate, data.timezone)}</p>
             <p><strong>Time:</strong> ${formatTime(startDate, data.timezone)} - ${formatTime(endDate, data.timezone)}</p>
             <p><strong>Duration:</strong> 30 minutes</p>
@@ -701,7 +701,7 @@ Hi ${toTitleCase(data.clientName)},
 Thank you for scheduling with Awani. Here are your appointment details:
 
 Appointment Details:
-- Service: ${toTitleCase(data.serviceName || 'Biofield Tuning Session')}
+- Service: ${toTitleCase(data.serviceName || 'Awani Session')}
 - Date: ${formatDate(startDate, data.timezone)}
 - Time: ${formatTime(startDate, data.timezone)} - ${formatTime(endDate, data.timezone)}
 - Duration: 30 minutes
@@ -878,6 +878,262 @@ Booking ID: ${callId}
 
 ---
 This booking was made through ${data.source === 'payment_page' ? 'the payment page' : 'the contact form'} on awani.earth
+  `.trim();
+    return { html, text };
+}
+function generateShoppingBagOrderConfirmationEmail(customerName, customerEmail, items, totalAmount, orderId, sessionId) {
+    const totalDisplay = `$${(totalAmount / 100).toFixed(2)}`;
+    // Generate itemized list HTML
+    const itemsHtml = items.map(item => {
+        const itemTotal = (item.price * item.quantity) / 100;
+        return `
+      <tr style="border-bottom: 1px solid #e5e7eb;">
+        <td style="padding: 16px 0; vertical-align: top;">
+          <strong style="color: #3b1a4b;">${item.categoryName} - ${item.productName}</strong>
+          ${item.size ? `<br><span style="color: #6b7280; font-size: 14px;">Size: ${item.size}</span>` : ''}
+        </td>
+        <td style="padding: 16px 0; text-align: center; color: #6b7280;">${item.quantity}</td>
+        <td style="padding: 16px 0; text-align: right; color: #3b1a4b; font-weight: 500;">$${itemTotal.toFixed(2)}</td>
+      </tr>
+    `;
+    }).join('');
+    const html = `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="utf-8">
+      <title>Order Confirmation - Awani</title>
+      <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: #810603; color: white; padding: 20px; text-align: center; border-radius: 8px 8px 0 0; }
+        .content { background: #f9fafb; padding: 30px; border-radius: 0 0 8px 8px; }
+        .order-details { background: white; padding: 20px; border-radius: 8px; margin: 20px 0; }
+        .items-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        .items-table th { text-align: left; padding: 12px 0; border-bottom: 2px solid #3b1a4b; color: #3b1a4b; font-weight: 600; }
+        .items-table th:last-child { text-align: right; }
+        .items-table th:nth-child(2) { text-align: center; }
+        .total-row { border-top: 2px solid #3b1a4b; font-weight: 600; font-size: 18px; }
+        .total-row td { padding: 16px 0; color: #3b1a4b; }
+        .total-row td:last-child { text-align: right; }
+        .footer { text-align: center; margin-top: 30px; color: #666; font-size: 14px; }
+        .success-badge { background: #10b981; color: white; padding: 8px 16px; border-radius: 6px; display: inline-block; margin-bottom: 20px; }
+      </style>
+    </head>
+    <body>
+      <div class="container">
+        <div class="header">
+          <h1>Order Confirmed!</h1>
+          <p>Thank you for your purchase</p>
+        </div>
+        
+        <div class="content">
+          <div class="success-badge">✅ Payment Successful</div>
+          
+          <p>Hi ${toTitleCase(customerName)},</p>
+          
+          <p>Thank you for your order from Awani! We've received your payment and your order is being processed.</p>
+          
+          <div class="order-details">
+            <h3>Order Details</h3>
+            <p><strong>Order ID:</strong> ${orderId}</p>
+            <p><strong>Transaction ID:</strong> ${sessionId}</p>
+            
+            <table class="items-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Qty</th>
+                  <th>Price</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${itemsHtml}
+                <tr class="total-row">
+                  <td colspan="2"><strong>Total</strong></td>
+                  <td><strong>${totalDisplay}</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          
+          <div class="order-details" style="margin-top: 30px; background: #f5f0e8; border-left: 4px solid #AF702D;">
+            <h3 style="margin-top: 0; color: #574a3d;">Delivery & Care Instructions</h3>
+            <p><strong>Delivery:</strong> Your custom piece will be delivered within 2-4 weeks. Each garment is made to order by artisans in the Sacred Valley of Peru.</p>
+            <p><strong>Care Instructions:</strong></p>
+            <ul style="margin: 10px 0; padding-left: 20px;">
+              <li><strong>Hand wash only.</strong> Use cool to lukewarm water with natural shampoo (no bleach, no softeners).</li>
+              <li>Gently submerge and swirl. Do not rub, stretch, or wring.</li>
+              <li>Lay flat on a towel to air dry. Avoid direct sun.</li>
+              <li>Alpaca rarely needs washing—just air out between wears.</li>
+            </ul>
+            <p style="color: #8b5a3c; font-weight: 600; margin-top: 15px;">⚠️ Critical: Never put these garments through a washing machine—they will be ruined.</p>
+          </div>
+          
+          <p>If you have any questions about your order, please don't hesitate to reach out.</p>
+          
+          <p>Best regards,<br>Christina Hillegass<br><em>Awani</em></p>
+        </div>
+        
+        <div class="footer">
+          <p>This order was placed through awani.earth</p>
+          <p>Questions? Reply to this email or contact christina@awani.earth</p>
+        </div>
+      </div>
+    </body>
+    </html>
+  `;
+    const text = `
+Order Confirmed!
+
+Hi ${toTitleCase(customerName)},
+
+Thank you for your order from Awani! We've received your payment and your order is being processed.
+
+Order Details:
+- Order ID: ${orderId}
+- Transaction ID: ${sessionId}
+
+Items Ordered:
+${items.map(item => {
+        const itemTotal = (item.price * item.quantity) / 100;
+        return `- ${item.categoryName} - ${item.productName}${item.size ? ` (Size: ${item.size})` : ''} x${item.quantity} = $${itemTotal.toFixed(2)}`;
+    }).join('\n')}
+
+Total: ${totalDisplay}
+
+DELIVERY & CARE INSTRUCTIONS:
+
+Delivery: Your custom piece will be delivered within 2-4 weeks. Each garment is made to order by artisans in the Sacred Valley of Peru.
+
+Care Instructions:
+- Hand wash only. Use cool to lukewarm water with natural shampoo (no bleach, no softeners).
+- Gently submerge and swirl. Do not rub, stretch, or wring.
+- Lay flat on a towel to air dry. Avoid direct sun.
+- Alpaca rarely needs washing—just air out between wears.
+
+⚠️ Critical: Never put these garments through a washing machine—they will be ruined.
+
+If you have any questions about your order, please don't hesitate to reach out.
+
+Best regards,
+Christina Hillegass
+Awani
+
+---
+This order was placed through awani.earth
+Questions? Reply to this email or contact christina@awani.earth
+  `.trim();
+    return { html, text };
+}
+function generateShoppingBagAdminNotificationEmail(customerName, customerEmail, items, totalAmount, orderId, sessionId) {
+    const totalDisplay = `$${(totalAmount / 100).toFixed(2)}`;
+    // Generate itemized list HTML
+    const itemsHtml = items.map(item => {
+        const itemTotal = (item.price * item.quantity) / 100;
+        return `
+      <tr style="border-bottom: 1px solid #e5e7eb;">
+        <td style="padding: 16px 0; vertical-align: top;">
+          <strong style="color: #3b1a4b;">${item.categoryName} - ${item.productName}</strong>
+          ${item.size ? `<br><span style="color: #6b7280; font-size: 14px;">Size: ${item.size}</span>` : ''}
+        </td>
+        <td style="padding: 16px 0; text-align: center; color: #6b7280;">${item.quantity}</td>
+        <td style="padding: 16px 0; text-align: right; color: #3b1a4b; font-weight: 500;">$${itemTotal.toFixed(2)}</td>
+      </tr>
+    `;
+    }).join('');
+    const html = `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="utf-8">
+      <title>New Order - Awani</title>
+      <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: #10b981; color: white; padding: 20px; text-align: center; border-radius: 8px 8px 0 0; }
+        .content { background: #f9fafb; padding: 30px; border-radius: 0 0 8px 8px; }
+        .order-details { background: white; padding: 20px; border-radius: 8px; margin: 20px 0; }
+        .items-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        .items-table th { text-align: left; padding: 12px 0; border-bottom: 2px solid #10b981; color: #10b981; font-weight: 600; }
+        .items-table th:last-child { text-align: right; }
+        .items-table th:nth-child(2) { text-align: center; }
+        .total-row { border-top: 2px solid #10b981; font-weight: 600; font-size: 18px; }
+        .total-row td { padding: 16px 0; color: #10b981; }
+        .total-row td:last-child { text-align: right; }
+        .footer { text-align: center; margin-top: 30px; color: #666; font-size: 14px; }
+      </style>
+    </head>
+    <body>
+      <div class="container">
+        <div class="header">
+          <h1>New Order Received!</h1>
+          <p>A customer has placed an order</p>
+        </div>
+        
+        <div class="content">
+          <div class="order-details">
+            <h3>Customer Information</h3>
+            <p><strong>Name:</strong> ${toTitleCase(customerName)}</p>
+            <p><strong>Email:</strong> ${customerEmail}</p>
+            
+            <h3 style="margin-top: 24px;">Order Details</h3>
+            <p><strong>Order ID:</strong> ${orderId}</p>
+            <p><strong>Transaction ID:</strong> ${sessionId}</p>
+            
+            <table class="items-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Qty</th>
+                  <th>Price</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${itemsHtml}
+                <tr class="total-row">
+                  <td colspan="2"><strong>Total</strong></td>
+                  <td><strong>${totalDisplay}</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          
+          <p>This order was placed through the Awani shopping bag checkout.</p>
+        </div>
+        
+        <div class="footer">
+          <p>Order notification from awani.earth</p>
+        </div>
+      </div>
+    </body>
+    </html>
+  `;
+    const text = `
+New Order Received!
+
+A customer has placed an order.
+
+Customer Information:
+- Name: ${toTitleCase(customerName)}
+- Email: ${customerEmail}
+
+Order Details:
+- Order ID: ${orderId}
+- Transaction ID: ${sessionId}
+
+Items Ordered:
+${items.map(item => {
+        const itemTotal = (item.price * item.quantity) / 100;
+        return `- ${item.categoryName} - ${item.productName}${item.size ? ` (Size: ${item.size})` : ''} x${item.quantity} = $${itemTotal.toFixed(2)}`;
+    }).join('\n')}
+
+Total: ${totalDisplay}
+
+This order was placed through the Awani shopping bag checkout.
+
+---
+Order notification from awani.earth
   `.trim();
     return { html, text };
 }
@@ -1219,7 +1475,7 @@ exports.createPaymentIntent = (0, https_1.onRequest)(async (req, res) => {
 });
 // Stripe Checkout Session
 exports.createCheckoutSession = (0, https_1.onRequest)(async (req, res) => {
-    var _a, _b;
+    var _a, _b, _c;
     // Set CORS headers
     res.set('Access-Control-Allow-Origin', '*');
     res.set('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
@@ -1252,12 +1508,7 @@ exports.createCheckoutSession = (0, https_1.onRequest)(async (req, res) => {
             mode: isRecurring ? 'subscription' : 'payment',
             success_url: successUrl,
             cancel_url: cancelUrl,
-            metadata: {
-                paymentType: paymentConfig.type,
-                paymentCategory: paymentConfig.category,
-                paymentName: paymentConfig.name,
-                paymentDescription: paymentConfig.description,
-            },
+            metadata: Object.assign({ paymentType: paymentConfig.type, paymentCategory: paymentConfig.category, paymentName: paymentConfig.name, paymentDescription: paymentConfig.description }, (paymentConfig.metadata || {})),
         };
         // Add customer information if provided
         if (customerEmail) {
@@ -1310,6 +1561,17 @@ exports.createCheckoutSession = (0, https_1.onRequest)(async (req, res) => {
                     quantity: 1,
                 },
             ];
+            // Enable shipping address collection for shopping bag orders (physical products)
+            // Shopping bag orders are identified by checkoutType in metadata
+            if (((_c = paymentConfig.metadata) === null || _c === void 0 ? void 0 : _c.checkoutType) === 'shopping-bag') {
+                sessionConfig.shipping_address_collection = {
+                    allowed_countries: ['US', 'CA', 'MX', 'GB', 'AU', 'DE', 'FR', 'IT', 'ES', 'NL', 'BE', 'CH', 'AT', 'SE', 'NO', 'DK', 'FI', 'PL', 'PT', 'IE', 'NZ', 'JP', 'KR', 'SG', 'HK', 'NI'],
+                };
+                // Also store customer name in metadata if provided (for shopping bag orders)
+                if (req.body.customerName) {
+                    sessionConfig.metadata = Object.assign(Object.assign({}, sessionConfig.metadata), { customerName: req.body.customerName });
+                }
+            }
         }
         const session = await stripe.checkout.sessions.create(sessionConfig);
         // Log payment attempt
@@ -1346,7 +1608,7 @@ exports.createCheckoutSession = (0, https_1.onRequest)(async (req, res) => {
 });
 // Stripe Webhook
 exports.stripeWebhook = (0, https_1.onRequest)(async (req, res) => {
-    var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w;
+    var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _0, _1, _2, _3, _4, _5;
     if (!stripe) {
         res.status(500).send('Stripe not configured');
         return;
@@ -1461,10 +1723,10 @@ exports.stripeWebhook = (0, https_1.onRequest)(async (req, res) => {
                         startTime: session.metadata.appointmentDate,
                         endTime: session.metadata.appointmentEndDate,
                         timezone: session.metadata.timezone || 'America/New_York',
-                        notes: `Payment completed via Stripe (Session: ${session.id}). Service: ${((_o = session.metadata) === null || _o === void 0 ? void 0 : _o.serviceName) || 'Biofield Tuning Session'}. Company: ${((_p = session.metadata) === null || _p === void 0 ? void 0 : _p.company) || 'N/A'}`,
+                        notes: `Payment completed via Stripe (Session: ${session.id}). Service: ${((_o = session.metadata) === null || _o === void 0 ? void 0 : _o.serviceName) || 'Awani Session'}. Company: ${((_p = session.metadata) === null || _p === void 0 ? void 0 : _p.company) || 'N/A'}`,
                         meetingType: 'session',
                         paymentMethod: 'stripe',
-                        serviceName: ((_q = session.metadata) === null || _q === void 0 ? void 0 : _q.serviceName) || 'Biofield Tuning Session',
+                        serviceName: ((_q = session.metadata) === null || _q === void 0 ? void 0 : _q.serviceName) || 'Awani Session',
                         serviceAmount: session.amount_total || 0,
                         company: ((_r = session.metadata) === null || _r === void 0 ? void 0 : _r.company) || ''
                     };
@@ -1620,10 +1882,237 @@ exports.stripeWebhook = (0, https_1.onRequest)(async (req, res) => {
                     });
                 }
             }
+            // Check if this is a shopping bag order
+            if (((_s = session.metadata) === null || _s === void 0 ? void 0 : _s.checkoutType) === 'shopping-bag') {
+                v2_1.logger.info('Processing shopping bag order from Stripe payment:', session.id);
+                try {
+                    // Extract customer information - prioritize Stripe checkout details, fallback to metadata
+                    const customerName = ((_t = session.customer_details) === null || _t === void 0 ? void 0 : _t.name) || ((_u = session.metadata) === null || _u === void 0 ? void 0 : _u.customerName) || 'Customer';
+                    const customerEmail = ((_v = session.customer_details) === null || _v === void 0 ? void 0 : _v.email) || session.customer_email || '';
+                    // Extract shipping address - check both Stripe shipping details and metadata
+                    let shippingAddress = {};
+                    // First, try to get from Stripe shipping details (if collected by Stripe)
+                    if ((_w = session.shipping_details) === null || _w === void 0 ? void 0 : _w.address) {
+                        shippingAddress = {
+                            street: session.shipping_details.address.line1 || '',
+                            city: session.shipping_details.address.city || '',
+                            state: session.shipping_details.address.state || '',
+                            zip: session.shipping_details.address.postal_code || '',
+                            country: session.shipping_details.address.country || '',
+                            line1: session.shipping_details.address.line1 || '',
+                            line2: session.shipping_details.address.line2 || '',
+                            postal_code: session.shipping_details.address.postal_code || ''
+                        };
+                    }
+                    // Override with metadata if available (from our form)
+                    if (((_x = session.metadata) === null || _x === void 0 ? void 0 : _x.shippingStreet) || ((_y = session.metadata) === null || _y === void 0 ? void 0 : _y.shippingCity)) {
+                        shippingAddress = {
+                            street: session.metadata.shippingStreet || '',
+                            city: session.metadata.shippingCity || '',
+                            state: session.metadata.shippingState || '',
+                            zip: session.metadata.shippingZip || '',
+                            country: session.metadata.shippingCountry || '',
+                            line1: session.metadata.shippingStreet || '',
+                            line2: '',
+                            postal_code: session.metadata.shippingZip || ''
+                        };
+                    }
+                    if (!customerEmail) {
+                        v2_1.logger.error('Shopping bag order missing customer email:', {
+                            sessionId: session.id
+                        });
+                    }
+                    else {
+                        // Parse items from metadata - ensure all item details are captured
+                        let items = [];
+                        try {
+                            const itemsJson = (_z = session.metadata) === null || _z === void 0 ? void 0 : _z.items;
+                            if (itemsJson) {
+                                items = JSON.parse(itemsJson);
+                                // Validate and log each item to ensure all data is present
+                                items.forEach((item, index) => {
+                                    if (!item.id || !item.categoryName || !item.productName) {
+                                        v2_1.logger.warn('Shopping bag item missing required fields:', {
+                                            sessionId: session.id,
+                                            itemIndex: index,
+                                            item: item
+                                        });
+                                    }
+                                });
+                                v2_1.logger.info('Parsed shopping bag items:', {
+                                    sessionId: session.id,
+                                    itemCount: items.length,
+                                    items: items.map(item => ({
+                                        id: item.id,
+                                        categoryName: item.categoryName,
+                                        productName: item.productName,
+                                        size: item.size,
+                                        quantity: item.quantity,
+                                        price: item.price,
+                                        priceDisplay: item.priceDisplay,
+                                        hasDescription: !!item.description,
+                                        hasCategoryDescription: !!item.categoryDescription,
+                                        hasImage: !!item.image
+                                    }))
+                                });
+                            }
+                            else {
+                                v2_1.logger.error('Shopping bag order missing items metadata:', {
+                                    sessionId: session.id
+                                });
+                            }
+                        }
+                        catch (parseError) {
+                            v2_1.logger.error('Failed to parse shopping bag items from metadata:', {
+                                sessionId: session.id,
+                                error: parseError instanceof Error ? parseError.message : 'Unknown error',
+                                itemsJson: (_0 = session.metadata) === null || _0 === void 0 ? void 0 : _0.items
+                            });
+                        }
+                        // Validate that we have items before creating order
+                        if (items.length === 0) {
+                            v2_1.logger.error('Shopping bag order has no items:', {
+                                sessionId: session.id,
+                                customerEmail
+                            });
+                            throw new Error('Order must contain at least one item');
+                        }
+                        const totalAmount = session.amount_total || 0;
+                        const orderId = `order-${Date.now()}-${session.id.substring(0, 8)}`;
+                        // Create order document in Firestore with complete customer, shipping, and itemized order information
+                        const orderData = {
+                            orderId,
+                            sessionId: session.id,
+                            customerName,
+                            customerEmail,
+                            shippingAddress: {
+                                street: shippingAddress.street || shippingAddress.line1 || '',
+                                city: shippingAddress.city || '',
+                                state: shippingAddress.state || '',
+                                zip: shippingAddress.zip || shippingAddress.postal_code || '',
+                                country: shippingAddress.country || '',
+                                line1: shippingAddress.line1 || shippingAddress.street || '',
+                                line2: shippingAddress.line2 || '',
+                                postal_code: shippingAddress.postal_code || shippingAddress.zip || ''
+                            },
+                            // Store complete itemized order data with all item details including SKU
+                            items: items.map(item => ({
+                                id: item.id,
+                                sku: item.sku || '', // Product SKU for inventory tracking
+                                categoryName: item.categoryName,
+                                productName: item.productName,
+                                size: item.size,
+                                quantity: item.quantity,
+                                price: item.price,
+                                priceDisplay: item.priceDisplay,
+                                image: item.image || '',
+                                description: item.description || '',
+                                categoryDescription: item.categoryDescription || '',
+                                addedAt: item.addedAt || Date.now(),
+                                // Calculate line total for each item
+                                lineTotal: item.price * item.quantity,
+                                lineTotalDisplay: `$${((item.price * item.quantity) / 100).toFixed(2)}`
+                            })),
+                            itemCount: items.length,
+                            totalItems: items.reduce((sum, item) => sum + item.quantity, 0),
+                            totalAmount,
+                            currency: session.currency || 'usd',
+                            status: 'paid',
+                            paymentStatus: session.payment_status,
+                            createdAt: admin.firestore.FieldValue.serverTimestamp(),
+                            updatedAt: admin.firestore.FieldValue.serverTimestamp()
+                        };
+                        await db.collection('orders').doc(orderId).set(orderData);
+                        v2_1.logger.info('Order document created with complete itemized data:', {
+                            orderId,
+                            sessionId: session.id,
+                            itemCount: items.length,
+                            totalItems: orderData.totalItems,
+                            totalAmount,
+                            customerName,
+                            customerEmail,
+                            hasShippingAddress: !!(shippingAddress.street || shippingAddress.line1),
+                            itemsSummary: items.map(item => ({
+                                categoryName: item.categoryName,
+                                productName: item.productName,
+                                size: item.size,
+                                quantity: item.quantity,
+                                price: item.priceDisplay
+                            }))
+                        });
+                        // Generate and send order confirmation email to customer
+                        const customerEmailContent = generateShoppingBagOrderConfirmationEmail(customerName, customerEmail, items, totalAmount, orderId, session.id);
+                        const customerEmailResult = await sendEmailViaSMTP({
+                            to: customerEmail,
+                            subject: `Order Confirmation - ${orderId}`,
+                            html: customerEmailContent.html,
+                            text: customerEmailContent.text,
+                            replyTo: process.env.CONTACT_EMAIL || 'christina@awani.earth',
+                            from: process.env.SMTP_USER || 'noreply@awani.earth'
+                        });
+                        if (customerEmailResult.success) {
+                            v2_1.logger.info('Order confirmation email sent to customer:', {
+                                orderId,
+                                sessionId: session.id,
+                                customerMessageId: customerEmailResult.messageId,
+                                customerEmail
+                            });
+                        }
+                        else {
+                            v2_1.logger.error('Failed to send order confirmation email:', {
+                                orderId,
+                                sessionId: session.id,
+                                error: customerEmailResult.error,
+                                customerEmail
+                            });
+                        }
+                        // Send notification email to admin
+                        if (process.env.CONTACT_EMAIL) {
+                            const adminEmailContent = generateShoppingBagAdminNotificationEmail(customerName, customerEmail, items, totalAmount, orderId, session.id);
+                            const adminEmailResult = await sendEmailViaSMTP({
+                                to: process.env.CONTACT_EMAIL || 'christina@awani.earth',
+                                cc: 'chillegass1@gmail.com',
+                                subject: `New Order Received - ${orderId} - ${totalAmount / 100}`,
+                                html: adminEmailContent.html,
+                                text: adminEmailContent.text,
+                                replyTo: customerEmail,
+                                from: process.env.SMTP_USER || 'noreply@awani.earth'
+                            });
+                            if (adminEmailResult.success) {
+                                v2_1.logger.info('Order notification email sent to admin:', {
+                                    orderId,
+                                    sessionId: session.id,
+                                    adminMessageId: adminEmailResult.messageId
+                                });
+                            }
+                            else {
+                                v2_1.logger.error('Failed to send order notification email to admin:', {
+                                    orderId,
+                                    sessionId: session.id,
+                                    error: adminEmailResult.error
+                                });
+                            }
+                        }
+                        v2_1.logger.info('Successfully processed shopping bag order:', {
+                            orderId,
+                            sessionId: session.id,
+                            customerEmail,
+                            itemCount: items.length,
+                            totalAmount
+                        });
+                    }
+                }
+                catch (shoppingBagError) {
+                    v2_1.logger.error('Error processing shopping bag order:', {
+                        sessionId: session.id,
+                        error: shoppingBagError instanceof Error ? shoppingBagError.message : 'Unknown error'
+                    });
+                }
+            }
             // Check if this is a course purchase
-            if (((_s = session.metadata) === null || _s === void 0 ? void 0 : _s.type) === 'course_purchase' || ((_t = session.metadata) === null || _t === void 0 ? void 0 : _t.courseId)) {
+            if (((_1 = session.metadata) === null || _1 === void 0 ? void 0 : _1.type) === 'course_purchase' || ((_2 = session.metadata) === null || _2 === void 0 ? void 0 : _2.courseId)) {
                 const customerId = session.customer;
-                const courseId = (_u = session.metadata) === null || _u === void 0 ? void 0 : _u.courseId;
+                const courseId = (_3 = session.metadata) === null || _3 === void 0 ? void 0 : _3.courseId;
                 if (courseId && customerId) {
                     // Look up user by customer ID
                     const customerSnap = await db.collection('stripeCustomers').where('customerId', '==', customerId).get();
@@ -1684,7 +2173,7 @@ exports.stripeWebhook = (0, https_1.onRequest)(async (req, res) => {
                             method: 'stripe-subscription',
                             details: {
                                 subscriptionId: subscription.id,
-                                amount: ((_w = (_v = subscription.items.data[0]) === null || _v === void 0 ? void 0 : _v.price) === null || _w === void 0 ? void 0 : _w.unit_amount) || 0,
+                                amount: ((_5 = (_4 = subscription.items.data[0]) === null || _4 === void 0 ? void 0 : _4.price) === null || _5 === void 0 ? void 0 : _5.unit_amount) || 0,
                                 currency: subscription.currency
                             },
                             timestamp: admin.firestore.FieldValue.serverTimestamp()
@@ -1987,7 +2476,7 @@ exports.handle404 = (0, https_1.onRequest)(async (req, res) => {
           <meta charset="UTF-8">
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
           <title>404 - Page Not Found | Awani</title>
-          <meta name="description" content="The page you're looking for doesn't exist. Browse our Biofield Tuning services or contact Christina for sound healing and energy work sessions.">
+          <meta name="description" content="The page you're looking for doesn't exist. Browse our Awani services or contact Christina for sound healing and energy work sessions.">
           <meta name="robots" content="noindex,nofollow">
         </head>
         <body>
@@ -2253,4 +2742,214 @@ exports.sendWelcomeEmail = (0, https_2.onCall)(async (request) => {
 });
 // Export the Express app as a Firebase 2nd gen function
 exports.sendContactEmailHttp = (0, https_1.onRequest)(app);
+// Product Migration Function
+exports.migrateProductsToFirestore = (0, https_1.onRequest)(async (req, res) => {
+    // Set CORS headers
+    res.set('Access-Control-Allow-Origin', '*');
+    res.set('Access-Control-Allow-Methods', 'POST, OPTIONS');
+    res.set('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+    if (req.method === 'OPTIONS') {
+        res.status(204).send();
+        return;
+    }
+    // Simple authentication check - you can add proper auth later
+    const authToken = req.headers.authorization;
+    if (authToken !== `Bearer ${process.env.MIGRATION_TOKEN || 'migration-secret-token'}`) {
+        res.status(401).json({ error: 'Unauthorized' });
+        return;
+    }
+    try {
+        v2_1.logger.info('Starting product migration to Firestore');
+        // Product data from homepage
+        const productsData = [
+            {
+                name: 'Poncho',
+                category: 'Ponchos and Kimonos',
+                montageImage: '/images/ponchos.jpg',
+                description: 'Handcrafted ponchos in pure Peruvian alpaca wool. Each piece is unique, with natural variations that tell the story of the fiber and the artisan who wove it. Available in various styles and natural colors.',
+                sizes: ['One Size'],
+                features: [
+                    'Pure alpaca, zero synthetics',
+                    'Handcrafted in Sacred Valley',
+                    'One-of-a-kind pieces',
+                    'Untreated and undyed',
+                    'Biodegradable by design',
+                    'Natural color variations'
+                ],
+                variants: [
+                    { image: '/images/poncho1.jpg', price: '$324' },
+                    { image: '/images/poncho2.jpg', price: '$324' },
+                    { image: '/images/poncho3.jpg', price: '$324' },
+                    { image: '/images/poncho4.jpg', price: '$324' }
+                ],
+                popular: true,
+                displayOrder: 1
+            },
+            {
+                name: 'Kimono',
+                category: 'Ponchos and Kimonos',
+                montageImage: '/images/kimonos.jpg',
+                description: 'Exceptional kimono pieces featuring rare shalina weavings. Each is entirely unique, showcasing traditional Peruvian weaving techniques passed down through generations. These are collector pieces.',
+                sizes: ['One Size'],
+                features: [
+                    'Rare shalina weavings',
+                    'Entirely one-of-a-kind',
+                    'Traditional techniques',
+                    'Sacred Valley craftsmanship',
+                    'Limited availability',
+                    'Contact for details'
+                ],
+                variants: [
+                    { image: '/images/kimono1.jpg', price: '$360' },
+                    { image: '/images/kimono2.jpg', price: '$360' },
+                    { image: '/images/kimono3.jpg', price: '$360' },
+                    { image: '/images/kimono4.jpg', price: '$360' }
+                ],
+                popular: false,
+                displayOrder: 2
+            },
+            {
+                name: 'Pants',
+                category: 'Pants and Accessories',
+                montageImage: '/images/pants.jpg',
+                description: 'Handcrafted alpaca wool pants in three styles. Unfortunately, these pants only come in approximately medium size (waist 28-31). Each pair is one-of-a-kind, crafted with the same reverence for natural materials.',
+                sizes: ['Medium (Waist 28-31)'],
+                features: [
+                    'Three styles available',
+                    'Pure alpaca wool',
+                    'Handcrafted in Peru',
+                    'Limited sizes (waist 28-31)',
+                    'One-of-a-kind',
+                    'Contact for availability'
+                ],
+                variants: [
+                    { image: '/images/pants1.jpg', price: '$150' },
+                    { image: '/images/pants2.jpg', price: '$150' },
+                    { image: '/images/pants3.jpg', price: '$150' },
+                    { image: '/images/pants4.jpg', price: '$150' }
+                ],
+                popular: false,
+                displayOrder: 3
+            },
+            {
+                name: 'Leather',
+                category: 'Pants and Accessories',
+                montageImage: '/images/leathers.jpg',
+                description: 'Beautiful hand-stitched leatherwork by a local Peruvian artisan. Holsters and bags that carry the same reverence for natural materials and traditional craftsmanship. Various styles available.',
+                sizes: ['One Size'],
+                features: [
+                    'Hand-stitched leather',
+                    'Local Peruvian artisan',
+                    'Traditional craftsmanship',
+                    'Various styles available',
+                    'Contact for pictures',
+                    'Supporting local craft'
+                ],
+                variants: [
+                    { image: '/images/leather-front.jpg', price: '$150' },
+                    { image: '/images/leather-front2.jpg', price: '$150' },
+                    { image: '/images/leather-front-brown.jpg', price: '$150' },
+                    { image: '/images/leather-back-brown.jpg', price: '$150' }
+                ],
+                popular: false,
+                displayOrder: 4
+            }
+        ];
+        const results = [];
+        for (const productData of productsData) {
+            // Generate base SKU
+            const baseSku = `AWANI-${productData.name.toUpperCase().replace(/\s+/g, '-')}`;
+            // Calculate base price (lowest variant price)
+            const prices = productData.variants.map(v => parseInt(v.price.replace('$', '')));
+            const basePrice = Math.min(...prices);
+            // Create product variants with SKUs
+            const variants = productData.variants.map((variant, index) => {
+                const variantSku = `${baseSku}-V${index + 1}`;
+                const priceInCents = parseInt(variant.price.replace('$', '')) * 100;
+                return {
+                    id: `variant-${Date.now()}-${index}`,
+                    sku: variantSku,
+                    image: variant.image,
+                    price: priceInCents,
+                    priceDisplay: variant.price,
+                    isAvailable: true,
+                    variantName: `${productData.name} - Option ${index + 1}`,
+                    createdAt: admin.firestore.Timestamp.now(),
+                    updatedAt: admin.firestore.Timestamp.now(),
+                };
+            });
+            // Create product document
+            const productDoc = {
+                sku: baseSku,
+                name: productData.name,
+                category: productData.category,
+                montageImage: productData.montageImage,
+                description: productData.description,
+                categoryDescription: productData.description,
+                sizes: productData.sizes,
+                features: productData.features,
+                variants: variants,
+                price: basePrice * 100, // Base price in cents
+                priceDisplay: `$${basePrice}`,
+                priceRange: prices.length > 0 && Math.min(...prices) !== Math.max(...prices)
+                    ? `$${Math.min(...prices)} - $${Math.max(...prices)}`
+                    : `$${basePrice}`,
+                isActive: true,
+                isPopular: productData.popular || false,
+                displayOrder: productData.displayOrder,
+                tags: [
+                    productData.name.toLowerCase(),
+                    productData.category.toLowerCase(),
+                    'alpaca',
+                    'handcrafted',
+                    'peru',
+                    'sustainable',
+                    'natural'
+                ],
+                metadata: {
+                    material: productData.name === 'Leather' ? 'Hand-stitched Leather' : 'Pure Alpaca Wool',
+                    origin: 'Sacred Valley, Peru',
+                    careInstructions: 'Hand wash only. Use cool to lukewarm water with natural shampoo. Lay flat to air dry.',
+                },
+                createdAt: admin.firestore.Timestamp.now(),
+                updatedAt: admin.firestore.Timestamp.now(),
+            };
+            // Add to Firestore
+            const docRef = await db.collection('products').add(productDoc);
+            results.push({
+                productId: docRef.id,
+                name: productData.name,
+                sku: baseSku,
+                variantCount: variants.length,
+                variantSkus: variants.map(v => v.sku)
+            });
+            v2_1.logger.info('Product migrated', {
+                productId: docRef.id,
+                name: productData.name,
+                sku: baseSku,
+                variantCount: variants.length
+            });
+        }
+        v2_1.logger.info('Product migration completed', {
+            totalProducts: results.length,
+            totalVariants: results.reduce((sum, r) => sum + r.variantCount, 0)
+        });
+        res.status(200).json({
+            success: true,
+            message: 'Products migrated successfully',
+            results: results,
+            summary: {
+                totalProducts: results.length,
+                totalVariants: results.reduce((sum, r) => sum + r.variantCount, 0)
+            }
+        });
+    }
+    catch (error) {
+        v2_1.logger.error('Error migrating products:', error);
+        res.status(500).json({
+            success: false,
+            error: error instanceof Error ? error.message : 'Unknown error'
+        });
+    }
+});
 //# sourceMappingURL=index.js.map

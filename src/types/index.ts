@@ -211,7 +211,7 @@ export interface ContentComponent {
     textColor?: string;
     showOverlay?: boolean;
     // Text section with image properties
-    imagePosition?: 'left' | 'right'; // For text components with images
+    imagePosition?: 'left' | 'right' | 'top'; // For text components with images
     imageAlt?: string; // Alt text for the image
     imageCaption?: string; // Caption for the image
     // Hero section properties
@@ -228,6 +228,11 @@ export interface ContentComponent {
     }[];
     // Storybook hero properties
     pages?: ContentComponent[]; // Array of components to display as book pages
+    // Two-column section properties
+    leftComponent?: ContentComponent; // Left column component
+    rightComponent?: ContentComponent; // Right column component
+    // Products component properties
+    category?: string | string[]; // Category filter for products (single category or array of categories)
   };
   createdAt: Date;
   updatedAt: Date;
@@ -247,13 +252,15 @@ export type ContentType =
   | 'stats'
   | 'timeline'
   | 'pricing'
+  | 'products'
   | 'faq'
   | 'team'
   | 'logo-cloud'
   | 'newsletter'
   | 'image-showcase'
   | 'benefits'
-  | 'contact-form';
+  | 'contact-form'
+  | 'two-column';
 
 // Theme Types
 // -----------------------------------------------------------------------------

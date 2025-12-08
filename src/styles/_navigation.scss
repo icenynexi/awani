@@ -207,6 +207,52 @@
   }
 }
 
+// Footer Toggle Button
+// -----------------------------------------------------------------------------
+.footer-toggle-button {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1001; // Above footer
+  background-color: var(--color-bg-nav);
+  border: 1px solid var(--color-border-primary);
+  border-bottom: none;
+  border-top-left-radius: $radius-lg;
+  border-top-right-radius: $radius-lg;
+  padding: $spacing-sm $spacing-lg;
+  display: none;
+  align-items: center;
+  gap: $spacing-sm;
+  color: white;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+  transition: all $transition-fast;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+  min-width: 120px;
+  justify-content: center;
+
+  &:hover {
+    background-color: var(--color-bg-nav-hover, var(--color-bg-nav));
+    color: var(--color-primary-200);
+  }
+
+  &:active {
+    transform: translateX(-50%) translateY(1px);
+  }
+
+  svg {
+    transition: transform $transition-fast;
+  }
+
+  span {
+    @include mobile {
+      display: none; // Hide text on mobile, show only icon
+    }
+  }
+}
+
 // Footer
 // -----------------------------------------------------------------------------
 .footer {
@@ -217,8 +263,50 @@
   width: 100%;
   overflow-x: hidden; // Prevent horizontal overflow
 
-  // Hide footer on homepage only (but keep accessible to crawlers)
-  .home-page & {
+  // Collapsible footer styles
+  &.collapsible {
+    position: absolute; // Always absolute to push content up
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1000;
+    width: 100%;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.2);
+    transition: max-height 0.4s cubic-bezier(0.645, 0.045, 0.355, 1), padding-top 0.4s cubic-bezier(0.645, 0.045, 0.355, 1), padding-bottom 0.4s cubic-bezier(0.645, 0.045, 0.355, 1), visibility 0s;
+    max-height: 0;
+    overflow: hidden;
+    padding: 0;
+
+    &.collapsed {
+      max-height: 0;
+      padding-top: 0;
+      padding-bottom: 0;
+      visibility: hidden; // Use visibility for SEO instead of display: none
+      transition: max-height 0.4s cubic-bezier(0.645, 0.045, 0.355, 1), padding-top 0.4s cubic-bezier(0.645, 0.045, 0.355, 1), padding-bottom 0.4s cubic-bezier(0.645, 0.045, 0.355, 1), visibility 0s 0.4s; // Delay visibility until after animation
+      // Keep in DOM for SEO but visually hidden
+    }
+
+    &:not(.collapsed) {
+      max-height: 80vh; // Expand to max height when open
+      padding-top: $spacing-2xl;
+      padding-bottom: 60px; // Space for toggle button
+      visibility: visible;
+      overflow-y: auto; // Allow scrolling if content exceeds max-height
+      transition: max-height 0.4s cubic-bezier(0.645, 0.045, 0.355, 1), padding-top 0.4s cubic-bezier(0.645, 0.045, 0.355, 1), padding-bottom 0.4s cubic-bezier(0.645, 0.045, 0.355, 1), visibility 0s;
+    }
+    
+    // Container inside footer needs to maintain structure
+    .container {
+      transition: opacity 0.3s ease;
+    }
+    
+    &.collapsed .container {
+      opacity: 0;
+    }
+  }
+
+  // Hide footer on homepage only (but keep accessible to crawlers) - only if not collapsible
+  .home-page &:not(.collapsible) {
     position: absolute;
     left: -9999px;
     width: 1px;
@@ -229,7 +317,14 @@
   }
 
   @include tablet {
-    padding: $spacing-2xl $spacing-lg $spacing-lg;
+    padding: $spacing-2xl $spacing-xl $spacing-lg;
+    
+    &.collapsible {
+      &:not(.collapsed) {
+        padding-top: $spacing-2xl;
+        padding-bottom: 60px;
+      }
+    }
   }
 
   @include mobile {
@@ -279,8 +374,8 @@
     box-sizing: border-box;
 
     @include tablet {
-      grid-template-columns: 150px 1fr;
-      gap: $spacing-xl;
+      grid-template-columns: 180px 1fr;
+      gap: $spacing-2xl;
       text-align: left;
       align-items: start;
     }
@@ -303,7 +398,7 @@
     
     @include tablet {
       align-items: center;
-      max-width: 150px;
+      max-width: 180px;
       flex-shrink: 0;
       text-align: center;
     }
@@ -322,8 +417,8 @@
 
       @include tablet {
         margin: 0 auto $spacing-md;
-        width: 70px;
-        height: 70px;
+        width: 80px;
+        height: 80px;
       }
 
       @include desktop {
@@ -370,12 +465,13 @@
 
     @include tablet {
       grid-template-columns: repeat(2, 1fr);
-      gap: $spacing-lg;
+      gap: $spacing-xl;
       align-items: start;
       
       // Stack newsletter below on tablet
       .footer-newsletter-section {
         grid-column: 1 / -1;
+        margin-top: $spacing-md;
       }
     }
 

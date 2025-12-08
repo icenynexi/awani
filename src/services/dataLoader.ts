@@ -72,16 +72,13 @@ export class DataLoaderService {
    */
   async loadFromPublished(pageId: string): Promise<PageDataBundle | null> {
     if (!isFirebaseConfigured) {
-      console.debug('[DataLoader] Firebase not configured, using local fallback');
       return this.loadFromLocal(pageId);
     }
 
     try {
-      console.log(`[DataLoader] Attempting to load ${pageId} from Firebase Storage...`);
       const pageData = await contentStorage.loadPage(pageId);
       
       if (!pageData) {
-        console.debug(`[DataLoader] Page ${pageId} not found in Firebase Storage, using local fallback`);
         return this.loadFromLocal(pageId);
       }
 
@@ -96,7 +93,7 @@ export class DataLoaderService {
             socialLinks: homeModule.socialLinks,
           };
         } catch (error) {
-          console.warn('[DataLoader] Could not load navigation from local files:', error);
+          // Could not load navigation from local files
         }
       }
 
@@ -111,7 +108,6 @@ export class DataLoaderService {
         source: 'published',
       };
     } catch (error) {
-      console.warn('[DataLoader] Error loading from published, falling back to local:', error);
       return this.loadFromLocal(pageId);
     }
   }
@@ -142,21 +138,6 @@ export class DataLoaderService {
           };
           break;
         }
-        case 'about': {
-          const aboutModule = await import('@/data/aboutPageContent');
-          components = aboutModule.aboutPageComponents || [];
-          break;
-        }
-        case 'services': {
-          const servicesModule = await import('@/data/servicesPageContent');
-          components = servicesModule.servicesPageComponents || [];
-          break;
-        }
-        case 'contact': {
-          const contactModule = await import('@/data/contactPageContent');
-          components = contactModule.contactPageComponents || [];
-          break;
-        }
         case 'terms':
         case 'privacy': {
           const legalModule = await import('@/data/legalPageContent');
@@ -166,7 +147,7 @@ export class DataLoaderService {
           break;
         }
         default:
-          console.warn(`Unknown page ID: ${pageId}`);
+          // Unknown page ID
           return null;
       }
 
@@ -180,7 +161,6 @@ export class DataLoaderService {
         source: 'local',
       };
     } catch (error) {
-      console.error('Error loading local data:', error);
       return null;
     }
   }
@@ -219,7 +199,6 @@ export class DataLoaderService {
 
       return result;
     } catch (error) {
-      console.error('Error loading page:', error);
       return null;
     }
   }

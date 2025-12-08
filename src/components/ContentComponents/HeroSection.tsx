@@ -34,9 +34,12 @@ const HeroSectionImpl: React.FC<{ component: ContentComponent }> = ({ component 
   // Convert old ButtonConfig to new ActionConfig
   const actions = buttons.map(convertButtonToAction);
   
-  // Build display styles from old metadata
+  // Check if image is a video file
+  const isVideo = image && (image.endsWith('.mp4') || image.endsWith('.webm') || image.endsWith('.mov'));
+  
+  // Build display styles from old metadata (only for non-video images)
   const displayStyles: React.CSSProperties = {};
-  if (image && fullWidth) {
+  if (image && fullWidth && !isVideo) {
     displayStyles.backgroundImage = `url(${image})`;
     displayStyles.backgroundSize = 'cover';
     displayStyles.backgroundPosition = 'center';
@@ -50,6 +53,20 @@ const HeroSectionImpl: React.FC<{ component: ContentComponent }> = ({ component 
         className="hero hero-fullwidth-bg"
         style={displayStyles}
       >
+        {/* Video background for full-width hero */}
+        {isVideo && (
+          <video
+            className="hero-video-bg"
+            autoPlay
+            loop
+            muted
+            playsInline
+            aria-hidden="true"
+          >
+            <source src={image} type="video/mp4" />
+          </video>
+        )}
+        
         <div className="hero-overlay">
           <div className="hero-content hero-content-centered">
             {showLogo && logo && (
@@ -96,7 +113,21 @@ const HeroSectionImpl: React.FC<{ component: ContentComponent }> = ({ component 
         <div className="hero-content">
           {image && (
             <div className="hero-image">
-              <img src={image} alt={title} loading="lazy" />
+              {isVideo ? (
+                <video
+                  src={image}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  aria-label={title}
+                  className="hero-video"
+                >
+                  <source src={image} type="video/mp4" />
+                </video>
+              ) : (
+                <img src={image} alt={title} loading="lazy" />
+              )}
               {imageCredit && (
                 <div className="hero-image-credit">
                   <span dangerouslySetInnerHTML={{ __html: imageCredit }} />

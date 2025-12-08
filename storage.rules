@@ -37,6 +37,16 @@ service firebase.storage {
       allow read, write: if true; // Public access - admin console handles authentication
     }
     
+    // =========================================================================
+    // NEWSLETTERS - Admin console newsletter editor
+    // =========================================================================
+    // Allow admin console to read/write newsletter HTML files
+    // Security is enforced at the application level through allowed emails
+    // This rule must come before any catch-all rules
+    match /newsletters/{newsletterPath=**} {
+      allow read, write: if true; // Public access - admin console handles authentication
+    }
+    
     // ===== HELPER FUNCTIONS =====
     function isAuthenticated() {
       return request.auth != null;

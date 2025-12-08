@@ -57,7 +57,7 @@ export class ContentStorageService {
       
       return true;
     } catch (error) {
-      console.error('Error saving page:', error);
+      // Error saving page
       return false;
     }
   }
@@ -68,7 +68,6 @@ export class ContentStorageService {
    */
   async loadPage(pageId: string): Promise<PageData | null> {
     if (!isFirebaseConfigured || !storage) {
-      console.debug('Firebase not configured - will use local fallback');
       return null;
     }
     
@@ -102,7 +101,6 @@ export class ContentStorageService {
         error.message.includes('object-not-found') ||
         error.message.includes('storage/object-not-found')
       )) {
-        console.debug(`[ContentStorage] Page not found in Firebase Storage: ${pageId}, will use local fallback`);
         return null;
       }
       
@@ -112,11 +110,10 @@ export class ContentStorageService {
         error.message.includes('Failed to fetch') ||
         error.message.includes('NetworkError')
       )) {
-        console.debug('[ContentStorage] Firebase Storage unavailable, will use local fallback');
         return null;
       }
       
-      console.warn(`[ContentStorage] Error loading page from Firebase Storage:`, error);
+      // Error loading page from Firebase Storage
       return null;
     }
   }
@@ -147,7 +144,7 @@ export class ContentStorageService {
       await deleteObject(storageRef);
       return true;
     } catch (error) {
-      console.error('Error deleting page:', error);
+      // Error deleting page
       return false;
     }
   }
@@ -181,7 +178,7 @@ export class ContentStorageService {
       
       return pages;
     } catch (error) {
-      console.error('Error listing pages:', error);
+      // Error listing pages
       return [];
     }
   }
@@ -204,7 +201,7 @@ export class ContentStorageService {
       
       return await this.savePage(newPageData);
     } catch (error) {
-      console.error('Error copying page:', error);
+      // Error copying page
       return false;
     }
   }
@@ -227,7 +224,7 @@ export class ContentStorageService {
         size: metadata.size,
       };
     } catch (error) {
-      console.error('Error getting metadata:', error);
+      // Error getting metadata
       return null;
     }
   }

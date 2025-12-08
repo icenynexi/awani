@@ -88,6 +88,26 @@ service cloud.firestore {
     }
     
     // =========================================================================
+    // PRODUCTS - Product catalog from Firestore
+    // =========================================================================
+    match /products/{productId} {
+      // Public read access - allows website frontend to display products
+      allow read: if true;
+      
+      // Public write access - for migration script (temporary)
+      // TODO: Restrict writes to authenticated admin users after migration
+      allow write: if true;
+    }
+    
+    // =========================================================================
+    // ORDERS - Order management
+    // =========================================================================
+    match /orders/{orderId} {
+      // Public read/write - admin console handles authentication
+      allow read, write: if true;
+    }
+    
+    // =========================================================================
     // DEFAULT - Deny all other access
     // =========================================================================
     match /{document=**} {

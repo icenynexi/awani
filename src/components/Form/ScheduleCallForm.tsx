@@ -63,7 +63,7 @@ export function ScheduleCallForm({ onSuccess, className = '' }: ScheduleCallForm
         setAvailableSlots([]);
       }
     } catch (error) {
-      console.error('Error loading available slots:', error);
+      // Error loading available slots
       toast.showError('Failed to load available time slots');
       setAvailableSlots([]);
     } finally {
@@ -177,7 +177,7 @@ export function ScheduleCallForm({ onSuccess, className = '' }: ScheduleCallForm
         toast.showError(response.error || 'Failed to schedule call');
       }
     } catch (error) {
-      console.error('Error scheduling call:', error);
+      // Error scheduling call
       trackFormSubmission(false);
       analytics.trackAppointmentBooking(formData.meetingType, false);
       toast.showError('An error occurred while scheduling your call');

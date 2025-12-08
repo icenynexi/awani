@@ -45,7 +45,7 @@ export const InlineSVG: React.FC<InlineSVGProps> = ({
         const svgText = await response.text();
         setSvgContent(svgText);
       } catch (err) {
-        console.error('Error loading SVG:', err);
+        // Error loading SVG
         setError(true);
       } finally {
         setLoading(false);

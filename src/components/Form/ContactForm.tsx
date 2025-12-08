@@ -98,6 +98,42 @@ export const ContactForm: React.FC<ContactFormProps> = ({
     }
   };
 
+  const handleCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const checkbox = e.target;
+    const { name } = checkbox;
+    const newCheckedValue = checkbox.checked;
+    
+    // Prevent event from bubbling to parent touch handlers
+    e.stopPropagation();
+    
+    // Track field interaction
+    trackFieldInteraction(name);
+    
+    // Update state with the new checked value
+    setFormData(prev => ({
+      ...prev,
+      subscribeToNewsletter: newCheckedValue
+    }));
+
+    // Clear error for this field
+    if (errors[name as keyof FormErrors]) {
+      setErrors(prev => ({
+        ...prev,
+        [name]: undefined
+      }));
+    }
+  };
+  
+  const handleCheckboxClick = (e: React.MouseEvent<HTMLInputElement>) => {
+    // Prevent event from bubbling to parent touch handlers on mobile
+    e.stopPropagation();
+  };
+  
+  const handleCheckboxTouchStart = (e: React.TouchEvent<HTMLInputElement>) => {
+    // Prevent event from bubbling to parent touch handlers
+    e.stopPropagation();
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitError('');
@@ -139,12 +175,11 @@ export const ContactForm: React.FC<ContactFormProps> = ({
       
       setIsSubmitted(true);
     } catch (error: unknown) {
-      console.error('Form submission error:', error);
+      // Form submission error
       
       // In production, if there's an error, show fallback success message
       if (import.meta.env.PROD) {
-        // Log error for debugging but don't expose to user
-        console.error('Production error, showing fallback success message');
+        // Production error, showing fallback success message
         
         trackFormSubmission(true);
         
@@ -243,16 +278,21 @@ export const ContactForm: React.FC<ContactFormProps> = ({
       </div>
 
       <div className="input-group checkbox-group">
-        <label className="checkbox-label">
+        <div className="checkbox-wrapper">
           <input
             type="checkbox"
             id="subscribeToNewsletter"
             name="subscribeToNewsletter"
-            checked={formData.subscribeToNewsletter || false}
-            onChange={handleInputChange}
+            checked={Boolean(formData.subscribeToNewsletter)}
+            onChange={handleCheckboxChange}
+            onClick={handleCheckboxClick}
+            onTouchStart={handleCheckboxTouchStart}
+            value="subscribe"
           />
-          <span>Subscribe to our newsletter for new collection updates, care tips, and exclusive offers</span>
-        </label>
+          <label className="checkbox-label" htmlFor="subscribeToNewsletter">
+            <span>Subscribe to our newsletter for new collection updates, care tips, and exclusive offers</span>
+          </label>
+        </div>
       </div>
 
       <div className="form-actions">

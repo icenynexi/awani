@@ -6,23 +6,23 @@
 @use 'mixins' as *;
 
 .catalog-section {
-  padding: $spacing-5xl 0;
+  padding: $spacing-2xl 0; // Reduced from $spacing-5xl
 
   .section-header {
     text-align: center;
-    margin-bottom: $spacing-5xl;
+    margin-bottom: $spacing-2xl; // Reduced from $spacing-5xl
 
     h2 {
       font-family: $font-family-heading;
-      font-size: $font-size-5xl;
+      font-size: $font-size-3xl; // Reduced from $font-size-5xl
       font-weight: $font-weight-bold;
       color: var(--color-text-primary);
-      margin-bottom: $spacing-md;
+      margin-bottom: $spacing-sm; // Reduced from $spacing-md
       letter-spacing: 0.02em;
     }
 
     p {
-      font-size: $font-size-lg;
+      font-size: $font-size-base; // Reduced from $font-size-lg
       color: var(--color-text-secondary);
       max-width: 800px;
       margin: 0 auto;
@@ -31,8 +31,8 @@
 
   .catalog-grid {
     display: grid;
-    gap: $spacing-4xl;
-    margin-top: $spacing-4xl;
+    gap: $spacing-2xl; // Reduced from $spacing-4xl
+    margin-top: 0; // Reduced from $spacing-4xl
 
     &.grid-cols-1 {
       grid-template-columns: 1fr;
@@ -40,7 +40,7 @@
 
     &.grid-cols-2 {
       grid-template-columns: repeat(2, 1fr);
-      gap: $spacing-5xl $spacing-4xl;
+      gap: $spacing-2xl $spacing-xl; // Reduced from $spacing-5xl $spacing-4xl
     }
 
     &.grid-cols-3 {
@@ -53,7 +53,7 @@
 
     @include mobile {
       grid-template-columns: 1fr !important;
-      gap: $spacing-4xl;
+      gap: $spacing-2xl; // Reduced from $spacing-4xl
     }
 
     // Tablet view
@@ -122,8 +122,9 @@
     position: relative;
     width: 100%;
     background: var(--color-bg-secondary);
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 3 / 4; // Reduced from 4 / 5 to make images smaller
     overflow: hidden;
+    height: 300px;
 
     .product-main-image {
       width: 100%;
@@ -176,8 +177,8 @@
       backdrop-filter: blur(8px);
 
       .thumbnail {
-        width: 64px;
-        height: 64px;
+        width: 48px; // Reduced from 64px
+        height: 48px; // Reduced from 64px
         border-radius: $radius-sm;
         overflow: hidden;
         border: 2px solid transparent;
@@ -226,42 +227,42 @@
 
   // Product Info Section
   .product-info {
-    padding: $spacing-xl;
+    padding: $spacing-lg; // Reduced from $spacing-xl
     display: flex;
     flex-direction: column;
-    gap: $spacing-lg;
+    gap: $spacing-md; // Reduced from $spacing-lg
     flex: 1;
   }
 
   .product-header {
     .product-name {
       font-family: $font-family-heading;
-      font-size: $font-size-2xl;
+      font-size: $font-size-xl; // Reduced from $font-size-2xl
       font-weight: $font-weight-bold;
       color: var(--color-text-primary);
-      margin: 0 0 $spacing-sm 0;
+      margin: 0 0 $spacing-xs 0; // Reduced from $spacing-sm
       letter-spacing: 0.01em;
     }
 
     .product-price {
-      margin-bottom: $spacing-md;
+      margin-bottom: $spacing-sm; // Reduced from $spacing-md
 
       .price-amount {
-        font-size: $font-size-3xl;
+        font-size: $font-size-2xl; // Reduced from $font-size-3xl
         font-weight: $font-weight-bold;
         color: var(--color-primary-500);
         font-family: $font-family-heading;
         transition: all $transition-normal;
 
         &.price-range {
-          font-size: $font-size-2xl;
+          font-size: $font-size-xl; // Reduced from $font-size-2xl
         }
 
         @include mobile {
-          font-size: $font-size-2xl;
+          font-size: $font-size-xl; // Reduced from $font-size-2xl
 
           &.price-range {
-            font-size: $font-size-xl;
+            font-size: $font-size-lg; // Reduced from $font-size-xl
           }
         }
       }
@@ -270,12 +271,12 @@
 
   .product-description {
     color: var(--color-text-secondary);
-    font-size: $font-size-base;
-    line-height: 1.6;
+    font-size: $font-size-sm; // Reduced from $font-size-base
+    line-height: 1.5; // Reduced from 1.6
     margin: 0;
   }
 
-  // Size Selector
+  // Size Display
   .product-size-selector {
     display: flex;
     flex-direction: column;
@@ -289,26 +290,15 @@
       letter-spacing: 0.05em;
     }
 
-    .size-select {
+    .size-display {
       padding: $spacing-sm $spacing-md;
       border: 2px solid var(--color-border-primary);
       border-radius: $radius-md;
-      background: var(--color-bg-primary);
+      background: var(--color-bg-secondary);
       color: var(--color-text-primary);
       font-size: $font-size-base;
       font-family: $font-family-body;
-      cursor: pointer;
-      transition: all $transition-normal;
-
-      &:hover {
-        border-color: var(--color-primary-500);
-      }
-
-      &:focus {
-        outline: none;
-        border-color: var(--color-primary-500);
-        box-shadow: 0 0 0 3px rgba(var(--color-primary-500-rgb), 0.1);
-      }
+      font-weight: $font-weight-medium;
     }
   }
 
@@ -346,7 +336,7 @@
 
   // Product Actions
   .product-actions {
-    margin-top: auto;
+    margin: auto;
     padding-top: $spacing-md;
 
     .buy-now-button {

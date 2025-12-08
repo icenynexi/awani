@@ -55,7 +55,7 @@ export const TimeSelector: React.FC<TimeSelectorProps> = ({
         setAvailableSlots([]);
       }
     } catch (error) {
-      console.error('Error loading available slots:', error);
+      // Error loading available slots
       toast.showError('Failed to load available time slots');
       setAvailableSlots([]);
     } finally {

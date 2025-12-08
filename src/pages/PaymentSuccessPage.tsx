@@ -7,6 +7,7 @@ import { useSearchParams, useNavigate } from 'react-router-dom';
 import { CheckCircle, ArrowRight, Mail, Clock } from 'lucide-react';
 import { Button } from '@/components/Button';
 import { SEOHead } from '@/components/SEO';
+import { useShoppingBag } from '@/contexts/ShoppingBagContext';
 
 export const PaymentSuccessPage: React.FC = () => {
   const [searchParams] = useSearchParams();
@@ -14,6 +15,7 @@ export const PaymentSuccessPage: React.FC = () => {
   const [paymentDetails, setPaymentDetails] = useState<any>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const { clearBag } = useShoppingBag();
 
   const sessionId = searchParams.get('session_id');
   const bookingId = searchParams.get('booking_id');
@@ -38,6 +40,8 @@ export const PaymentSuccessPage: React.FC = () => {
           paymentMethod: 'other'
         });
         setIsLoading(false);
+        // Clear shopping bag after successful booking
+        clearBag();
         return;
       }
 
@@ -78,15 +82,17 @@ export const PaymentSuccessPage: React.FC = () => {
           email: sessionData.customerEmail,
         });
         setIsLoading(false);
+        // Clear shopping bag after successful payment
+        clearBag();
       } catch (err) {
-        console.error('Error fetching session details:', err);
+        // Error fetching session details
         setError(err instanceof Error ? err.message : 'Failed to load payment details');
         setIsLoading(false);
       }
     };
 
     fetchSessionDetails();
-  }, [sessionId]);
+  }, [sessionId, bookingId, paymentMethod, clearBag]);
 
   if (isLoading) {
     return (

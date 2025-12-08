@@ -11,15 +11,16 @@
   max-width: 100vw;
   position: relative;
   overflow: hidden;
-  background: var(--color-bg-primary);
+  background: transparent; // Let page backgrounds show through
   box-sizing: border-box;
+  min-height: 100vh; // Ensure full height
 }
 
 .storybook-container {
   position: relative;
   width: 100%;
   max-width: 100vw;
-  height: 92vh;
+  height: 100vh;
   overflow: hidden;
   box-sizing: border-box;
 }
@@ -44,12 +45,12 @@
   width: 100%;
   max-width: 100%;
   height: 100%;
-  background: var(--color-bg-secondary);
+  background: transparent; // Let hero background show through
   transition: transform 0.6s cubic-bezier(0.645, 0.045, 0.355, 1);
   overflow-y: auto;
   overflow-x: hidden;
   box-sizing: border-box;
-  padding: 4rem 0 0;
+  padding: 0;
   touch-action: pan-y; // Allow vertical scrolling within page content
   pointer-events: auto; // Allow touch events to work on page content
   -webkit-overflow-scrolling: touch; // Smooth scrolling on iOS
@@ -112,6 +113,16 @@
     overflow-x: hidden;
     box-sizing: border-box;
   }
+  
+  // Add padding on mobile to prevent controls from overlapping content
+  @include mobile {
+    padding-bottom: 140px; // Enough space for controls (100px min-height + 40px buffer)
+    min-height: calc(100vh + 140px); // Ensure page is tall enough
+  }
+  
+  @include tablet {
+    padding-bottom: 150px; // Space for controls on tablet
+  }
 }
 
 // Navigation Container - Flex Layout
@@ -132,7 +143,7 @@
   min-height: 150px; // Ensure enough space for corners and controls
   gap: $spacing-xs; // Small gap to prevent overlap
   overflow: hidden; // Prevent overflow
-  background: var(--color-bg-secondary);
+  background: transparent; // Transparent background to let hero show through
   mask-image: linear-gradient(to bottom, transparent, black);
   -webkit-mask-image: linear-gradient(to bottom, transparent, black);
   
@@ -255,65 +266,120 @@
   }
 }
 
-// Page Indicators (Dots)
-.storybook-indicators {
+// Keyboard Navigation Graphic
+.storybook-keyboard-nav {
   display: flex;
-  gap: $spacing-sm;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-  flex-wrap: wrap;
-  background: rgba(255, 255, 255, 0.8);
-  padding: $spacing-sm $spacing-md;
-  border-radius: $radius-full;
+  justify-content: center;
+  gap: $spacing-sm;
+  position: relative;
+  background: rgba(255, 255, 255, 0.9);
+  padding: $spacing-md $spacing-lg;
+  border-radius: $radius-lg;
   backdrop-filter: blur(10px);
-  width: 100%;
-  max-width: 100%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  min-width: 120px;
+  pointer-events: auto; // Ensure clicks work
+  z-index: 101; // Above navigation container
   
   @include mobile {
-    padding: $spacing-xs $spacing-sm;
-    gap: $spacing-xs;
-    max-width: calc(100vw - 160px); // Ensure it doesn't overlap corners
+    padding: $spacing-lg $spacing-md;
+    min-width: 100px;
   }
 }
 
-.storybook-indicator {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--color-border-secondary);
-  border: 2px solid var(--color-border-primary);
-  cursor: pointer;
-  transition: all $transition-fast;
-  padding: 0;
+.storybook-keyboard-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-primary);
+  margin: $spacing-xs 0;
   
-  &:hover:not(:disabled) {
-    background: var(--color-primary-400);
-    border-color: var(--color-primary-500);
-    transform: scale(1.2);
+  svg {
+    stroke-width: 1.5;
   }
   
-  &.active {
-    background: var(--color-primary-500);
-    border-color: var(--color-primary-600);
-    width: 32px;
-    border-radius: $radius-full;
+  .touch-icon {
+    animation: touchPulse 2s ease-in-out infinite;
+  }
+}
+
+@keyframes touchPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+.storybook-nav-arrow {
+  background: transparent;
+  border: none;
+  padding: $spacing-xs;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+  border-radius: $radius-sm;
+  pointer-events: auto; // Ensure clicks work
+  z-index: 102; // Above keyboard container
+  
+  &:hover:not(:disabled) {
+    color: var(--color-primary-500);
+    background: rgba(255, 202, 146, 0.1);
   }
   
   &:disabled {
-    opacity: 0.5;
+    opacity: 0.3;
     cursor: not-allowed;
   }
   
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border-width: 0;
+  &:focus {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 2px;
+  }
+  
+  svg {
+    stroke-width: 2;
+    pointer-events: none; // Prevent SVG from blocking clicks
+  }
+}
+
+.storybook-nav-arrow-left {
+  position: absolute;
+  left: $spacing-sm;
+  top: 50%;
+  transform: translateY(-50%);
+  
+  @include mobile {
+    left: 0;
+  }
+}
+
+.storybook-nav-arrow-right {
+  position: absolute;
+  right: $spacing-sm;
+  top: 50%;
+  transform: translateY(-50%);
+  
+  @include mobile {
+    right: 0;
+  }
+}
+
+.storybook-nav-arrow-down {
+  position: absolute;
+  bottom: -$spacing-xs;
+  left: 50%;
+  transform: translateX(-50%);
+  
+  @include mobile {
+    bottom: 0;
   }
 }
 

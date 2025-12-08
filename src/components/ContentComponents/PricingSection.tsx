@@ -3,12 +3,12 @@
 // =============================================================================
 
 import React, { useState } from 'react';
-import { Check, Star, ShoppingCart } from 'lucide-react';
+import { Check, Star, ShoppingCart, Maximize2, Minimize2 } from 'lucide-react';
 import { Button } from '@/components/Button';
-import { createActionHandler, convertButtonToAction } from '@/utils/actionHandler';
 import { useShoppingBag } from '@/contexts/ShoppingBagContext';
 import { useToast } from '@/contexts/ToastContext';
 import type { ContentComponent } from '@/types';
+import './PricingSection.scss';
 
 interface PricingSectionProps {
   component: ContentComponent;
@@ -56,7 +56,8 @@ const CatalogSectionImpl: React.FC<{ component: ContentComponent }> = ({ compone
 const CatalogProductCard: React.FC<{ category: any }> = ({ category }) => {
   // Default to montage image, no product selected
   const [selectedProduct, setSelectedProduct] = useState<number | null>(null);
-  const [selectedSize, setSelectedSize] = useState(category.sizes?.[0] || '');
+  const [isExpanded, setIsExpanded] = useState(false);
+  const selectedSize = category.sizes?.[0] || '';
   const { addItem, openBag } = useShoppingBag();
   const toast = useToast();
   
@@ -67,6 +68,10 @@ const CatalogProductCard: React.FC<{ category: any }> = ({ category }) => {
   const currentPrice = selectedProduct !== null 
     ? products[selectedProduct]?.price 
     : null;
+  
+  const handleToggleExpand = () => {
+    setIsExpanded(!isExpanded);
+  };
   
   // Calculate price range for display when no product is selected
   const getPriceRange = (): string => {
@@ -132,7 +137,7 @@ const CatalogProductCard: React.FC<{ category: any }> = ({ category }) => {
   };
   
   return (
-    <article className={`catalog-product-card ${category.popular ? 'popular' : ''}`}>
+    <article className={`catalog-product-card ${category.popular ? 'popular' : ''} ${isExpanded ? 'expanded' : ''}`}>
       {category.popular && (
         <div className="product-badge">
           <Star size={16} />
@@ -148,11 +153,16 @@ const CatalogProductCard: React.FC<{ category: any }> = ({ category }) => {
             alt={selectedProduct !== null ? `${category.name} ${selectedProduct + 1}` : `${category.name} Collection`}
             loading="lazy"
           />
-          {selectedProduct === null && (
-            <div className="montage-overlay">
-              <span className="montage-label">Click a thumbnail to view individual pieces</span>
-            </div>
-          )}
+          {/* Expand/collapse toggle button */}
+          <button
+            className="product-image-fullscreen-toggle"
+            onClick={handleToggleExpand}
+            aria-label={isExpanded ? 'Collapse image' : 'Expand image'}
+            type="button"
+            title={isExpanded ? 'Collapse image' : 'Expand image'}
+          >
+            {isExpanded ? <Minimize2 size={20} /> : <Maximize2 size={20} />}
+          </button>
         </div>
         {products.length > 0 && (
           <div className="product-image-thumbnails">
@@ -165,50 +175,28 @@ const CatalogProductCard: React.FC<{ category: any }> = ({ category }) => {
                 aria-label={`View ${category.name} ${idx + 1}`}
               >
                 <img src={product.image} alt={`${category.name} ${idx + 1}`} />
-                <span className="thumbnail-price">{product.price}</span>
               </button>
             ))}
           </div>
         )}
       </div>
       
-      {/* Product Info */}
-      <div className="product-info">
+      {/* Product Info - Hidden when expanded */}
+      {!isExpanded && (
+        <div className="product-info">
         <div className="product-header">
           <h3 className="product-name">{category.name}</h3>
-          <div className="product-price">
-            {currentPrice ? (
-              <span className="price-amount">{currentPrice}</span>
-            ) : (
-              <span className="price-amount price-range">
-                {getPriceRange()}
-              </span>
-            )}
-          </div>
         </div>
         
         {category.description && (
           <p className="product-description">{category.description}</p>
         )}
         
-        {/* Size Selector */}
+        {/* Size Display */}
         {category.sizes && category.sizes.length > 0 && (
           <div className="product-size-selector">
-            <label htmlFor={`size-${category.name}`} className="size-label">
-              Size
-            </label>
-            <select
-              id={`size-${category.name}`}
-              className="size-select"
-              value={selectedSize}
-              onChange={(e) => setSelectedSize(e.target.value)}
-            >
-              {category.sizes.map((size: string, sizeIdx: number) => (
-                <option key={sizeIdx} value={size}>
-                  {size}
-                </option>
-              ))}
-            </select>
+            <span className="size-label">Size</span>
+            <span className="size-display">{category.sizes[0]}</span>
           </div>
         )}
         
@@ -240,6 +228,7 @@ const CatalogProductCard: React.FC<{ category: any }> = ({ category }) => {
           </Button>
         </div>
       </div>
+      )}
     </article>
   );
 };

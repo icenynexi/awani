@@ -46,8 +46,35 @@ export interface SerializedPageData {
 
 /**
  * Convert a ContentComponent to a JSON-safe serialized format
+ * Recursively serializes nested components in metadata.pages (for storybook-hero)
  */
 export function serializeComponent(component: ContentComponent): SerializedComponent {
+  // Serialize metadata, handling nested components in pages array
+  let metadata = component.metadata;
+  
+  // If this is a storybook-hero component, serialize nested pages first
+  if (component.type === 'storybook-hero' && metadata?.pages && Array.isArray(metadata.pages)) {
+    const pages = metadata.pages.map((page: ContentComponent) => serializeComponent(page));
+    // Create new metadata object with serialized pages, then sanitize the rest
+    const { pages: _, ...restMetadata } = metadata;
+    const sanitizedRest = sanitizeMetadata(restMetadata as Record<string, unknown>);
+    metadata = {
+      ...sanitizedRest,
+      pages,
+    } as typeof metadata;
+  } else if (component.type === 'two-column' && metadata) {
+    // Handle two-column component's nested leftComponent and rightComponent
+    const { leftComponent, rightComponent, ...restMetadata } = metadata;
+    const sanitizedRest = sanitizeMetadata(restMetadata as Record<string, unknown>);
+    metadata = {
+      ...sanitizedRest,
+      leftComponent: leftComponent ? serializeComponent(leftComponent as ContentComponent) : undefined,
+      rightComponent: rightComponent ? serializeComponent(rightComponent as ContentComponent) : undefined,
+    } as typeof metadata;
+  } else if (metadata) {
+    metadata = sanitizeMetadata(metadata as Record<string, unknown>) as typeof metadata;
+  }
+  
   return {
     id: component.id,
     type: component.type,
@@ -55,7 +82,7 @@ export function serializeComponent(component: ContentComponent): SerializedCompo
     content: component.content,
     order: component.order,
     fullWidth: component.fullWidth,
-    metadata: component.metadata ? sanitizeMetadata(component.metadata) : undefined,
+    metadata,
     createdAt: component.createdAt instanceof Date 
       ? component.createdAt.toISOString() 
       : component.createdAt as string,
@@ -67,8 +94,38 @@ export function serializeComponent(component: ContentComponent): SerializedCompo
 
 /**
  * Convert a serialized component back to ContentComponent with Date objects
+ * Recursively deserializes nested components in metadata.pages (for storybook-hero)
  */
 export function deserializeComponent(serialized: SerializedComponent): ContentComponent {
+  // Deserialize metadata, handling nested components in pages array
+  let metadata = serialized.metadata;
+  
+  // If this is a storybook-hero component, deserialize nested pages
+  if (serialized.type === 'storybook-hero' && metadata?.pages && Array.isArray(metadata.pages)) {
+    metadata = {
+      ...metadata,
+      pages: (metadata.pages as unknown[]).map((page: unknown) => {
+        // Check if it's a serialized component
+        if (page && typeof page === 'object' && 'id' in page && 'type' in page) {
+          return deserializeComponent(page as SerializedComponent);
+        }
+        return page;
+      }),
+    };
+  } else if (serialized.type === 'two-column' && metadata) {
+    // Handle two-column component's nested leftComponent and rightComponent
+    const { leftComponent, rightComponent, ...restMetadata } = metadata;
+    metadata = {
+      ...restMetadata,
+      leftComponent: leftComponent && typeof leftComponent === 'object' && 'id' in leftComponent && 'type' in leftComponent
+        ? deserializeComponent(leftComponent as SerializedComponent)
+        : leftComponent,
+      rightComponent: rightComponent && typeof rightComponent === 'object' && 'id' in rightComponent && 'type' in rightComponent
+        ? deserializeComponent(rightComponent as SerializedComponent)
+        : rightComponent,
+    };
+  }
+  
   return {
     id: serialized.id,
     type: serialized.type as ContentComponent['type'],
@@ -76,7 +133,7 @@ export function deserializeComponent(serialized: SerializedComponent): ContentCo
     content: serialized.content,
     order: serialized.order,
     fullWidth: serialized.fullWidth,
-    metadata: serialized.metadata,
+    metadata,
     createdAt: new Date(serialized.createdAt),
     updatedAt: new Date(serialized.updatedAt),
   };

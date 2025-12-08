@@ -79,7 +79,7 @@ export function usePageData(
       if (options.preload && options.preload.length > 0) {
         // Don't await - load in background
         dataLoader.preloadPages(options.preload).catch(err => {
-          console.warn('Preload failed:', err);
+          // Preload failed
         });
       }
     } catch (err) {
@@ -135,7 +135,7 @@ export function usePreloadPages(pageIds: string[]) {
       try {
         await dataLoader.preloadPages(pageIds);
       } catch (error) {
-        console.warn('Background preload failed:', error);
+        // Background preload failed
       }
     };
 

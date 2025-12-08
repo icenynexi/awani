@@ -140,7 +140,7 @@ export async function handleAction(action: ActionConfig): Promise<ActionResult> 
         };
     }
   } catch (error) {
-    console.error('Error handling action:', error);
+    // Error handling action
     return {
       success: false,
       error: error instanceof Error ? error.message : 'Unknown error',
@@ -157,7 +157,9 @@ function handleNavigate(action: ActionConfig): ActionResult {
   }
 
   try {
-    window.location.href = action.url;
+    // Normalize any links to #hero-home to just root /
+    const normalizedUrl = action.url.replace(/#hero-home$/, '').replace(/#hero-home\//, '/') || '/';
+    window.location.href = normalizedUrl;
     return { success: true };
   } catch (error) {
     return {
@@ -345,7 +347,7 @@ export function createActionHandler(action: ActionConfig) {
   return async () => {
     const result = await handleAction(action);
     if (!result.success && result.error) {
-      console.error('Action failed:', result.error);
+      // Action failed
     }
   };
 }

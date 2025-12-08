@@ -13,6 +13,7 @@ export interface ShoppingBagItem {
   quantity: number; // Quantity of this item
   description?: string; // Product description
   categoryDescription?: string; // Category description
+  sku?: string; // Product SKU (e.g., "AWANI-PONCHO-V1")
   addedAt: number; // Timestamp when added
 }
 

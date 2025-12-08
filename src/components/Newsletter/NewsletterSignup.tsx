@@ -104,7 +104,7 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
         onError?.(result.data.message || errorMessage);
       }
     } catch (error) {
-      console.error('Newsletter subscription error:', error);
+      // Newsletter subscription error
       showError(errorMessage);
       onError?.(errorMessage);
     } finally {

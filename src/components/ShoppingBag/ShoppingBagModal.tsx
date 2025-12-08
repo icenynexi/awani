@@ -48,6 +48,10 @@ export const ShoppingBagModal: React.FC = () => {
               quantity: item.quantity,
               size: item.size,
               image: item.image,
+              description: item.description || '',
+              categoryDescription: item.categoryDescription || '',
+              sku: item.sku || '',
+              addedAt: item.addedAt || Date.now(),
             }))),
             totalItems: bag.totalItems.toString(),
             totalAmount: bag.totalAmount.toString(),
@@ -63,7 +67,7 @@ export const ShoppingBagModal: React.FC = () => {
       // Redirect to Stripe Checkout
       window.location.href = response.url;
     } catch (error) {
-      console.error('Checkout error:', error);
+      // Checkout error
       toast.error(error instanceof Error ? error.message : 'Failed to initiate checkout');
       setIsCheckingOut(false);
     }

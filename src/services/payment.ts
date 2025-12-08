@@ -89,7 +89,7 @@ class PaymentService {
 
       return await response.json();
     } catch (error) {
-      console.error('Error creating checkout session:', error);
+      // Error creating checkout session
       throw new Error(error instanceof Error ? error.message : 'Failed to create checkout session');
     }
   }
@@ -115,7 +115,7 @@ class PaymentService {
 
       return await response.json();
     } catch (error) {
-      console.error('Error creating payment intent:', error);
+      // Error creating payment intent
       throw new Error(error instanceof Error ? error.message : 'Failed to create payment intent');
     }
   }
@@ -148,7 +148,7 @@ class PaymentService {
         return result.data as CreateStripeCustomerResponse;
       }
     } catch (error) {
-      console.error('Error creating Stripe customer:', error);
+      // Error creating Stripe customer
       throw new Error(error instanceof Error ? error.message : 'Failed to create Stripe customer');
     }
   }
@@ -181,7 +181,7 @@ class PaymentService {
         return result.data as GetSubscriptionStatusResponse;
       }
     } catch (error) {
-      console.error('Error getting subscription status:', error);
+      // Error getting subscription status
       throw new Error(error instanceof Error ? error.message : 'Failed to get subscription status');
     }
   }

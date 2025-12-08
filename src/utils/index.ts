@@ -174,7 +174,7 @@ export const storage = {
     try {
       localStorage.setItem(key, JSON.stringify(value));
     } catch (error) {
-      console.error('Error saving to localStorage:', error);
+      // Error saving to localStorage
     }
   },
   
@@ -182,7 +182,7 @@ export const storage = {
     try {
       localStorage.removeItem(key);
     } catch (error) {
-      console.error('Error removing from localStorage:', error);
+      // Error removing from localStorage
     }
   },
   
@@ -190,7 +190,7 @@ export const storage = {
     try {
       localStorage.clear();
     } catch (error) {
-      console.error('Error clearing localStorage:', error);
+      // Error clearing localStorage
     }
   },
 };
@@ -210,7 +210,7 @@ export const sessionStorageUtils = {
     try {
       window.sessionStorage.setItem(key, JSON.stringify(value));
     } catch (error) {
-      console.error('Error saving to sessionStorage:', error);
+      // Error saving to sessionStorage
     }
   },
   
@@ -218,7 +218,7 @@ export const sessionStorageUtils = {
     try {
       window.sessionStorage.removeItem(key);
     } catch (error) {
-      console.error('Error removing from sessionStorage:', error);
+      // Error removing from sessionStorage
     }
   },
   
@@ -226,7 +226,7 @@ export const sessionStorageUtils = {
     try {
       window.sessionStorage.clear();
     } catch (error) {
-      console.error('Error clearing sessionStorage:', error);
+      // Error clearing sessionStorage
     }
   },
 };

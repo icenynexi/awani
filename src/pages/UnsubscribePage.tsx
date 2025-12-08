@@ -85,7 +85,7 @@ function UnsubscribePage() {
         throw new Error(data.error || 'Failed to unsubscribe');
       }
     } catch (error) {
-      console.error('Unsubscribe error:', error);
+      // Unsubscribe error
       setState(prev => ({
         ...prev,
         status: 'error',

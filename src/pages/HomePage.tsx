@@ -7,6 +7,7 @@ import { Footer } from '@/components/Layout';
 import { ContentRenderer } from '@/components/ContentRenderer';
 import { SEOHead } from '@/components/SEO';
 import { LoadingPage, ErrorPage } from '@/components/LoadingPage';
+import { FloatingShoppingBagIcon } from '@/components/ShoppingBag';
 import { usePageData } from '@/hooks/usePageData';
 import { useAnalytics } from '@/hooks/useAnalytics';
 import { seoData } from '@/data/seoData';
@@ -56,6 +57,9 @@ export const HomePage: React.FC = () => {
         structuredData={seoStructured}
       />
       
+      {/* Floating Shopping Bag Icon */}
+      <FloatingShoppingBagIcon />
+      
       <main className="main-content">
         <ContentRenderer components={data.components} />
       </main>
@@ -65,6 +69,8 @@ export const HomePage: React.FC = () => {
         description="Luxury alpaca wool clothing made from organic fibers. Handcrafted by Peruvian artisans in the Sacred Valley. Sustainable high-end fashion."
         links={footerLinks}
         socialLinks={socialLinks}
+        collapsible={true}
+        defaultCollapsed={true}
       />
     </div>
   );

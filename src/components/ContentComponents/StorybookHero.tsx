@@ -5,6 +5,7 @@
 // left-to-right navigation
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { Keyboard, Pointer, ChevronLeft, ChevronRight, ChevronDown, ChevronUp } from 'lucide-react';
 import type { ContentComponent } from '@/types';
 import { ContentRenderer } from '@/components/ContentRenderer';
 import leftCornerAnimated from '@/assets/images/left-animated.gif';
@@ -27,11 +28,17 @@ export const StorybookHero: React.FC<StorybookHeroProps> = ({ component }) => {
   // Get pages from metadata - each page is a full component
   const pages: ContentComponent[] = metadata?.pages || [];
   
+  
   // Initialize currentPage from URL hash if present
+  // Note: #hero-home is treated as first page (index 0) with no hash
   const getInitialPage = (): number => {
     if (typeof window === 'undefined') return 0;
     const hash = window.location.hash.replace('#', '');
     if (hash) {
+      // If hash is hero-home, treat as first page (will remove hash on mount)
+      if (hash === 'hero-home') {
+        return 0;
+      }
       const pageIndex = pages.findIndex(page => page.id === hash);
       return pageIndex >= 0 ? pageIndex : 0;
     }
@@ -41,6 +48,7 @@ export const StorybookHero: React.FC<StorybookHeroProps> = ({ component }) => {
   const [currentPage, setCurrentPage] = useState(getInitialPage);
   const [isTurning, setIsTurning] = useState(false);
   const [direction, setDirection] = useState<'next' | 'prev' | null>(null);
+  const [isMobile, setIsMobile] = useState(false);
   
   // Touch swipe states for smooth dragging
   const [touchStart, setTouchStart] = useState<{ x: number; y: number } | null>(null);
@@ -70,9 +78,16 @@ export const StorybookHero: React.FC<StorybookHeroProps> = ({ component }) => {
     setIsDragging(false);
     
     // Update URL hash for deep linking
+    // First page (index 0) should have no hash - just root URL
     if (updateHash && typeof window !== 'undefined' && pages[pageIndex]) {
-      const newHash = pages[pageIndex].id;
-      window.history.replaceState(null, '', `#${newHash}`);
+      if (pageIndex === 0) {
+        // Remove hash for first page - use root URL
+        window.history.replaceState(null, '', window.location.pathname);
+      } else {
+        // Other pages use hash for deep linking
+        const newHash = pages[pageIndex].id;
+        window.history.replaceState(null, '', `#${newHash}`);
+      }
     }
     
     setTimeout(() => {
@@ -92,12 +107,50 @@ export const StorybookHero: React.FC<StorybookHeroProps> = ({ component }) => {
         if (pageIndex >= 0 && pageIndex !== currentPage && !isTurning) {
           goToPage(pageIndex, pageIndex > currentPage ? 'next' : 'prev', false);
         }
+      } else {
+        // No hash means we should be on the first page
+        if (currentPage !== 0 && !isTurning) {
+          goToPage(0, 'prev', false);
+        }
       }
     };
 
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, [pages, currentPage, isTurning, goToPage]);
+  
+  // Initialize URL on mount - ensure first page has no hash
+  useEffect(() => {
+    if (typeof window === 'undefined' || pages.length === 0) return;
+    
+    const hash = window.location.hash.replace('#', '');
+    
+    // On mount, if hash is hero-home, remove it (first page should have no hash)
+    if (hash === 'hero-home') {
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+  }, []); // Only run on mount
+  
+  // Monitor currentPage and ensure first page always has no hash
+  useEffect(() => {
+    if (typeof window === 'undefined' || pages.length === 0) return;
+    
+    // If we're on the first page and there's a hash, remove it
+    if (currentPage === 0 && window.location.hash) {
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+  }, [currentPage, pages.length]); // Run when currentPage changes
+
+  // Detect mobile device
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768 || 'ontouchstart' in window);
+    };
+    
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   // Keep refs in sync with state
   useEffect(() => {
@@ -122,6 +175,15 @@ export const StorybookHero: React.FC<StorybookHeroProps> = ({ component }) => {
         goToPage(currentPage - 1, 'prev');
       } else if (e.key === 'ArrowRight' && currentPage < pages.length - 1) {
         goToPage(currentPage + 1, 'next');
+      } else if (e.key === 'ArrowDown') {
+        // Toggle footer with down arrow key
+        e.preventDefault();
+        const event = new CustomEvent('toggleFooter', {
+          bubbles: true,
+          cancelable: true,
+        });
+        window.dispatchEvent(event);
+        document.dispatchEvent(event);
       }
     };
 
@@ -359,23 +421,67 @@ export const StorybookHero: React.FC<StorybookHeroProps> = ({ component }) => {
 
           {/* Centered Controls */}
           <div className="storybook-center-controls">
-            {/* Page Indicator Dots */}
-            {pages.length > 1 && (
-              <div className="storybook-indicators">
-                {pages.map((_, index) => (
-                  <button
-                    key={index}
-                    className={`storybook-indicator ${index === currentPage ? 'active' : ''}`}
-                    onClick={() => goToPage(index, index > currentPage ? 'next' : 'prev')}
-                    aria-label={`Go to page ${index + 1}`}
-                    disabled={isTurning}
-                    type="button"
-                  >
-                    <span className="sr-only">Page {index + 1}</span>
-                  </button>
-                ))}
+            {/* Keyboard Navigation Graphic */}
+            <div className="storybook-keyboard-nav">
+              {/* Left Arrow - Previous Page */}
+              {showPrevButton && (
+                <button
+                  className="storybook-nav-arrow storybook-nav-arrow-left"
+                  onClick={prevPage}
+                  aria-label="Previous page (Left Arrow Key)"
+                  disabled={isTurning}
+                  type="button"
+                  title="Previous page (←)"
+                >
+                  <ChevronLeft size={20} />
+                </button>
+              )}
+              
+              {/* Keyboard/Touch Icon */}
+              <div className="storybook-keyboard-icon">
+                {isMobile ? (
+                  <Pointer size={32} className="touch-icon" />
+                ) : (
+                  <Keyboard size={32} />
+                )}
               </div>
-            )}
+              
+              {/* Right Arrow - Next Page */}
+              {showNextButton && (
+                <button
+                  className="storybook-nav-arrow storybook-nav-arrow-right"
+                  onClick={nextPage}
+                  aria-label="Next page (Right Arrow Key)"
+                  disabled={isTurning}
+                  type="button"
+                  title="Next page (→)"
+                >
+                  <ChevronRight size={20} />
+                </button>
+              )}
+              
+              {/* Up/Down Arrow - Footer Toggle */}
+              <button
+                className="storybook-nav-arrow storybook-nav-arrow-down"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  // Dispatch custom event to toggle footer
+                  const event = new CustomEvent('toggleFooter', {
+                    bubbles: true,
+                    cancelable: true,
+                  });
+                  window.dispatchEvent(event);
+                  // Also try document
+                  document.dispatchEvent(event);
+                }}
+                aria-label={isMobile ? "Toggle footer (Swipe Up)" : "Toggle footer (Down Arrow Key)"}
+                type="button"
+                title={isMobile ? "Toggle footer (Swipe ↑)" : "Toggle footer (↓)"}
+              >
+                {isMobile ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+              </button>
+            </div>
 
             {/* Page Counter */}
             <div className="storybook-counter">

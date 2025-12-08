@@ -25,7 +25,7 @@ const TextSectionImpl: React.FC<{ component: ContentComponent }> = ({ component 
   const textAlign = metadata?.textAlign || 'left';
   const maxWidth = metadata?.maxWidth || 'none';
   const image = metadata?.image;
-  const imagePosition = metadata?.imagePosition || 'left';
+  const imagePosition = (metadata?.imagePosition || 'left') as 'left' | 'right' | 'top';
   const imageAlt = metadata?.imageAlt || title || 'Text section image';
   const imageCaption = metadata?.imageCaption;
   const imageCredit = metadata?.imageCredit;
@@ -38,6 +38,47 @@ const TextSectionImpl: React.FC<{ component: ContentComponent }> = ({ component 
   
   // Check if we have an image to display
   if (image) {
+    // Handle top image position (image above text)
+    if (imagePosition === 'top') {
+      return (
+        <section id={id} className="content-section text-section">
+          <div className="container">
+            <div className="text-section-with-image-top">
+              {/* Image Above */}
+              <div className="text-section-image-top">
+                <div className="text-section-img-wrapper">
+                  <img 
+                    src={image} 
+                    alt={imageAlt}
+                    className="text-section-img"
+                  />
+                  {imageCredit && (
+                    <div className="text-section-image-credit">
+                      <span dangerouslySetInnerHTML={{ __html: imageCredit }} />
+                    </div>
+                  )}
+                </div>
+                {imageCaption && (
+                  <p className="text-section-caption">{imageCaption}</p>
+                )}
+              </div>
+              
+              {/* Text Below */}
+              <div className="text-section-content" style={contentStyle}>
+                {title && <h2 className="heading-style">{title}</h2>}
+                <div 
+                  className="text-content"
+                  dangerouslySetInnerHTML={{ __html: content }}
+                  style={{ lineHeight: '1' }}
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+    
+    // Handle left/right image positions (side by side)
     return (
       <section id={id} className="content-section text-section">
         <div className="container">
@@ -67,7 +108,7 @@ const TextSectionImpl: React.FC<{ component: ContentComponent }> = ({ component 
               <div 
                 className="text-content"
                 dangerouslySetInnerHTML={{ __html: content }}
-                style={{ lineHeight: '1.7' }}
+                style={{ lineHeight: '1' }}
               />
             </div>
           </div>
@@ -85,7 +126,7 @@ const TextSectionImpl: React.FC<{ component: ContentComponent }> = ({ component 
           <div 
             className="text-content"
             dangerouslySetInnerHTML={{ __html: content }}
-            style={{ lineHeight: '1.7' }}
+            style={{ lineHeight: '1' }}
           />
         </div>
       </div>

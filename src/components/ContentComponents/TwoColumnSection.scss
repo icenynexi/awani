@@ -1,0 +1,78 @@
+// =============================================================================
+// TWO COLUMN SECTION STYLES
+// =============================================================================
+
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.two-column-section {
+  padding: $spacing-xl 0; // Reduced from $spacing-3xl
+  
+  .container {
+    @include container-responsive;
+  }
+}
+
+.two-column-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-xl; // Reduced from $spacing-3xl
+  align-items: flex-start;
+  
+  @include tablet {
+    gap: $spacing-lg; // Reduced from $spacing-2xl
+  }
+  
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: $spacing-lg; // Reduced from $spacing-2xl
+  }
+}
+
+.two-column-left,
+.two-column-right {
+  width: 100%;
+  
+  // Remove section padding from nested components
+  :global(.content-section) {
+    padding: 0;
+    width: 100%;
+    
+    .container {
+      padding: 0;
+      max-width: 100%;
+      width: 100%;
+    }
+  }
+  
+  // Ensure text sections fill the column
+  :global(.text-section-with-image-top),
+  :global(.text-section-with-image) {
+    width: 100%;
+  }
+  
+  // Ensure headings are properly sized
+  :global(h2) {
+    font-size: $font-size-xl; // Reduced from $font-size-2xl
+    margin-bottom: $spacing-md; // Reduced from $spacing-lg
+    
+    @include mobile {
+      font-size: $font-size-lg; // Reduced from $font-size-xl
+    }
+  }
+  
+  :global(h3) {
+    font-size: $font-size-lg; // Reduced from $font-size-xl
+    margin-bottom: $spacing-sm; // Reduced from $spacing-md
+    
+    @include mobile {
+      font-size: $font-size-base; // Reduced from $font-size-lg
+    }
+  }
+  
+  :global(p), :global(li) {
+    font-size: $font-size-sm; // Make text smaller
+    line-height: $line-height-normal; // Tighter line height
+  }
+}
+

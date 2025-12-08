@@ -36,7 +36,7 @@ export class ShoppingBagService {
       // If version mismatch or invalid data, return empty bag
       return this.getEmptyBag();
     } catch (error) {
-      console.error('Error loading shopping bag from storage:', error);
+      // Error loading shopping bag from storage
       return this.getEmptyBag();
     }
   }
@@ -51,7 +51,7 @@ export class ShoppingBagService {
         version: VERSION,
       });
     } catch (error) {
-      console.error('Error saving shopping bag to storage:', error);
+      // Error saving shopping bag to storage
     }
   }
 
